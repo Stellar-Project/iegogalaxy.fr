@@ -1,0 +1,18 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { Navbar } from '@/components/Navbar';
+import { Footer } from '@/components/Footer';
+import { TutorialClientView } from '@/components/TutorialClientView';
+
+const currentPath = Astro.url.pathname;
+---
+
+<Layout title="Tutoriel d'installation - Stellar Project">
+  <Navbar currentPath={currentPath} client:load />
+  
+  <main class="flex-1">
+    <TutorialClientView client:load />
+  </main>
+
+  <Footer />
+</Layout>

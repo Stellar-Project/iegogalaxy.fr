@@ -1,0 +1,20 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { Navbar } from '@/components/Navbar';
+import { Footer } from '@/components/Footer';
+import { getPublishedFaq } from '@/data/faq';
+import { FaqClientView } from '@/components/FaqClientView';
+
+const items = getPublishedFaq();
+const currentPath = Astro.url.pathname;
+---
+
+<Layout title="Foire Aux Questions (FAQ) - Stellar Project">
+  <Navbar currentPath={currentPath} client:load />
+  
+  <main class="flex-1">
+    <FaqClientView items={items} client:load />
+  </main>
+
+  <Footer />
+</Layout>

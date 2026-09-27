@@ -1,0 +1,123 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { Navbar } from '@/components/Navbar';
+import { Footer } from '@/components/Footer';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { ChevronRight, Wrench, BookOpen, Clock } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('wiki', ({ data }) => data.published);
+  
+  return pages.map(page => ({
+    params: { slug: page.id },
+    props: { page },
+  }));
+}
+
+interface Props {
+  page: CollectionEntry<'wiki'>;
+}
+
+const { page } = Astro.props;
+const { Content } = await render(page);
+const currentPath = Astro.url.pathname;
+
+function formatDate(date: Date): string {
+  return new Intl.DateTimeFormat('fr-FR', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  }).format(date);
+}
+---
+
+<Layout title={`${page.data.title} — Wiki Inazuma Eleven GO Galaxy FR`}>
+  <Navbar currentPath={currentPath} client:load />
+
+  <main class="relative min-h-screen text-foreground bg-background px-4 sm:px-6 py-16 sm:py-24">
+    <div class="relative z-10 max-w-6xl mx-auto space-y-8 w-full">
+      
+      <!-- Fil d'Ariane -->
+      <nav class="flex items-center gap-2 text-xs sm:text-sm text-muted-foreground flex-wrap">
+        <a href="/" class="hover:text-primary transition-colors cursor-pointer">
+          Accueil
+        </a>
+        <ChevronRight size={14} />
+        <a href="/wiki" class="hover:text-primary transition-colors cursor-pointer">
+          Wiki
+        </a>
+        <ChevronRight size={14} />
+        <span class="text-foreground font-black truncate max-w-50 sm:max-w-none">
+          {page.data.title}
+        </span>
+      </nav>
+
+      <div class="grid grid-cols-1 lg:grid-cols-[1fr_240px] gap-10 lg:gap-12">
+        <article class="min-w-0 space-y-8">
+          
+          <div class="space-y-3 border-b border-border pb-6">
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-foreground tracking-tight">
+              {page.data.title}
+            </h1>
+
+            <div class="flex items-center gap-2.5 text-xs sm:text-sm text-muted-foreground font-mono pt-1">
+              <time datetime={page.data.date.toISOString()}>
+                Mis à jour le {formatDate(page.data.date)}
+              </time>
+              {page.data.tool && (
+                <>
+                  <span>•</span>
+                  <span class="bg-primary/10 text-primary px-2.5 py-0.5 rounded-md font-black">
+                    {page.data.tool}
+                  </span>
+                </>
+              )}
+            </div>
+          </div>
+
+          <!-- Contenu Markdown stylisé avec le même design Tailwind pro -->
+          <div class="wiki-content prose prose-invert max-w-none
+              [&_h2]:text-accent [&_h2]:text-2xl [&_h2]:font-black [&_h2]:tracking-tight [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:scroll-mt-28 [&_h2]:border-b [&_h2]:border-border/60 [&_h2]:pb-2
+              [&_h3]:text-foreground [&_h3]:text-xl [&_h3]:font-black [&_h3]:tracking-tight [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:scroll-mt-28
+              [&_p]:text-muted-foreground [&_p]:text-sm [&_p]:sm:text-base [&_p]:leading-relaxed [&_p]:my-4
+              [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-2 hover:[&_a]:text-primary/80
+              [&_code]:bg-secondary [&_code]:text-foreground [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded-md [&_code]:text-xs [&_code]:font-mono [&_code]:border [&_code]:border-border
+              [&_pre]:bg-card [&_pre]:border [&_pre]:border-border [&_pre]:rounded-lg [&_pre]:p-4 [&_pre]:overflow-x-auto [&_pre]:text-xs [&_pre]:font-mono
+              [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code]:border-0
+              [&_img]:rounded-lg [&_img]:max-w-full [&_img]:mx-auto [&_img]:my-6 [&_img]:border [&_img]:border-border
+              [&_blockquote]:border-l-4 [&_blockquote]:border-accent [&_blockquote]:bg-secondary/30 [&_blockquote]:py-2.5 [&_blockquote]:pl-4 [&_blockquote]:pr-3 [&_blockquote]:rounded-r-xl [&_blockquote]:text-muted-foreground [&_blockquote]:italic
+              [&_table]:w-full [&_table]:border-collapse [&_table]:my-6 [&_table]:text-xs [&_table]:sm:text-sm
+              [&_th]:text-left [&_th]:text-accent [&_th]:border-b [&_th]:border-border [&_th]:p-3 [&_th]:bg-secondary/50 [&_th]:font-black
+              [&_td]:border-b [&_td]:border-border/60 [&_td]:p-3 [&_td]:text-muted-foreground [&_tr:last-child_td]:border-b-0
+              [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-1.5 [&_ul]:my-4
+              [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:space-y-1.5 [&_ol]:my-4
+              [&_li]:text-muted-foreground [&_li]:text-sm [&_li]:sm:text-base
+              [&_hr]:border-border [&_hr]:my-8">
+            <Content />
+          </div>
+
+          {page.data.tool && (
+            <div class="mt-12 pt-6 border-t border-border flex flex-wrap items-center gap-3">
+              <span class="text-xs font-black text-muted-foreground uppercase tracking-wider">
+                Outil associé :
+              </span>
+              <Badge
+                variant="outline"
+                className="bg-card border-border hover:border-primary/40 text-foreground px-3 py-1 text-xs gap-1.5 transition-colors font-black"
+              >
+                <a href="/wiki" class="inline-flex items-center gap-1.5">
+                  <Wrench size={12} className="text-accent" />
+                  {page.data.tool}
+                </a>
+              </Badge>
+            </div>
+          )}
+        </article>
+
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

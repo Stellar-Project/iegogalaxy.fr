@@ -1,0 +1,69 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { Navbar } from '@/components/Navbar';
+import { Footer } from '@/components/Footer';
+import { getCollection } from 'astro:content';
+import { getAllTools } from '@/data/wiki-tools';
+import { WikiClientView, type WikiToolItem } from '@/components/WikiClientView';
+import { ChevronRight } from 'lucide-react';
+
+const currentPath = Astro.url.pathname;
+
+// 1. Récupérer les pages wiki publiées (Astro v5 utilise 'id' au lieu de 'slug')
+const wikiPages = await getCollection('wiki', ({ data }) => data.published);
+
+// 2. Récupérer les outils et formatter pour le composant client
+const tools = getAllTools();
+const toolsWithPages: WikiToolItem[] = tools.map(tool => {
+  const pages = wikiPages.filter(p => {
+    const pageTool = p.data.tool || 'Général';
+    return pageTool.toLowerCase() === tool.name.toLowerCase() || tool.id === p.id;
+  });
+
+  const firstSlug = pages[0]?.id || tool.link;
+
+  return {
+    id: tool.id,
+    name: tool.name,
+    description: tool.description,
+    imagePath: tool.imagePath,
+    tags: tool.tags || [],
+    firstPageSlug: firstSlug ? (firstSlug.startsWith('http') ? firstSlug : `/wiki/${firstSlug}`) : undefined,
+    pagesCount: pages.length > 0 ? pages.length : (tool.link ? 1 : 0)
+  };
+});
+---
+
+<Layout title="Wiki & Outils - Stellar Project">
+  <Navbar currentPath={currentPath} client:load />
+  
+  <main class="flex-1">
+    <div class="relative min-h-screen text-foreground bg-background px-4 py-16 sm:py-24">
+      <div class="relative z-10 max-w-6xl mx-auto w-full space-y-8 sm:space-y-10">
+        
+        <div class="text-center space-y-4">
+          <div class="flex items-center justify-center gap-2 text-muted-foreground text-xs sm:text-sm">
+            <a href="/" class="hover:text-primary transition-colors">
+              Accueil
+            </a>
+            <ChevronRight size={14} />
+            <span class="text-primary font-medium">Wiki</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl md:text-6xl font-black text-foreground tracking-tight">
+            Wiki <span class="text-accent">Stellar Project</span>
+          </h1>
+          <p class="text-muted-foreground max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+            Ressources, guides détaillés et documentation pour le projet de
+            traduction française d'Inazuma Eleven GO Galaxy.
+          </p>
+        </div>
+
+        <WikiClientView tools={toolsWithPages} client:load />
+
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

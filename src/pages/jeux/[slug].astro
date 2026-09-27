@@ -1,0 +1,115 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { Navbar } from '@/components/Navbar';
+import { Footer } from '@/components/Footer';
+import { games, type Game } from '@/data/games';
+import { ChevronRight, Gamepad2, Calendar, Download, ExternalLink } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+
+export async function getStaticPaths() {
+  return games.map((game) => ({
+    params: { slug: game.slug },
+    props: { game },
+  }));
+}
+
+interface Props {
+  game: Game;
+}
+
+const { game } = Astro.props;
+const currentPath = Astro.url.pathname;
+const hasDownload = Boolean(game.downloadUrl || game.filePath);
+---
+
+<Layout title={`${game.name} — Jeux & Mods Stellar Project`}>
+  <Navbar currentPath={currentPath} client:load />
+
+  <main class="relative min-h-screen text-foreground bg-background px-4 py-16 sm:py-24">
+    <div class="relative z-10 max-w-4xl mx-auto space-y-10 w-full">
+      
+      <!-- Fil d'Ariane -->
+      <nav class="flex items-center gap-2 text-xs sm:text-sm text-muted-foreground flex-wrap">
+        <a href="/" class="hover:text-primary transition-colors cursor-pointer">
+          Accueil
+        </a>
+        <ChevronRight size={14} />
+        <a href="/jeux" class="hover:text-primary transition-colors cursor-pointer">
+          Jeux & Mods
+        </a>
+        <ChevronRight size={14} />
+        <span class="text-foreground font-black truncate max-w-50 sm:max-w-none">
+          {game.name}
+        </span>
+      </nav>
+
+      <!-- Détails du jeu (Card et CardContent sont des composants React -> className) -->
+      <Card className="bg-card border-border shadow-xs">
+        <CardContent className="p-6 sm:p-10 space-y-8">
+          
+          <div class="grid md:grid-cols-2 gap-8 items-center">
+            <div class="w-full aspect-4/3 rounded-xl overflow-hidden bg-secondary/60 border border-border/40 flex items-center justify-center">
+              {game.imageUrl ? (
+                <img
+                  src={game.imageUrl}
+                  alt={game.name}
+                  class="w-full h-full object-cover"
+                />
+              ) : (
+                <Gamepad2 size={64} className="text-muted-foreground/40" />
+              )}
+            </div>
+
+            <div class="space-y-4">
+              <div class="flex items-center gap-2">
+                {game.status && (
+                  <Badge
+                    variant="outline"
+                    className="border-accent/40 bg-accent/10 text-accent text-xs font-black font-mono uppercase tracking-wider px-2.5 py-1"
+                  >
+                    {game.status}
+                  </Badge>
+                )}
+                {game.releaseDate && (
+                  <span class="flex items-center gap-1.5 text-xs text-muted-foreground font-mono">
+                    <Calendar size={13} className="text-accent" />
+                    {game.releaseDate}
+                  </span>
+                )}
+              </div>
+
+              <h1 class="text-2xl sm:text-3xl font-black text-foreground tracking-tight">
+                {game.name}
+              </h1>
+
+              <p class="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                {game.description}
+              </p>
+
+              <div class="pt-4">
+                {hasDownload ? (
+                  <Button asChild size="lg" className="bg-primary text-primary-foreground font-black hover:bg-primary/90">
+                    <a href={game.downloadUrl || "/telechargement"} class="inline-flex items-center gap-2">
+                      {game.downloadUrl ? <ExternalLink size={16} /> : <Download size={16} />}
+                      Accéder au téléchargement
+                    </a>
+                  </Button>
+                ) : (
+                  <span class="text-sm text-muted-foreground font-medium italic">
+                    Bientôt disponible au téléchargement
+                  </span>
+                )}
+              </div>
+            </div>
+          </div>
+
+        </CardContent>
+      </Card>
+
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

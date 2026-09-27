@@ -1,0 +1,29 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { Navbar } from '@/components/Navbar';
+import { Footer } from '@/components/Footer';
+import { AboutClientView } from '@/components/AboutClientView';
+
+// Import des fichiers de données statiques corrigés
+import { teamMembers } from '@/data/team';
+import { getTimeline } from '@/data/timeline';
+import { credits } from '@/data/credits'; // <-- Modifié ici
+
+const currentPath = Astro.url.pathname;
+const timelineEvents = getTimeline();
+---
+
+<Layout title="À propos - Stellar Project">
+  <Navbar currentPath={currentPath} client:load />
+  
+  <main class="flex-1">
+    <AboutClientView 
+      members={teamMembers} 
+      timelineEvents={timelineEvents} 
+      credits={credits} 
+      client:load 
+    />
+  </main>
+
+  <Footer />
+</Layout>

@@ -1,0 +1,61 @@
+---
+import '../styles/global.css';
+import { siteConfig } from '@/data/site-config';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const { 
+  title = siteConfig.siteName, 
+  description = siteConfig.siteDescription,
+  ogImage = siteConfig.ogImage 
+} = Astro.props;
+
+const fullTitle = title === siteConfig.siteName ? title : `${title} | ${siteConfig.siteName}`;
+const canonicalURL = new URL(Astro.url.pathname, siteConfig.siteUrl);
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    
+    <!-- PWA Manifest & Theme -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#020617" />
+    
+    <!-- SEO -->
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {ogImage && <meta property="og:image" content={new URL(ogImage, siteConfig.siteUrl)} />}
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalURL} />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    {ogImage && <meta name="twitter:image" content={new URL(ogImage, siteConfig.siteUrl)} />}
+    
+    <!-- Preload fonts -->
+    <link rel="preconnect" href="https://fonts.bunny.net" />
+  </head>
+  <body class="bg-background text-foreground antialiased selection:bg-primary/30 selection:text-foreground">
+    <div class="min-h-screen flex flex-col relative">
+      <slot />
+    </div>
+  </body>
+</html>

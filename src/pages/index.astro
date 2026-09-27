@@ -1,0 +1,80 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { Navbar } from '@/components/Navbar';
+import { HeroSection } from '@/components/HeroSection';
+import { AboutSection } from '@/components/AboutSection';
+import { NewsSection } from '@/components/NewsSection';
+import { ResourcesSection } from '@/components/ResourcesSection';
+import { ScreenshotGallery } from '@/components/ScreenshotGallery';
+import { Footer } from '@/components/Footer';
+
+// Importation des données
+import { getLatestPatch } from '@/data/patches';
+import { getAllHeroBackgrounds } from '@/data/hero';
+import { getPublishedScreenshots } from '@/data/screenshots';
+import { siteConfig } from '@/data/site-config';
+import { getPublishedFaq } from '@/data/faq'; // <-- Modifié ici
+import { getCollection } from 'astro:content';
+
+// Configuration
+const latestPatch = getLatestPatch();
+const heroBackgrounds = getAllHeroBackgrounds();
+const screenshots = getPublishedScreenshots();
+const currentPath = Astro.url.pathname;
+const faq = getPublishedFaq(); // <-- Récupération des FAQ publiées
+
+// Récupération des articles de blog depuis la collection Astro
+const allBlogPosts = await getCollection('blog');
+const posts = allBlogPosts.map(post => ({
+  id: post.id,
+  slug: post.id,
+  title: post.data.title,
+  category: post.data.category,
+  createdAt: post.data.date || new Date(),
+  excerpt: post.data.excerpt || ''
+})).sort((a, b) => new Date(b.createdAt).valueOf() - new Date(a.createdAt).valueOf());
+---
+
+<Layout title="Stellar Project - Inazuma Eleven GO Galaxy">
+  <Navbar currentPath={currentPath} client:load />
+  
+  <main class="flex-1">
+    <HeroSection 
+      backgrounds={heroBackgrounds} 
+      latestPatch={latestPatch} 
+      client:load 
+    />
+    
+    <div class="relative z-10 flex items-center justify-center py-6">
+      <span class="h-px w-24 bg-accent/40"></span>
+    </div>
+
+    <AboutSection client:visible />
+
+    {siteConfig.showBlog !== false && (
+      <>
+        <div class="relative z-10 flex items-center justify-center py-6">
+          <span class="h-px w-24 bg-accent/40"></span>
+        </div>
+        <NewsSection posts={posts} client:visible />
+      </>
+    )}
+
+    <div class="relative z-10 flex items-center justify-center py-6">
+      <span class="h-px w-24 bg-accent/40"></span>
+    </div>
+
+    <ResourcesSection faqData={faq || []} client:visible />
+
+    {siteConfig.showScreenshots !== false && (
+      <>
+        <div class="relative z-10 flex items-center justify-center py-6">
+          <span class="h-px w-24 bg-accent/40"></span>
+        </div>
+        <ScreenshotGallery screenshots={screenshots} client:visible />
+      </>
+    )}
+  </main>
+
+  <Footer />
+</Layout>

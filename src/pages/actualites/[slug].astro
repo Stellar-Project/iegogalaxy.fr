@@ -1,0 +1,65 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { Navbar } from '../../components/Navbar';
+import { Footer } from '../../components/Footer';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', (post: CollectionEntry<'blog'>) => post.data.published);
+  
+  return posts.map((post: CollectionEntry<'blog'>) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const currentPath = Astro.url.pathname;
+
+function formatDate(date: Date): string {
+  return new Intl.DateTimeFormat('fr-FR', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  }).format(date);
+}
+---
+
+<Layout title={`${post.data.title} — Inazuma Eleven GO Galaxy FR`}>
+  <Navbar currentPath={currentPath} client:load />
+
+  <main class="flex-1 py-12 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
+    <div class="mb-8">
+      <div class="flex items-center gap-2 mb-3 text-sm text-muted-foreground">
+        <span class="bg-primary/10 text-primary px-2.5 py-1 rounded-md font-black">
+          {post.data.category}
+        </span>
+        <span>•</span>
+        <time datetime={post.data.date.toISOString()}>
+          {formatDate(post.data.date)}
+        </time>
+      </div>
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-foreground mb-4">
+        {post.data.title}
+      </h1>
+      {post.data.excerpt && (
+        <p class="text-lg text-muted-foreground font-medium leading-relaxed">
+          {post.data.excerpt}
+        </p>
+      )}
+    </div>
+
+    <div class="border-t border-border pt-8 mt-8">
+      <div class="prose prose-invert max-w-none text-foreground/90">
+        <Content />
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

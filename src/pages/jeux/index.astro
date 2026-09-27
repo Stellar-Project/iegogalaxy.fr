@@ -1,0 +1,21 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { Navbar } from '@/components/Navbar';
+import { Footer } from '@/components/Footer';
+import { GamesClientView } from '@/components/GamesClientView';
+
+// Import de ta source de données locale (ajuste le chemin si besoin)
+import { games } from '@/data/games'; 
+
+const currentPath = Astro.url.pathname;
+---
+
+<Layout title="Jeux & Mods - Stellar Project">
+  <Navbar currentPath={currentPath} client:load />
+  
+  <main class="flex-1">
+    <GamesClientView games={games || []} client:load />
+  </main>
+
+  <Footer />
+</Layout>

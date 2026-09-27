@@ -1,0 +1,35 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { Navbar } from '@/components/Navbar';
+import { Footer } from '@/components/Footer';
+import { BlogClientView, type BlogPostItem } from '@/components/BlogClientView';
+import { getCollection } from 'astro:content';
+
+const currentPath = Astro.url.pathname;
+
+// Récupérer les articles depuis la collection Astro
+const rawPosts = (await getCollection('blog', ({ data }) => data.published))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const posts: BlogPostItem[] = rawPosts.map(post => ({
+  id: post.id,
+  title: post.data.title,
+  category: post.data.category,
+  excerpt: post.data.excerpt,
+  date: new Intl.DateTimeFormat('fr-FR', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  }).format(post.data.date)
+}));
+---
+
+<Layout title="Actualités - Stellar Project">
+  <Navbar currentPath={currentPath} client:load />
+  
+  <main class="flex-1">
+    <BlogClientView posts={posts} client:load />
+  </main>
+
+  <Footer />
+</Layout>

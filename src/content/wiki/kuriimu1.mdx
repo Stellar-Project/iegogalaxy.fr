@@ -1,0 +1,69 @@
+---
+title: "Kuriimu1 — Guide complet"
+slug: "kuriimu1"
+tool: "Kuriimu1"
+published: true
+date: 2024-01-15T00:00:00.000Z
+updatedAt: 2024-01-15T00:00:00.000Z
+---
+
+# Kuriimu1 — Guide complet
+
+**Kuriimu1** est un outil d'édition de fichiers pour les jeux Nintendo 3DS. Il est essentiel pour le projet de traduction d'Inazuma Eleven GO Galaxy.
+
+## Installation
+
+Téléchargez la dernière version depuis le [GitHub officiel](https://github.com/Stellar-Project/Kuriimu1/releases).
+
+## Utilisation de base
+
+Pour commencer à éditer les fichiers du jeu :
+
+1. Ouvrez Kuriimu1
+2. Sélectionnez **Fichier → Ouvrir**
+3. Naviguez vers le dossier du jeu
+4. Sélectionnez un fichier `.arc` ou `.bin`
+
+## Fonctionnalités
+
+### Édition de texte
+
+Kuriimu1 permet d'éditer les chaînes de texte directement. Le support inclut :
+
+- Les dialogues des personnages
+- Les noms des techniques spéciales
+- Les descriptions d'objets
+- Les menus et l'interface
+
+### Extraction d'images
+
+> Les images peuvent être exportées au format PNG, modifiées puis réimportées sans perte de qualité.
+
+## Exemple de code
+
+```bash
+# Extraire tous les textes du jeu
+kuriimu1 extract --input game.arc --output ./texts
+
+# Réimporter après traduction
+kuriimu1 repack --input ./texts --output game_patched.arc
+```
+
+## Tableau des formats supportés
+
+| Extension | Type     | Support  |
+|-----------|----------|----------|
+| .arc      | Archive  | Complet  |
+| .bin      | Binaire  | Partiel  |
+| .msbt     | Message  | Complet  |
+| .cgrp     | Image    | Complet  |
+
+## Raccourcis clavier
+
+Voici les raccourcis les plus utiles :
+
+- `Ctrl+O` — Ouvrir un fichier
+- `Ctrl+S` — Sauvegarder
+- `Ctrl+Shift+E` — Exporter tout
+
+*Documentation mise à jour pour la version 1.5 de Kuriimu1.*
