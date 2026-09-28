@@ -5,16 +5,16 @@ import { Footer } from '../../components/Footer';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', (post: CollectionEntry<'blog'>) => post.data.published);
+  const posts = await getCollection('actualites', (post: CollectionEntry<'actualites'>) => post.data.published);
   
-  return posts.map((post: CollectionEntry<'blog'>) => ({
+  return posts.map((post: CollectionEntry<'actualites'>) => ({
     params: { slug: post.id },
     props: { post },
   }));
 }
 
 interface Props {
-  post: CollectionEntry<'blog'>;
+  post: CollectionEntry<'actualites'>;
 }
 
 const { post } = Astro.props;

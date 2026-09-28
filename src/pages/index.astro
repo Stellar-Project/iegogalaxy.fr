@@ -21,7 +21,7 @@ const screenshots = getPublishedScreenshots();
 const currentPath = Astro.url.pathname;
 const faq = getPublishedFaq();
 
-const allBlogPosts = await getCollection("blog");
+const allBlogPosts = await getCollection("actualites");
 const posts = allBlogPosts
   .map((post) => ({
     id: post.id,

@@ -7,7 +7,7 @@ import { getCollection } from 'astro:content';
 
 const currentPath = Astro.url.pathname;
 
-const rawPosts = (await getCollection('blog', ({ data }) => data.published))
+const rawPosts = (await getCollection('actualites', ({ data }) => data.published))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
 const posts: BlogPostItem[] = rawPosts.map(post => ({

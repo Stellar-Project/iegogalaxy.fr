@@ -1,7 +1,7 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-const blog = defineCollection({
+const actualites = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/actualites' }),
   schema: z.object({
     title: z.string(),
@@ -42,7 +42,7 @@ const games = defineCollection({
 });
 
 export const collections = {
-  blog,
+  actualites,
   wiki,
   games,
 };
