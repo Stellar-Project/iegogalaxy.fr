@@ -9,7 +9,7 @@ interface FooterProps {
 
 export function Footer({ patchVersion = "?" }: FooterProps) {
   const currentYear = new Date().getFullYear();
-  const websiteVersion = "v2.0"; 
+  const websiteVersion = "v1.3.0"; 
 
   const socialLinks = [
     {
