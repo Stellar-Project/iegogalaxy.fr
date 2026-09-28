@@ -24,9 +24,6 @@ export function CurrentChangelog({ currentPatch }: CurrentChangelogProps) {
         <div className="p-6 sm:p-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-border/60">
             <div className="flex items-center gap-3">
-              <div className="bg-primary/10 border border-primary/20 p-2.5 rounded-lg text-primary shrink-0">
-                <Sparkles size={20} />
-              </div>
               <div>
                 <div className="flex items-center gap-2">
                   <h3 className="text-lg sm:text-xl font-black text-foreground tracking-tight">

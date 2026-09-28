@@ -1,4 +1,4 @@
-import { Download as DownloadIcon, HardDrive, Gamepad2 } from "lucide-react";
+import { Download as DownloadIcon, HardDrive, Gamepad2, Terminal } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -18,10 +18,12 @@ interface GameCardProps {
   title: string;
   logo: string;
   color: "supernova" | "bigbang" | "primary" | "accent";
-  patchLink: string;
+  patchLink?: string;
   patchSize: string;
-  romLink: string;
-  romSize: string;
+  romLink?: string;
+  romSize?: string;
+  patcherWindowsLink?: string;
+  patcher3DSLink?: string;
   showPatch?: boolean;
   showRom?: boolean;
 }
@@ -34,12 +36,15 @@ export function GameCard({
   patchSize,
   romLink,
   romSize,
+  patcherWindowsLink,
+  patcher3DSLink,
   showPatch = true,
   showRom = false,
 }: GameCardProps) {
   const isSupernova = color === "supernova" || color === "accent";
 
   const mainColorClass = isSupernova ? "text-supernova" : "text-bigbang";
+  // Suppression des ombres colorées "IA" au profit d'un rendu propre et net
   const btnColorClass = isSupernova
     ? "bg-supernova text-supernova-foreground hover:bg-supernova/90"
     : "bg-primary text-primary-foreground hover:bg-primary/90";
@@ -51,8 +56,8 @@ export function GameCard({
     ? "border-supernova/30 hover:bg-supernova/10 text-foreground"
     : "border-primary/30 hover:bg-primary/10 text-foreground";
 
-  const isExternalPatch = patchLink.startsWith("http");
-  const isExternalRom = romLink.startsWith("http");
+  const isExternalPatch = patchLink ? patchLink.startsWith("http") : false;
+  const isExternalRom = romLink ? romLink.startsWith("http") : false;
 
   return (
     <Card
@@ -73,7 +78,7 @@ export function GameCard({
             alt={`${title} Logo`}
             loading="lazy"
             decoding="async"
-            className="h-44 sm:h-52 object-contain drop-shadow-xl"
+            className="h-44 sm:h-52 object-contain drop-shadow-md"
           />
         </div>
 
@@ -89,13 +94,82 @@ export function GameCard({
                 rel={isExternalPatch ? "noopener noreferrer" : undefined}
                 download={!isExternalPatch}
                 onClick={() => trackDownload(patchLink)}
-                className="inline-flex items-center justify-center"
+                className="inline-flex items-center justify-center gap-2"
               >
-                <DownloadIcon className="mr-2 h-4 w-4" />
-                Télécharger le Patch
+                <DownloadIcon className="h-4 w-4" />
+                Télécharger le Patch (.zip)
               </a>
             </Button>
           )}
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            {patcherWindowsLink ? (
+              <Button
+                asChild
+                variant="outline"
+                className={`w-full ${btnOutlineClass} font-black h-9 text-xs border-border cursor-pointer`}
+              >
+                <a
+                  href={patcherWindowsLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackDownload(patcherWindowsLink)}
+                  className="flex items-center justify-center gap-1.5"
+                >
+                  <svg
+                    className="h-3.5 w-3.5 text-blue-500 shrink-0"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.625L24 0v11.4h-13.051M0 12.75h9.75v9.451L0 20.85M10.949 12.75H24V24l-13.051-1.8z" />
+                  </svg>
+                  <span>Windows</span>
+                </a>
+              </Button>
+            ) : (
+              <div />
+            )}
+
+            {patcher3DSLink ? (
+              <Button
+                asChild
+                variant="outline"
+                className={`w-full ${btnOutlineClass} font-black h-9 text-xs border-border cursor-pointer`}
+              >
+                <a
+                  href={patcher3DSLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackDownload(patcher3DSLink)}
+                  className="flex items-center justify-center gap-1.5"
+                >
+                  <img
+                    src="/assets/icons/3ds-logo.webp"
+                    alt="3DS Logo"
+                    className="h-5 w-5 object-contain shrink-0"
+                  />
+                  <span>3DS</span>
+                </a>
+              </Button>
+            ) : (
+              <div />
+            )}
+
+            <Button
+              variant="outline"
+              disabled
+              className="w-full font-black h-9 text-xs border-border/50 bg-secondary/20 text-muted-foreground/75 cursor-not-allowed opacity-90"
+            >
+              <div className="flex items-center justify-center gap-1.5">
+                <img
+                  src="/assets/icons/linux-logo.webp"
+                  alt="Linux Logo"
+                  className="h-4 w-4 object-contain shrink-0 opacity-50 grayscale"
+                />
+                <span>Linux</span>
+              </div>
+            </Button>
+          </div>
 
           {showRom && romLink && (
             <Button
@@ -109,9 +183,10 @@ export function GameCard({
                 rel={isExternalRom ? "noopener noreferrer" : undefined}
                 download={!isExternalRom}
                 onClick={() => trackDownload(romLink)}
+                className="flex items-center justify-center gap-2"
               >
-                <Gamepad2 className="mr-2 h-4 w-4 text-muted-foreground" />
-                Télécharger la ROM
+                <Gamepad2 className="h-4 w-4 text-muted-foreground" />
+                <span>Télécharger la ROM</span>
               </a>
             </Button>
           )}
