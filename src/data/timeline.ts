@@ -37,7 +37,6 @@ export const timeline: TimelineEvent[] = [
   },
 ];
 
-// Récupérer la timeline triée
 export function getTimeline(): TimelineEvent[] {
   return [...timeline].sort((a, b) => a.sortOrder - b.sortOrder);
 }

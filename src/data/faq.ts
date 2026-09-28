@@ -40,24 +40,14 @@ export const faqItems: FaqItem[] = [
     sortOrder: 4,
     published: true,
   },
-  {
-    id: "contribution-translation",
-    question: "Puis-je participer à la traduction ou signaler des coquilles ?",
-    answer: "Bien sûr ! Le projet est open-source et communautaire. Vous pouvez nous rejoindre directement sur notre serveur Discord officiel ou nous contacter par e-mail pour signaler des fautes d'orthographe ou proposer votre aide.",
-    category: "Communauté",
-    sortOrder: 5,
-    published: true,
-  },
 ];
 
-// Récupérer les FAQ publiées
 export function getPublishedFaq(): FaqItem[] {
   return faqItems
     .filter(item => item.published)
     .sort((a, b) => a.sortOrder - b.sortOrder);
 }
 
-// Récupérer les FAQ par catégorie
 export function getFaqByCategory(): Record<string, FaqItem[]> {
   const grouped: Record<string, FaqItem[]> = {};
 
@@ -70,7 +60,6 @@ export function getFaqByCategory(): Record<string, FaqItem[]> {
       grouped[item.category].push(item);
     });
 
-  // Trier chaque groupe par sortOrder
   Object.keys(grouped).forEach(key => {
     grouped[key].sort((a, b) => a.sortOrder - b.sortOrder);
   });

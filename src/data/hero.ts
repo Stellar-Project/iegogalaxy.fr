@@ -22,12 +22,10 @@ export const heroBackgrounds: HeroBackground[] = [
   },
 ];
 
-// Récupérer tous les backgrounds triés
 export function getAllHeroBackgrounds(): HeroBackground[] {
   return [...heroBackgrounds].sort((a, b) => a.sortOrder - b.sortOrder);
 }
 
-// Récupérer un background aléatoire
 export function getRandomHeroBackground(): HeroBackground {
   const random = Math.floor(Math.random() * heroBackgrounds.length);
   return heroBackgrounds[random];

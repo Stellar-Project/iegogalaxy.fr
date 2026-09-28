@@ -35,13 +35,10 @@ export const teamMembers: TeamMember[] = [
   },
 ];
 
-// Fonction helper pour récupérer l'avatar Discord
 export function getDiscordAvatarUrl(discordId: string): string {
-  // Placeholder - à implémenter si besoin de récupérer les vrais avatars Discord
   return `https://cdn.discordapp.com/embed/avatars/${parseInt(discordId) % 5}.png`;
 }
 
-// Grouper les membres par catégorie
 export function getTeamByCategory() {
   const grouped: Record<string, TeamMember[]> = {
     lead: [],
@@ -55,7 +52,6 @@ export function getTeamByCategory() {
     grouped[member.category].push(member);
   });
 
-  // Trier chaque groupe par sortOrder
   Object.keys(grouped).forEach(key => {
     grouped[key].sort((a, b) => a.sortOrder - b.sortOrder);
   });

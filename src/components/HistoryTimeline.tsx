@@ -28,7 +28,6 @@ interface HistoryTimelineProps {
 export function HistoryTimeline({ patches = [] }: HistoryTimelineProps) {
   const [openHistoryId, setOpenHistoryId] = useState<string | null>(null);
 
-  // On ignore la première version (qui est supposée être la plus récente affichée ailleurs)
   const pastHistory = patches.slice(1);
 
   const toggleHistory = (ver: string) => {

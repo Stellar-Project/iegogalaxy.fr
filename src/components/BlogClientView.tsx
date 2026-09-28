@@ -9,7 +9,7 @@ export interface BlogPostItem {
   title: string;
   category?: string;
   excerpt?: string;
-  date: string; // Date formatée ou ISO string
+  date: string;
 }
 
 interface BlogClientViewProps {

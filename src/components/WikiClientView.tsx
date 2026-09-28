@@ -55,7 +55,6 @@ export function WikiClientView({ tools = [] }: WikiClientViewProps) {
 
   return (
     <div className="space-y-8">
-      {/* Barre de recherche */}
       <div className="max-w-xl mx-auto">
         <div className="relative">
           <Search
@@ -72,7 +71,6 @@ export function WikiClientView({ tools = [] }: WikiClientViewProps) {
         </div>
       </div>
 
-      {/* Filtres de tags & Switch Grille/Liste */}
       <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
         <CategoryFilter
           categories={allTags}
@@ -111,7 +109,6 @@ export function WikiClientView({ tools = [] }: WikiClientViewProps) {
         </div>
       </div>
 
-      {/* Affichage des résultats */}
       {filtered.length === 0 ? (
         <div className="text-center text-muted-foreground space-y-4 py-16">
           <BookOpen size={48} className="mx-auto opacity-30" />

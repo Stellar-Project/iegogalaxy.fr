@@ -22,7 +22,6 @@ export default function SearchDialog({ open, onClose }: SearchDialogProps) {
     (url: string) => {
       setQuery("");
       onClose();
-      // En l'absence de React Router, on utilise la navigation native du navigateur
       window.location.href = url;
     },
     [onClose]

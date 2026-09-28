@@ -3,20 +3,16 @@ import Layout from '@/layouts/Layout.astro';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 
-// Tes composants React
 import { GameCard } from '@/components/GameCard';
 import { CurrentChangelog } from '@/components/CurrentChangelog';
 import { HistoryTimeline } from '@/components/HistoryTimeline';
 
-// Tes icônes et composants UI
 import { Calendar } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
-// Importation des données statiques (qui remplacent le backend)
 import { getLatestPatch, getAllPatches } from '@/data/patches';
 import { siteConfig } from '@/data/site-config';
 
-// Traitement des données pour la page
 const latest = getLatestPatch();
 const patches = getAllPatches();
 const currentPath = Astro.url.pathname;
@@ -32,7 +28,7 @@ const supernovaRomSize = latest?.supernovaRomSize || "?";
 const bigbangRomSize = latest?.bigbangRomSize || "?";
 
 const showPatch = siteConfig?.showPatch !== false;
-const showRom = siteConfig?.showRom === true; // Attention, par sécurité (légal), ça devrait rester false dans ton site-config.ts
+const showRom = siteConfig?.showRom === true;
 ---
 
 <Layout title="Téléchargement - Stellar Project">
@@ -102,11 +98,9 @@ const showRom = siteConfig?.showRom === true; // Attention, par sécurité (lég
 
       <CurrentChangelog currentPatch={latest} client:visible />
       
-      <!-- On passe la liste de TOUS les patchs à l'historique -->
       <HistoryTimeline patches={patches} client:visible />
     </div>
   </main>
 
-  <!-- Si tu veux afficher la version du patch dans le Footer -->
   <Footer patchVersion={version} />
 </Layout>

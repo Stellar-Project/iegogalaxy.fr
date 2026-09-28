@@ -2,29 +2,31 @@
 import Layout from '@/layouts/Layout.astro';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
-import { games, type Game } from '@/data/games';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { ChevronRight, Gamepad2, Calendar, Download, ExternalLink } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 
 export async function getStaticPaths() {
+  const games = await getCollection('games', ({ data }) => data.published);
   return games.map((game) => ({
-    params: { slug: game.slug },
+    params: { slug: game.id },
     props: { game },
   }));
 }
 
 interface Props {
-  game: Game;
+  game: CollectionEntry<'games'>;
 }
 
 const { game } = Astro.props;
+const { Content } = await render(game);
 const currentPath = Astro.url.pathname;
-const hasDownload = Boolean(game.downloadUrl || game.filePath);
+const hasDownload = Boolean(game.data.downloadUrl);
 ---
 
-<Layout title={`${game.name} — Jeux & Mods Stellar Project`}>
+<Layout title={`${game.data.name} — Jeux & Mods Stellar Project`}>
   <Navbar currentPath={currentPath} client:load />
 
   <main class="relative min-h-screen text-foreground bg-background px-4 py-16 sm:py-24">
@@ -41,20 +43,19 @@ const hasDownload = Boolean(game.downloadUrl || game.filePath);
         </a>
         <ChevronRight size={14} />
         <span class="text-foreground font-black truncate max-w-50 sm:max-w-none">
-          {game.name}
+          {game.data.name}
         </span>
       </nav>
 
-      <!-- Détails du jeu (Card et CardContent sont des composants React -> className) -->
       <Card className="bg-card border-border shadow-xs">
         <CardContent className="p-6 sm:p-10 space-y-8">
           
           <div class="grid md:grid-cols-2 gap-8 items-center">
             <div class="w-full aspect-4/3 rounded-xl overflow-hidden bg-secondary/60 border border-border/40 flex items-center justify-center">
-              {game.imageUrl ? (
+              {game.data.imageUrl ? (
                 <img
-                  src={game.imageUrl}
-                  alt={game.name}
+                  src={game.data.imageUrl}
+                  alt={game.data.name}
                   class="w-full h-full object-cover"
                 />
               ) : (
@@ -64,35 +65,35 @@ const hasDownload = Boolean(game.downloadUrl || game.filePath);
 
             <div class="space-y-4">
               <div class="flex items-center gap-2">
-                {game.status && (
+                {game.data.status && (
                   <Badge
                     variant="outline"
                     className="border-accent/40 bg-accent/10 text-accent text-xs font-black font-mono uppercase tracking-wider px-2.5 py-1"
                   >
-                    {game.status}
+                    {game.data.status}
                   </Badge>
                 )}
-                {game.releaseDate && (
+                {game.data.releaseDate && (
                   <span class="flex items-center gap-1.5 text-xs text-muted-foreground font-mono">
                     <Calendar size={13} className="text-accent" />
-                    {game.releaseDate}
+                    {game.data.releaseDate}
                   </span>
                 )}
               </div>
 
               <h1 class="text-2xl sm:text-3xl font-black text-foreground tracking-tight">
-                {game.name}
+                {game.data.name}
               </h1>
 
               <p class="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                {game.description}
+                {game.data.description}
               </p>
 
               <div class="pt-4">
                 {hasDownload ? (
                   <Button asChild size="lg" className="bg-primary text-primary-foreground font-black hover:bg-primary/90">
-                    <a href={game.downloadUrl || "/telechargement"} class="inline-flex items-center gap-2">
-                      {game.downloadUrl ? <ExternalLink size={16} /> : <Download size={16} />}
+                    <a href={game.data.downloadUrl} class="inline-flex items-center gap-2">
+                      <ExternalLink size={16} />
                       Accéder au téléchargement
                     </a>
                   </Button>
@@ -102,6 +103,13 @@ const hasDownload = Boolean(game.downloadUrl || game.filePath);
                   </span>
                 )}
               </div>
+            </div>
+          </div>
+
+          <!-- Contenu MDX détaillé sous la carte -->
+          <div class="border-t border-border pt-8 mt-8">
+            <div class="prose prose-invert max-w-none text-foreground/90">
+              <Content />
             </div>
           </div>
 

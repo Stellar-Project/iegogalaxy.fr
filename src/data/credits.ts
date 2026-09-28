@@ -59,7 +59,6 @@ export const credits: Credit[] = [
   },
 ];
 
-// Grouper les crédits par catégorie
 export function getCreditsByCategory(): Record<string, Credit[]> {
   const grouped: Record<string, Credit[]> = {};
 
@@ -70,7 +69,6 @@ export function getCreditsByCategory(): Record<string, Credit[]> {
     grouped[credit.category].push(credit);
   });
 
-  // Trier chaque groupe par sortOrder
   Object.keys(grouped).forEach(key => {
     grouped[key].sort((a, b) => a.sortOrder - b.sortOrder);
   });

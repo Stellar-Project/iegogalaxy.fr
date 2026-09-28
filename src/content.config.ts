@@ -1,9 +1,8 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-// Collection pour les articles de blog
 const blog = defineCollection({
-  loader: glob({ pattern: '**/*.mdx', base: './src/content/blog' }),
+  loader: glob({ pattern: '**/*.mdx', base: './src/content/actualites' }),
   schema: z.object({
     title: z.string(),
     excerpt: z.string().optional(),
@@ -14,7 +13,6 @@ const blog = defineCollection({
   }),
 });
 
-// Collection pour les pages wiki
 const wiki = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/wiki' }),
   schema: z.object({
@@ -26,7 +24,6 @@ const wiki = defineCollection({
   }),
 });
 
-// Collection pour les jeux
 const games = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/games' }),
   schema: z.object({

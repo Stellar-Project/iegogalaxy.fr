@@ -7,7 +7,6 @@ import { getCollection } from 'astro:content';
 
 const currentPath = Astro.url.pathname;
 
-// Récupérer les articles depuis la collection Astro
 const rawPosts = (await getCollection('blog', ({ data }) => data.published))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 

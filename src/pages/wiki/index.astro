@@ -9,10 +9,8 @@ import { ChevronRight } from 'lucide-react';
 
 const currentPath = Astro.url.pathname;
 
-// 1. Récupérer les pages wiki publiées (Astro v5 utilise 'id' au lieu de 'slug')
 const wikiPages = await getCollection('wiki', ({ data }) => data.published);
 
-// 2. Récupérer les outils et formatter pour le composant client
 const tools = getAllTools();
 const toolsWithPages: WikiToolItem[] = tools.map(tool => {
   const pages = wikiPages.filter(p => {

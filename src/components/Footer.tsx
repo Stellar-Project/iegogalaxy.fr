@@ -9,7 +9,6 @@ interface FooterProps {
 
 export function Footer({ patchVersion = "?" }: FooterProps) {
   const currentYear = new Date().getFullYear();
-  // On passe en v2.0 pour marquer la migration Astro !
   const websiteVersion = "v2.0"; 
 
   const socialLinks = [

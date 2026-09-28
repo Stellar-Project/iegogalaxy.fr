@@ -4,10 +4,9 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { AboutClientView } from '@/components/AboutClientView';
 
-// Import des fichiers de données statiques corrigés
 import { teamMembers } from '@/data/team';
 import { getTimeline } from '@/data/timeline';
-import { credits } from '@/data/credits'; // <-- Modifié ici
+import { credits } from '@/data/credits';
 
 const currentPath = Astro.url.pathname;
 const timelineEvents = getTimeline();

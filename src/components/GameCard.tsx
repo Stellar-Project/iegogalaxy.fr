@@ -4,13 +4,10 @@ import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 
 const trackDownload = (file: string) => {
-  // L'analytics est géré par un outil externe (Umami ou Plausible)
   if (typeof window !== "undefined") {
-    // Si Umami est installé
     if ((window as any).umami) {
       (window as any).umami.track("download", { file });
     } 
-    // Si Plausible est installé
     else if ((window as any).plausible) {
       (window as any).plausible("Download", { props: { file } });
     }

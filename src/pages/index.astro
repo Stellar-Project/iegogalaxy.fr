@@ -1,64 +1,67 @@
 ---
-import Layout from '@/layouts/Layout.astro';
-import { Navbar } from '@/components/Navbar';
-import { HeroSection } from '@/components/HeroSection';
-import { AboutSection } from '@/components/AboutSection';
-import { NewsSection } from '@/components/NewsSection';
-import { ResourcesSection } from '@/components/ResourcesSection';
-import { ScreenshotGallery } from '@/components/ScreenshotGallery';
-import { Footer } from '@/components/Footer';
+import Layout from "@/layouts/Layout.astro";
+import { Navbar } from "@/components/Navbar";
+import { HeroSection } from "@/components/HeroSection";
+import { AboutSection } from "@/components/AboutSection";
+import { NewsSection } from "@/components/NewsSection";
+import { ResourcesSection } from "@/components/ResourcesSection";
+import { ScreenshotGallery } from "@/components/ScreenshotGallery";
+import { Footer } from "@/components/Footer";
 
-// Importation des données
-import { getLatestPatch } from '@/data/patches';
-import { getAllHeroBackgrounds } from '@/data/hero';
-import { getPublishedScreenshots } from '@/data/screenshots';
-import { siteConfig } from '@/data/site-config';
-import { getPublishedFaq } from '@/data/faq'; // <-- Modifié ici
-import { getCollection } from 'astro:content';
+import { getLatestPatch } from "@/data/patches";
+import { getAllHeroBackgrounds } from "@/data/hero";
+import { getPublishedScreenshots } from "@/data/screenshots";
+import { siteConfig } from "@/data/site-config";
+import { getPublishedFaq } from "@/data/faq";
+import { getCollection } from "astro:content";
 
-// Configuration
 const latestPatch = getLatestPatch();
 const heroBackgrounds = getAllHeroBackgrounds();
 const screenshots = getPublishedScreenshots();
 const currentPath = Astro.url.pathname;
-const faq = getPublishedFaq(); // <-- Récupération des FAQ publiées
+const faq = getPublishedFaq();
 
-// Récupération des articles de blog depuis la collection Astro
-const allBlogPosts = await getCollection('blog');
-const posts = allBlogPosts.map(post => ({
-  id: post.id,
-  slug: post.id,
-  title: post.data.title,
-  category: post.data.category,
-  createdAt: post.data.date || new Date(),
-  excerpt: post.data.excerpt || ''
-})).sort((a, b) => new Date(b.createdAt).valueOf() - new Date(a.createdAt).valueOf());
+const allBlogPosts = await getCollection("blog");
+const posts = allBlogPosts
+  .map((post) => ({
+    id: post.id,
+    slug: post.id,
+    title: post.data.title,
+    category: post.data.category,
+    createdAt: post.data.date || new Date(),
+    excerpt: post.data.excerpt || "",
+  }))
+  .sort(
+    (a, b) => new Date(b.createdAt).valueOf() - new Date(a.createdAt).valueOf(),
+  );
 ---
 
 <Layout title="Stellar Project - Inazuma Eleven GO Galaxy">
   <Navbar currentPath={currentPath} client:load />
-  
+
   <main class="flex-1">
-    <HeroSection 
-      backgrounds={heroBackgrounds} 
-      latestPatch={latestPatch} 
-      client:load 
+    <HeroSection
+      backgrounds={heroBackgrounds}
+      latestPatch={latestPatch}
+      client:load
     />
-    
+
     <div class="relative z-10 flex items-center justify-center py-6">
       <span class="h-px w-24 bg-accent/40"></span>
     </div>
 
     <AboutSection client:visible />
 
-    {siteConfig.showBlog !== false && (
-      <>
-        <div class="relative z-10 flex items-center justify-center py-6">
-          <span class="h-px w-24 bg-accent/40"></span>
-        </div>
-        <NewsSection posts={posts} client:visible />
-      </>
-    )}
+    {
+      siteConfig.showBlog !== false && (
+        <>
+          <div class="relative z-10 flex items-center justify-center py-6">
+            <span class="h-px w-24 bg-accent/40" />
+          </div>
+          <NewsSection posts={posts} client:visible />
+        </>
+      )
+    }
 
     <div class="relative z-10 flex items-center justify-center py-6">
       <span class="h-px w-24 bg-accent/40"></span>
@@ -66,14 +69,39 @@ const posts = allBlogPosts.map(post => ({
 
     <ResourcesSection faqData={faq || []} client:visible />
 
-    {siteConfig.showScreenshots !== false && (
-      <>
-        <div class="relative z-10 flex items-center justify-center py-6">
-          <span class="h-px w-24 bg-accent/40"></span>
-        </div>
-        <ScreenshotGallery screenshots={screenshots} client:visible />
-      </>
-    )}
+    {
+      siteConfig.showScreenshots !== false && (
+        <>
+          <div class="relative z-10 flex items-center justify-center py-6">
+            <span class="h-px w-24 bg-accent/40" />
+          </div>
+          
+          {/* Section Aperçu In-Game parfaitement alignée et centrée */}
+          <section class="relative z-10 py-10 px-4 sm:px-6">
+            <div class="max-w-5xl mx-auto space-y-8">
+              <div class="border-l-4 border-supernova pl-4 space-y-2">
+                <div class="flex items-center gap-3 flex-wrap">
+                  <h2 class="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
+                    Aperçu In-Game
+                  </h2>
+                  <span class="bg-orange-500/10 text-orange-500 border border-orange-500/20 text-xs font-black uppercase tracking-wider px-2.5 py-1 rounded-md">
+                    Work in progress - V2.0
+                  </span>
+                </div>
+
+                <p class="text-sm text-muted-foreground max-w-xl leading-relaxed">
+                  Découvrez la traduction française en action. Les images présentées
+                  ci-dessous proviennent de la future mise à jour 2.0 (en cours de
+                  développement) et ne représentent pas le rendu final.
+                </p>
+              </div>
+
+              <ScreenshotGallery screenshots={screenshots} client:visible />
+            </div>
+          </section>
+        </>
+      )
+    }
   </main>
 
   <Footer />

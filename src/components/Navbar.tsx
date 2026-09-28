@@ -30,18 +30,18 @@ const navLinks: NavItem[] = [
     imgOff: "/assets/nav/wiki_off.webp",
     imgOn: "/assets/nav/wiki_on.webp",
   },
-  {
-    name: "Actu",
-    href: "/actualites",
-    imgOff: "/assets/nav/",
-    imgOn: "/assets/nav/",
-  },
-  {
-    name: "Jeux & Mods",
-    href: "/jeux",
-    imgOff: "/assets/nav/",
-    imgOn: "/assets/nav/",
-  },
+//  {
+//    name: "Actu",
+//    href: "/actualites",
+//    imgOff: "/assets/nav/",
+//    imgOn: "/assets/nav/",
+//  },
+//  {
+//    name: "Jeux & Mods",
+//    href: "/jeux",
+//    imgOff: "/assets/nav/",
+//    imgOn: "/assets/nav/",
+//  },
   {
     name: "Tutoriel",
     href: "/tutoriel",

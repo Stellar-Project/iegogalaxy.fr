@@ -30,7 +30,10 @@ interface ScreenshotCarouselProps {
   onSelect: (src: string) => void;
 }
 
-export function ScreenshotCarousel({ screenshots = [], onSelect }: ScreenshotCarouselProps) {
+export function ScreenshotCarousel({
+  screenshots = [],
+  onSelect,
+}: ScreenshotCarouselProps) {
   const [isPaused, setIsPaused] = useState(false);
   const [[page, direction], setPage] = useState([0, 0]);
 
@@ -63,102 +66,91 @@ export function ScreenshotCarousel({ screenshots = [], onSelect }: ScreenshotCar
   if (screenshots.length === 0) return null;
 
   return (
-    <section className="relative z-10 py-20 px-4 sm:px-6 overflow-hidden">
-      <div className="max-w-5xl mx-auto space-y-10">
-        <div className="border-l-4 border-supernova pl-4 space-y-1">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
-            Aperçu In-Game
-          </h2>
-          <p className="text-sm text-muted-foreground max-w-xl">
-            Découvrez la traduction française en action directement sur les dialogues, menus et cinématiques.
-          </p>
+    <div className="my-8">
+      <div
+        className="relative w-full aspect-video md:aspect-video max-w-4xl mx-auto bg-background rounded-lg overflow-hidden border border-border group shadow-md"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+      >
+        <AnimatePresence initial={false} custom={direction}>
+          <motion.img
+            key={page}
+            src={screenshots[imageIndex]?.imageUrl}
+            custom={direction}
+            variants={slideVariants}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={{
+              x: { duration: 0.4, ease: "easeInOut" },
+              opacity: { duration: 0.25 },
+            }}
+            drag="x"
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={1}
+            onDragEnd={(_, { offset, velocity }) => {
+              const swipe = swipePower(offset.x, velocity.x);
+
+              if (swipe < -swipeConfidenceThreshold) {
+                paginate(1);
+              } else if (swipe > swipeConfidenceThreshold) {
+                paginate(-1);
+              }
+            }}
+            onClick={() =>
+              screenshots[imageIndex] &&
+              onSelect(screenshots[imageIndex].imageUrl)
+            }
+            className="absolute inset-0 w-full h-full object-contain cursor-grab active:cursor-grabbing select-none"
+            alt={`Capture de jeu ${imageIndex + 1}`}
+            loading="lazy"
+            decoding="async"
+          />
+        </AnimatePresence>
+
+        <div className="absolute inset-0 pointer-events-none flex items-center justify-between px-3 sm:px-5 z-10">
+          <Button
+            variant="secondary"
+            size="icon"
+            className="pointer-events-auto rounded-full hover:bg-primary hover:text-primary-foreground border-border w-10 h-10 sm:w-12 sm:h-12 shadow-lg"
+            onClick={() => paginate(-1)}
+            aria-label="Image précédente"
+          >
+            <ChevronLeft size={20} />
+          </Button>
+          <Button
+            variant="secondary"
+            size="icon"
+            className="pointer-events-auto rounded-full hover:bg-primary hover:text-primary-foreground border-border w-10 h-10 sm:w-12 sm:h-12 shadow-lg"
+            onClick={() => paginate(1)}
+            aria-label="Image suivante"
+          >
+            <ChevronRight size={20} />
+          </Button>
         </div>
 
-        <div
-          className="relative w-full aspect-video md:aspect-video max-w-4xl mx-auto bg-background rounded-lg overflow-hidden border border-border group"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-        >
-          <AnimatePresence initial={false} custom={direction}>
-            <motion.img
-              key={page}
-              src={screenshots[imageIndex]?.imageUrl}
-              custom={direction}
-              variants={slideVariants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              transition={{
-                x: { duration: 0.4, ease: "easeInOut" },
-                opacity: { duration: 0.25 },
-              }}
-              drag="x"
-              dragConstraints={{ left: 0, right: 0 }}
-              dragElastic={1}
-              onDragEnd={(_, { offset, velocity }) => {
-                const swipe = swipePower(offset.x, velocity.x);
+        <div className="absolute top-4 right-4 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity z-10">
+          <div className="bg-background/90 backdrop-blur-sm border border-border px-3 py-1.5 rounded-full text-xs text-foreground font-medium flex items-center gap-1.5 shadow-md">
+            <ZoomIn size={14} className="text-primary" /> Cliquer pour agrandir
+          </div>
+        </div>
 
-                if (swipe < -swipeConfidenceThreshold) {
-                  paginate(1);
-                } else if (swipe > swipeConfidenceThreshold) {
-                  paginate(-1);
-                }
-              }}
-              onClick={() =>
-                screenshots[imageIndex] &&
-                onSelect(screenshots[imageIndex].imageUrl)
-              }
-              className="absolute inset-0 w-full h-full object-contain cursor-grab active:cursor-grabbing select-none"
-              alt={`Capture de jeu ${imageIndex + 1}`}
-              loading="lazy"
-              decoding="async"
+        <div className="absolute bottom-4 left-0 right-0 flex justify-center items-center gap-2 z-10">
+          {screenshots.map((_, idx) => (
+            <button
+              key={idx}
+              type="button"
+              onClick={() => goToSlide(idx)}
+              aria-label={`Aller à la capture ${idx + 1}`}
+              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer shadow-sm ${
+                idx === imageIndex
+                  ? "w-8 bg-primary"
+                  : "w-2 bg-muted-foreground/40 hover:bg-muted-foreground/70"
+              }`}
             />
-          </AnimatePresence>
-
-          <div className="absolute inset-0 pointer-events-none flex items-center justify-between px-3 sm:px-5 z-10">
-            <Button
-              variant="secondary"
-              size="icon"
-              className="pointer-events-auto rounded-full hover:bg-primary hover:text-primary-foreground border-border w-10 h-10 sm:w-12 sm:h-12"
-              onClick={() => paginate(-1)}
-              aria-label="Image précédente"
-            >
-              <ChevronLeft size={20} />
-            </Button>
-            <Button
-              variant="secondary"
-              size="icon"
-              className="pointer-events-auto rounded-full hover:bg-primary hover:text-primary-foreground border-border w-10 h-10 sm:w-12 sm:h-12"
-              onClick={() => paginate(1)}
-              aria-label="Image suivante"
-            >
-              <ChevronRight size={20} />
-            </Button>
-          </div>
-
-          <div className="absolute top-4 right-4 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity z-10">
-            <div className="bg-background border border-border px-3 py-1.5 rounded-full text-xs text-foreground font-medium flex items-center gap-1.5">
-              <ZoomIn size={14} className="text-primary" /> Cliquer pour agrandir
-            </div>
-          </div>
-
-          <div className="absolute bottom-4 left-0 right-0 flex justify-center items-center gap-2 z-10">
-            {screenshots.map((_, idx) => (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => goToSlide(idx)}
-                aria-label={`Aller à la capture ${idx + 1}`}
-                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                  idx === imageIndex
-                    ? "w-8 bg-primary"
-                    : "w-2 bg-muted-foreground/40 hover:bg-muted-foreground/70"
-                }`}
-              />
-            ))}
-          </div>
+          ))}
         </div>
       </div>
-    </section>
+    </div>
   );
 }

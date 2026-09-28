@@ -108,9 +108,11 @@ export function TutorialClientView() {
             À propos du patch français
           </AlertTitle>
           <AlertDescription className="text-xs leading-relaxed font-medium text-muted-foreground sm:text-sm">
-            Ce patch traduit les dialogues, l'histoire principale, les noms de
-            techniques, les talents et les interfaces pour vous offrir une
-            immersion complète en français.
+            <span>
+              Ce patch traduit les dialogues, l'histoire principale, les noms de
+              techniques, les talents et les interfaces pour vous offrir une
+              immersion complète en français.
+            </span>
           </AlertDescription>
         </Alert>
 
@@ -130,13 +132,15 @@ export function TutorialClientView() {
               Pas encore équipé ?
             </AlertTitle>
             <AlertDescription className="text-xs leading-relaxed font-medium text-muted-foreground sm:text-sm">
-              Si votre 3DS n'est pas encore sous{" "}
-              <strong className="font-black text-foreground">
-                Custom Firmware (CFW)
-              </strong>{" "}
-              ou si vous n'avez pas installé d'
-              <strong className="font-black text-foreground">émulateur</strong>,
-              consultez d'abord ces guides :
+              <span>
+                Si votre 3DS n'est pas encore sous{" "}
+                <strong className="font-black text-foreground">
+                  Custom Firmware (CFW)
+                </strong>{" "}
+                ou si vous n'avez pas installé d'
+                <strong className="font-black text-foreground">émulateur</strong>,
+                consultez d'abord ces guides :
+              </span>
             </AlertDescription>
           </Alert>
 
@@ -226,12 +230,14 @@ export function TutorialClientView() {
               Étape Critique : Éviter les conflits de version
             </AlertTitle>
             <AlertDescription className="text-xs leading-relaxed font-medium text-muted-foreground sm:text-sm">
-              Si vous possédiez une version antérieure du patch ou une ROM
-              modifiée,{" "}
-              <strong className="font-black text-foreground">
-                supprimez les anciens dossiers
-              </strong>{" "}
-              avant d'installer la dernière mise à jour.
+              <span>
+                Si vous possédiez une version antérieure du patch ou une ROM
+                modifiée,{" "}
+                <strong className="font-black text-foreground">
+                  supprimez les anciens dossiers
+                </strong>{" "}
+                avant d'installer la dernière mise à jour.
+              </span>
             </AlertDescription>
           </Alert>
 
@@ -469,8 +475,10 @@ export function TutorialClientView() {
                 <Alert className="border-primary/30 bg-primary/10 text-foreground">
                   <Info className="h-4 w-4 shrink-0 text-primary" />
                   <AlertDescription className="text-xs font-medium sm:text-sm">
-                    Compatible avec Citra Nightly/Canary et Azahar Emulator sur
-                    Windows, macOS, Linux et Android.
+                    <span>
+                      Compatible avec Citra Nightly/Canary et Azahar Emulator sur
+                      Windows, macOS, Linux et Android.
+                    </span>
                   </AlertDescription>
                 </Alert>
 

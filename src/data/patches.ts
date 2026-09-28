@@ -33,15 +33,12 @@ export const patches: PatchVersion[] = [
   },
 ];
 
-// Récupérer la version la plus récente
 export function getLatestPatch(): PatchVersion | undefined {
   return patches.find(patch => patch.isLatest);
 }
 
-// Récupérer toutes les versions triées par date (plus récente en premier)
 export function getAllPatches(): PatchVersion[] {
   return patches.sort((a, b) => {
-    // Simple tri alphabétique inversé sur version pour l'instant
     return b.version.localeCompare(a.version);
   });
 }
