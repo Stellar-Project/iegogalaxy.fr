@@ -73,6 +73,32 @@ Tant que `published` n'est pas à `true`, l'article n'apparaît pas. Il est auto
 
 Ils sont lus automatiquement : la version du site vient de `package.json`, et la version du patch de la dernière entrée de `src/data/patches.ts` marquée `isLatest: true`. Les deux s'affichent en bas de page — rien à changer à la main.
 
+## Publier
+
+Deux scripts font le travail de bout en bout. Il faut juste une **clé SSH autorisée** sur le serveur (aucun mot de passe, aucun sudo).
+
+### Sortir une nouvelle version du patch
+
+```sh
+node scripts/release-patch.mjs 2.0 patch_supernova.zip patch_bigbang.zip \
+  --notes "Chapitre 1 retraduit et 99 % des images terminées."
+```
+
+Le script calcule les empreintes SHA256, téléverse les archives dans le dossier de la version, génère `manifest.json` et `sha256sums.txt`, fait pointer `latest/` sur la nouvelle version **par liens durs** (aucun doublon de 2 Go), met à jour `versions.json` lu par les patchers — en gardant l'historique et des URLs propres à chaque version — et ajoute l'entrée correspondante dans `src/data/patches.ts`.
+
+Options : `--date "28 Juin 2024"`, `--dry-run` (montre tout sans rien modifier), `--skip-site` (serveur de patchs uniquement).
+
+Toujours commencer par un `--dry-run` : il affiche les deux manifestes qui seraient publiés.
+
+### Mettre le site en ligne
+
+```sh
+scripts/deploy-site.sh            # build + déploiement + vérifications
+scripts/deploy-site.sh --dry-run  # simulation
+```
+
+Les fichiers sont remplacés un par un, puis les fichiers devenus inutiles sont supprimés — le site n'est jamais mis à plat. Un garde-fou abandonne l'opération si la comparaison de fichiers annonce trop de suppressions.
+
 ## Liens utiles
 
 - Le patcher Windows : [IEGOGALAXY_PATCHER_FR](https://github.com/Stellar-Project/IEGOGALAXY_PATCHER_FR)
