@@ -1,0 +1,21 @@
+---
+interface Props {
+  num?: string;
+  title: string;
+  desc?: string;
+  action?: { label: string; href: string };
+}
+
+const { num, title, desc, action } = Astro.props;
+---
+
+<div class="section-head">
+  <div class="section-head__main">
+    <div class="section-head__left">
+      {num && <span class="section-head__num num">{num}</span>}
+      <h2 class="section-head__title">{title}</h2>
+    </div>
+    {desc && <p class="section-head__desc">{desc}</p>}
+  </div>
+  {action && <a class="textlink" href={action.href}>{action.label}</a>}
+</div>

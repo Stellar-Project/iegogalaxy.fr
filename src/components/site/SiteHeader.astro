@@ -1,0 +1,163 @@
+---
+interface Props {
+  currentPath?: string;
+  overlay?: boolean;
+}
+
+const { currentPath = '/', overlay = false } = Astro.props;
+
+const navItems = [
+  { label: 'Accueil', href: '/', index: '01' },
+  { label: 'Téléchargement', href: '/telechargement', index: '02' },
+  { label: 'Tutoriel', href: '/tutoriel', index: '03' },
+  { label: 'Actualités', href: '/actualites', index: '04' },
+  { label: 'Wiki', href: '/wiki', index: '05' },
+  { label: 'À propos', href: '/apropos', index: '06' },
+  { label: 'FAQ', href: '/faq', index: '07' },
+];
+
+function isActive(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath === href || currentPath.startsWith(`${href}/`);
+}
+---
+
+<header class="site-header" data-overlay={overlay ? 'true' : 'false'} id="site-header">
+  <div class="shell shell--wide site-header__inner">
+    <a href="/" class="wordmark" aria-label="Stellar Project — accueil">
+      <span class="wordmark__name">Stellar Project</span>
+      <span class="wordmark__sub">Inazuma Eleven GO Galaxy · Traduction FR</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Navigation principale">
+      {
+        navItems.map((item) => (
+          <a
+            href={item.href}
+            class="site-nav__link"
+            aria-current={isActive(item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <div class="theme-switch" role="group" aria-label="Thème du site">
+        <button type="button" class="theme-switch__btn" data-theme-set="light" aria-pressed="true">
+          <span>Clair</span>
+        </button>
+        <button type="button" class="theme-switch__btn" data-theme-set="dark" aria-pressed="false">
+          <span>Sombre</span>
+        </button>
+      </div>
+    </nav>
+
+    <button
+      type="button"
+      class="burger"
+      id="nav-toggle"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+      aria-label="Ouvrir le menu"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div class="mobile-nav" id="mobile-nav">
+    <div class="shell">
+      <nav aria-label="Navigation mobile">
+        {
+          navItems.map((item) => (
+            <a
+              href={item.href}
+              class="mobile-nav__link"
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              <span class="mobile-nav__index num">{item.index}</span>
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+      <div style="padding-block: 1.35rem; border-top: 1px solid var(--line);">
+        <div class="theme-switch" role="group" aria-label="Thème du site">
+          <button type="button" class="theme-switch__btn" data-theme-set="light" aria-pressed="true">
+            <span>Clair</span>
+          </button>
+          <button type="button" class="theme-switch__btn" data-theme-set="dark" aria-pressed="false">
+            <span>Sombre</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const STORAGE_KEY = 'stellar-theme';
+
+  function applyTheme(theme: 'light' | 'dark') {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem(STORAGE_KEY, theme);
+    } catch {
+      /* stockage indisponible */
+    }
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-set]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.themeSet === theme));
+    });
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B0B0D' : '#F4F1EC');
+  }
+
+  function initTheme() {
+    const current = document.documentElement.getAttribute('data-theme');
+    applyTheme(current === 'dark' ? 'dark' : 'light');
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-set]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyTheme(btn.dataset.themeSet === 'dark' ? 'dark' : 'light');
+      });
+    });
+  }
+
+  function initNav() {
+    const toggle = document.getElementById('nav-toggle');
+    const panel = document.getElementById('mobile-nav');
+    const header = document.getElementById('site-header');
+    if (!toggle || !panel || !header) return;
+
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+      panel.classList.toggle('is-open', open);
+      if (header.dataset.overlay === 'true') header.classList.toggle('is-solid', open);
+    };
+
+    toggle.addEventListener('click', () => {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+    panel.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') setOpen(false);
+    });
+  }
+
+  function initOverlay() {
+    const header = document.getElementById('site-header');
+    if (!header || header.dataset.overlay !== 'true') return;
+    const update = () => {
+      const menuOpen = document.getElementById('nav-toggle')?.getAttribute('aria-expanded') === 'true';
+      header.classList.toggle('is-solid', window.scrollY > 32 || menuOpen);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  }
+
+  initTheme();
+  initNav();
+  initOverlay();
+</script>

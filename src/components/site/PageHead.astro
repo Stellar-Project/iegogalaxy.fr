@@ -1,0 +1,41 @@
+---
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  title: string;
+  desc?: string;
+  crumbs?: Crumb[];
+  meta?: string[];
+}
+
+const { title, desc, crumbs = [], meta = [] } = Astro.props;
+---
+
+<header class="page-head shell">
+  {
+    crumbs.length > 0 && (
+      <nav class="page-head__crumbs kicker" aria-label="Fil d'Ariane">
+        {crumbs.map((crumb, index) => (
+          <>
+            {index > 0 && <span class="sep" aria-hidden="true">/</span>}
+            {crumb.href ? <a href={crumb.href}>{crumb.label}</a> : <span class="kicker--ink">{crumb.label}</span>}
+          </>
+        ))}
+      </nav>
+    )
+  }
+  <h1 class="page-head__title">{title}</h1>
+  {desc && <p class="page-head__desc">{desc}</p>}
+  {
+    meta.length > 0 && (
+      <div class="meta-row" style="margin-top: 1.5rem;">
+        {meta.map((item) => (
+          <span class="kicker num">{item}</span>
+        ))}
+      </div>
+    )
+  }
+</header>
