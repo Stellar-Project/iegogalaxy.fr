@@ -31,21 +31,9 @@ const versions = [
 ];
 
 const platforms = [
-  {
-    label: 'Windows',
-    link: latest?.patcherWindowsLink,
-    note: 'Télécharger le patcher',
-  },
-  {
-    label: 'Nintendo 3DS',
-    link: latest?.patcher3DSLink,
-    note: 'Télécharger le patcher',
-  },
-  {
-    label: 'Linux',
-    link: latest?.patcherLinuxLink,
-    note: 'Bientôt disponible',
-  },
+  { label: 'Windows', link: latest?.patcherWindowsLink },
+  { label: 'Nintendo 3DS', link: latest?.patcher3DSLink },
+  { label: 'Linux', link: latest?.patcherLinuxLink },
 ];
 ---
 
@@ -115,12 +103,12 @@ const platforms = [
                           rel="noopener noreferrer"
                         >
                           <span>{platform.label}</span>
-                          <small>{platform.note}</small>
+                          <small>{platform.link ? 'Télécharger le patcher' : 'Bientôt disponible'}</small>
                         </a>
                       ) : (
                         <div class="platform-row">
                           <span>{platform.label}</span>
-                          <small>{platform.note}</small>
+                          <small>{platform.link ? 'Télécharger le patcher' : 'Bientôt disponible'}</small>
                         </div>
                       )}
                     </li>
