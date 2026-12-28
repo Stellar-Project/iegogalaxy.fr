@@ -495,13 +495,16 @@
     background: transparent;
     border: 0;
     color: inherit;
-    font-family: "Archivo", sans-serif;
-    font-size: 0.5938rem;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    padding-inline: 0.65rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-inline: 0.55rem;
     line-height: 1;
+  }
+  .theme-switch__icon {
+    display: block;
+    width: 14px;
+    height: 14px;
   }
   .theme-switch__btn + .theme-switch__btn {
     border-left: 1px solid currentColor;
@@ -512,10 +515,10 @@
   .theme-switch__btn[aria-pressed="true"] {
     background-color: currentColor;
   }
-  .theme-switch__btn[aria-pressed="true"] > span {
+  .theme-switch__btn[aria-pressed="true"] > .theme-switch__icon {
     color: var(--paper);
   }
-  .site-header[data-overlay="true"]:not(.is-solid) .theme-switch__btn[aria-pressed="true"] > span {
+  .site-header[data-overlay="true"]:not(.is-solid) .theme-switch__btn[aria-pressed="true"] > .theme-switch__icon {
     color: #12100e;
   }
 
