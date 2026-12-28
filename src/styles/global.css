@@ -94,11 +94,11 @@
 
 @layer base {
   * {
-    border-color: hsl(var(--border) / 1);
+    border-color: var(--border);
   }
   body {
-    background-color: hsl(var(--background) / 1);
-    color: hsl(var(--foreground) / 1);
+    background-color: var(--background);
+    color: var(--foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -106,11 +106,11 @@
   h1, h2, h3, h4, h5, h6 {
     font-weight: 900;
     letter-spacing: -0.025em;
-    color: hsl(var(--foreground) / 1);
+    color: var(--foreground);
   }
   b, strong {
     font-weight: 900;
-    color: hsl(var(--foreground) / 1);
+    color: var(--foreground);
   }
   button:not(:disabled), [role="button"]:not(:disabled) {
     cursor: pointer;

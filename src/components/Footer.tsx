@@ -2,6 +2,8 @@ import { Heart, Code2, Rss } from "lucide-react";
 import { RiTwitterXLine, RiGithubLine, RiYoutubeLine } from "@remixicon/react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { siteConfig } from "@/data/site-config";
+import { version as siteVersion } from "../../package.json";
 
 interface FooterProps {
   patchVersion?: string;
@@ -9,34 +11,34 @@ interface FooterProps {
 
 export function Footer({ patchVersion = "?" }: FooterProps) {
   const currentYear = new Date().getFullYear();
-  const websiteVersion = "v1.3.0"; 
+  const websiteVersion = `v${siteVersion}`; 
 
   const socialLinks = [
     {
       icon: RiTwitterXLine,
-      href: "https://x.com/INEGGSNBBFR",
+      href: siteConfig.social.twitter,
       colorClass: "hover:text-primary hover:bg-primary/10",
       label: "Twitter / X",
     },
     {
       icon: RiGithubLine,
-      href: "https://github.com/Stellar-Project",
+      href: siteConfig.social.github,
       colorClass: "hover:text-foreground hover:bg-secondary",
       label: "GitHub",
     },
     {
       icon: RiYoutubeLine,
-      href: "https://www.youtube.com/channel/UClqF38koy3zeCTdFDkEIXbg",
+      href: siteConfig.social.youtube,
       colorClass: "hover:text-destructive hover:bg-destructive/10",
       label: "YouTube",
     },
     {
       icon: Rss,
-      href: "/rss.xml",
+      href: siteConfig.social.rss,
       colorClass: "hover:text-accent hover:bg-accent/10",
       label: "Flux RSS",
     },
-  ];
+  ].filter((social) => Boolean(social.href));
 
   return (
     <footer className="relative bg-background text-muted-foreground text-sm overflow-hidden z-20 border-t border-border">

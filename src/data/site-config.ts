@@ -25,7 +25,9 @@ export interface SiteConfig {
   social: {
     discord?: string;
     twitter?: string;
+    github?: string;
     youtube?: string;
+    rss?: string;
   };
 }
 
@@ -52,12 +54,14 @@ export const siteConfig: SiteConfig = (() => {
     siteName: "Inazuma Eleven GO Galaxy - Stellar Project",
     siteDescription: "Projet de traduction française d'Inazuma Eleven GO Galaxy",
     siteUrl: "https://iegogalaxy.fr",
-    ogImage: "/assets/og-image.jpg",
+    ogImage: "/assets/global/og-image.jpg",
     
     social: {
-      discord: "#",
-      twitter: "#",
-      youtube: "#",
+      discord: "https://discord.gg/stellarproject",
+      twitter: "https://x.com/INEGGSNBBFR",
+      github: "https://github.com/Stellar-Project",
+      youtube: "https://www.youtube.com/channel/UClqF38koy3zeCTdFDkEIXbg",
+      rss: "/rss.xml",
     },
   };
 })();

@@ -16,7 +16,7 @@ import {
   DiscordMemberCard,
   type TeamMember as CardTeamMember,
 } from "@/components/DiscordMemberCard"
-import type { Credit } from "@/api/types"
+import type { Credit } from "@/data/credits"
 
 const iconMap: Record<string, React.ElementType> = {
   "Graphismes & Visuels": Palette,

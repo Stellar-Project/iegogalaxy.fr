@@ -20,13 +20,14 @@ const canonicalURL = new URL(Astro.url.pathname, siteConfig.siteUrl);
 
 <!doctype html>
 <html lang="fr">
-  <script defer src="https://stats.iegogalaxy.fr/stellar.js" data-website-id="2b22b2ef-0061-423b-ab64-e094c1b81041"></script>
-  <script defer src="https://stats.iegogalaxy.fr/stellar.js" data-website-id="2b22b2ef-0061-423b-ab64-e094c1b81041"></script>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
+
+    <!-- Analytics -->
+    <script defer src="https://stats.iegogalaxy.fr/stellar.js" data-website-id="2b22b2ef-0061-423b-ab64-e094c1b81041"></script>
     
     <!-- PWA Manifest & Theme -->
     <link rel="manifest" href="/manifest.json" />
