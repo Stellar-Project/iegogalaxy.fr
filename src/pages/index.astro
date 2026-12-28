@@ -1,108 +1,301 @@
 ---
-import Layout from "@/layouts/Layout.astro";
-import { Navbar } from "@/components/Navbar";
-import { HeroSection } from "@/components/HeroSection";
-import { AboutSection } from "@/components/AboutSection";
-import { NewsSection } from "@/components/NewsSection";
-import { ResourcesSection } from "@/components/ResourcesSection";
-import { ScreenshotGallery } from "@/components/ScreenshotGallery";
-import { Footer } from "@/components/Footer";
+import Layout from '@/layouts/Layout.astro';
+import SectionHead from '@/components/site/SectionHead.astro';
+import { ScreenshotGallery } from '@/components/ScreenshotGallery';
 
-import { getLatestPatch } from "@/data/patches";
-import { getAllHeroBackgrounds } from "@/data/hero";
-import { getPublishedScreenshots } from "@/data/screenshots";
-import { siteConfig } from "@/data/site-config";
-import { getPublishedFaq } from "@/data/faq";
-import { getCollection } from "astro:content";
+import { getLatestPatch } from '@/data/patches';
+import { getAllHeroBackgrounds } from '@/data/hero';
+import { getPublishedScreenshots } from '@/data/screenshots';
+import { getPublishedFaq } from '@/data/faq';
+import { getCollection } from 'astro:content';
 
 const latestPatch = getLatestPatch();
 const heroBackgrounds = getAllHeroBackgrounds();
-const screenshots = getPublishedScreenshots();
-const currentPath = Astro.url.pathname;
-const faq = getPublishedFaq();
+const screenshots = getPublishedScreenshots().slice(0, 10);
+const faq = getPublishedFaq().slice(0, 3);
 
-const allBlogPosts = await getCollection("actualites");
-const posts = allBlogPosts
-  .map((post) => ({
-    id: post.id,
-    slug: post.id,
-    title: post.data.title,
-    category: post.data.category,
-    createdAt: post.data.date || new Date(),
-    excerpt: post.data.excerpt || "",
-  }))
-  .sort(
-    (a, b) => new Date(b.createdAt).valueOf() - new Date(a.createdAt).valueOf(),
-  );
+const posts = (await getCollection('actualites'))
+  .filter((post) => post.data.published)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const thumbs = [
+  '/assets/screenshots/Screenshots-4.webp',
+  '/assets/screenshots/menu_supernova.webp',
+  '/assets/screenshots/Screenshots-2.webp',
+  '/assets/screenshots/Screenshots-9.webp',
+];
+
+const formatDate = (date: Date) =>
+  new Intl.DateTimeFormat('fr-FR', { year: 'numeric', month: '2-digit', day: '2-digit' })
+    .format(date)
+    .replace(/\//g, '.');
+
+const contributors = [
+  { name: 'Kotei Project', role: 'Base technique, icônes & objets' },
+  { name: 'Umanse', role: 'Traduction du mode histoire' },
+  { name: 'MrFox4', role: 'Techniques spéciales & totems' },
+  { name: 'Stellar Project', role: 'Finalisation, révision intégrale & polish 100%' },
+];
+
+const resourceLinks = [
+  {
+    title: 'Wiki complet',
+    desc: 'Joueurs, techniques, esprits guerriers et objets',
+    href: '/wiki',
+  },
+  {
+    title: "Centre d'aide & FAQ",
+    desc: 'Réponses aux questions les plus courantes',
+    href: '/faq',
+  },
+  {
+    title: 'Guides & tutoriels',
+    desc: 'Installation pas-à-pas sur 3DS et émulateur',
+    href: '/tutoriel',
+  },
+];
 ---
 
-<Layout title="Stellar Project - Inazuma Eleven GO Galaxy">
-  <Navbar currentPath={currentPath} client:load />
+<Layout title="Stellar Project - Inazuma Eleven GO Galaxy" heroMode>
+  <main id="contenu" class="flex-1">
+    <!-- 1. Bandeau plein écran — key art -->
+    <section class="hero" aria-label="Inazuma Eleven GO Galaxy">
+      <div class="hero__media">
+        {
+          heroBackgrounds.map((bg, index) => (
+            <img
+              class="hero__slide"
+              src={bg.imageUrl}
+              alt={index === 0
+                ? 'Illustration principale : les équipes de Big Bang et de Supernova'
+                : "Illustration promotionnelle d'Inazuma Eleven GO Galaxy"}
+              loading={index === 0 ? 'eager' : 'lazy'}
+              fetchpriority={index === 0 ? 'high' : 'auto'}
+              decoding="async"
+            />
+          ))
+        }
+      </div>
+      <div class="hero__veil"></div>
 
-  <main class="flex-1">
-    <HeroSection
-      backgrounds={heroBackgrounds}
-      latestPatch={latestPatch}
-      client:load
-    />
+      <div class="hero__inner shell shell--wide">
+        <p class="hero__kicker kicker">
+          <span class="dot" aria-hidden="true"></span>
+          Traduction française non officielle
+          <span class="dot" aria-hidden="true"></span>
+          Nintendo 3DS
+        </p>
 
-    <div class="relative z-10 flex items-center justify-center py-6">
-      <span class="h-px w-24 bg-accent/40"></span>
-    </div>
+        <h1 class="hero__title display">Inazuma Eleven<br />Go Galaxy</h1>
 
-    <AboutSection client:visible />
+        <p class="hero__sub">
+          <span class="hero__accent">Stellar Project</span>
+          <span class="sep" aria-hidden="true"></span>
+          <span class="kicker">Supernova / Big Bang</span>
+        </p>
 
-    {
-      siteConfig.showBlog !== false && (
-        <>
-          <div class="relative z-10 flex items-center justify-center py-6">
-            <span class="h-px w-24 bg-accent/40" />
-          </div>
-          <NewsSection posts={posts} client:visible />
-        </>
-      )
-    }
+        <p class="hero__hook">
+          Redécouvrez Inazuma Eleven GO Galaxy en français intégral.
+        </p>
 
-    <div class="relative z-10 flex items-center justify-center py-6">
-      <span class="h-px w-24 bg-accent/40"></span>
-    </div>
+        <div class="hero__actions">
+          <a class="btn btn-primary" href="/telechargement">Télécharger</a>
+          <a class="btn btn-onart" href="/tutoriel">Tutoriel</a>
+        </div>
+      </div>
 
-    <ResourcesSection faqData={faq || []} client:visible />
+      <div class="hero__meta">
+        <div class="shell shell--wide hero__meta-inner">
+          <span class="kicker num">Patch v{latestPatch?.version ?? '?'} — {latestPatch?.date ?? ''}</span>
+          <span class="kicker num">Taille {latestPatch?.size ?? ''}</span>
+          <span class="kicker">Nintendo 3DS · Émulateur Azahar</span>
+          <span class="kicker">Version 2.0 en développement</span>
+        </div>
+      </div>
+    </section>
 
-    {
-      siteConfig.showScreenshots !== false && (
-        <>
-          <div class="relative z-10 flex items-center justify-center py-6">
-            <span class="h-px w-24 bg-accent/40" />
-          </div>
-          
-          {/* Section Aperçu In-Game parfaitement alignée et centrée */}
-          <section class="relative z-10 py-10 px-4 sm:px-6">
-            <div class="max-w-5xl mx-auto space-y-8">
-              <div class="border-l-4 border-supernova pl-4 space-y-2">
-                <div class="flex items-center gap-3 flex-wrap">
-                  <h2 class="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
-                    Aperçu In-Game
-                  </h2>
-                  <span class="bg-orange-500/10 text-orange-500 border border-orange-500/20 text-xs font-black uppercase tracking-wider px-2.5 py-1 rounded-md">
-                    Work in progress - V2.0
-                  </span>
+    <!-- 2. Bandeau d'informations clés -->
+    <section class="shell shell--wide" style="padding-block: clamp(2.25rem, 4.5vw, 3.25rem);">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th scope="col">Version du patch</th>
+            <th scope="col">Date de sortie</th>
+            <th scope="col">Taille</th>
+            <th scope="col">Plateformes</th>
+            <th scope="col">État actuel</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Version" class="num">v{latestPatch?.version ?? '?'}</td>
+            <td data-label="Date de sortie" class="num">{latestPatch?.date ?? ''}</td>
+            <td data-label="Taille" class="num">{latestPatch?.size ?? ''}</td>
+            <td data-label="Plateformes">
+              Nintendo 3DS
+              <small>Émulateur Azahar — PC & Android</small>
+            </td>
+            <td data-label="État actuel" class="is-accent">
+              V2.0 en développement
+              <small>Retraduction complète du jeu en cours</small>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 3. Actualités -->
+    <section class="section" style="padding-top: clamp(1.5rem, 3vw, 2.5rem);">
+      <div class="shell shell--wide">
+        <SectionHead
+          title="Actualités"
+          desc="Suivez l'avancement des patchs, événements et sorties de la team Stellar Project."
+          action={{ label: 'Toutes les actualités', href: '/actualites' }}
+        />
+
+        <div class="news-list">
+          {
+            posts.map((post, index) => (
+              <a class="news-row" href={`/actualites/${post.id}`}>
+                <time class="news-row__date num" datetime={post.data.date.toISOString()}>
+                  {formatDate(post.data.date)}
+                </time>
+                <span class="news-row__cat">{post.data.category}</span>
+                <div class="news-row__body">
+                  <h3 class="news-row__title">{post.data.title}</h3>
+                  {post.data.excerpt && <p class="news-row__excerpt">{post.data.excerpt}</p>}
                 </div>
+                <img
+                  class="news-row__thumb"
+                  src={thumbs[index % thumbs.length]}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </section>
 
-                <p class="text-sm text-muted-foreground max-w-xl leading-relaxed">
-                  Découvrez la traduction française en action. Les images présentées
-                  ci-dessous proviennent de la future mise à jour 2.0 (en cours de
-                  développement) et ne représentent pas le rendu final.
-                </p>
-              </div>
+    <!-- 4. Sections numérotées -->
+    <section class="section">
+      <div class="shell shell--wide">
+        <SectionHead
+          num="01"
+          title="À propos"
+          desc="L'histoire d'un opus resté exclusif au Japon, ressuscité et traduit en français par une communauté de passionnés."
+          action={{ label: "L'équipe du projet", href: '/apropos' }}
+        />
 
-              <ScreenshotGallery screenshots={screenshots} client:visible />
+        <div class="split">
+          <div>
+            <h3 class="kicker kicker--amber">Origine & contexte</h3>
+            <div class="prose-body" style="margin-top: 1.15rem;">
+              <p style="margin-top: 1rem;">
+                <strong>Level-5</strong> a officiellement sorti <strong>Inazuma Eleven GO
+                Galaxy</strong> (Supernova & Big Bang) sur Nintendo 3DS au Japon le 5 décembre
+                2013.
+              </p>
+              <p style="margin-top: 1rem;">
+                Alors que la localisation européenne était très attendue par les fans, la sortie a
+                été bloquée suite à un conflit juridique lié à la marque déposée « Galaxy » avec
+                l'entreprise MSC Technologies, aboutissant à l'abandon officiel en 2018.
+              </p>
             </div>
-          </section>
-        </>
-      )
-    }
-  </main>
+            <p style="margin-top: 1.75rem;">
+              <a
+                class="textlink"
+                href="https://inazuma-eleven.fandom.com/fr/wiki/Inazuma_Eleven_GO_Galaxy_(Jeu)"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Fiche historique complète</a>
+            </p>
+          </div>
 
-  <Footer />
+          <div>
+            <h3 class="kicker kicker--amber">L'aventure de la traduction</h3>
+            <div style="margin-top: 1.35rem;">
+              {
+                contributors.map((contributor) => (
+                  <div class="stat-line">
+                    <span>{contributor.role}</span>
+                    <b>{contributor.name}</b>
+                  </div>
+                ))
+              }
+            </div>
+            <p style="margin-top: 1.35rem; font-size: 0.8125rem; color: var(--ink-faint);">
+              Un projet bénévole réalisé par et pour les fans de la franchise.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell shell--wide">
+        <SectionHead
+          num="02"
+          title="Ressources"
+          desc="Tout le nécessaire pour installer, configurer et maîtriser le jeu."
+        />
+
+        <div class="split">
+          <div class="link-rows">
+            {
+              resourceLinks.map((link, index) => (
+                <a class="link-row" href={link.href}>
+                  <span class="link-row__index num">{String(index + 1).padStart(2, '0')}</span>
+                  <span>
+                    <span class="link-row__title display">{link.title}</span>
+                    <span class="link-row__desc">{link.desc}</span>
+                  </span>
+                  <span class="link-row__go">Consulter</span>
+                </a>
+              ))
+            }
+          </div>
+
+          <div>
+            <h3 class="kicker kicker--amber">Questions fréquentes</h3>
+            <div style="margin-top: 1.15rem;">
+              {
+                faq.map((item) => (
+                  <details class="faq-item">
+                    <summary>
+                      <span class="faq-item__cat num">{item.category}</span>
+                      <span class="faq-item__q">{item.question}</span>
+                      <span class="faq-item__sign" aria-hidden="true" />
+                    </summary>
+                    <div class="faq-item__a">{item.answer}</div>
+                  </details>
+                ))
+              }
+            </div>
+            <p style="margin-top: 1.75rem;">
+              <a class="textlink" href="/faq">Toutes les questions</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. En jeu -->
+    <section class="section">
+      <div class="shell shell--wide">
+        <SectionHead
+          num="03"
+          title="En jeu"
+          desc="Découvrez la traduction française en action. Les images présentées ci-dessous proviennent de la future mise à jour 2.0 (en cours de développement) et ne représentent pas le rendu final."
+          action={{ label: 'Télécharger le patch', href: '/telechargement' }}
+        />
+      </div>
+
+      <div class="shell shell--wide">
+        <ScreenshotGallery screenshots={screenshots} client:visible />
+      </div>
+    </section>
+  </main>
 </Layout>

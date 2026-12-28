@@ -1,36 +1,58 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { Navbar } from '@/components/Navbar';
-import { Footer } from '@/components/Footer';
-import { GamesClientView } from '@/components/GamesClientView';
+import PageHead from '@/components/site/PageHead.astro';
+import SectionHead from '@/components/site/SectionHead.astro';
 import { getCollection } from 'astro:content';
 
-const allGames = await getCollection('games', ({ data }) => data.published);
-
-const games = allGames
-  .map((game) => ({
-    id: game.id,
-    slug: game.id,
-    name: game.data.name,
-    description: game.data.description,
-    imageUrl: game.data.imageUrl,
-    status: game.data.status,
-    releaseDate: game.data.releaseDate,
-    downloadUrl: game.data.downloadUrl,
-    fileSize: game.data.fileSize,
-    sortOrder: game.data.sortOrder,
-  }))
-  .sort((a, b) => a.sortOrder - b.sortOrder);
-
-const currentPath = Astro.url.pathname;
+const games = (await getCollection('games', ({ data }) => data.published)).sort(
+  (a, b) => a.data.sortOrder - b.data.sortOrder
+);
 ---
 
-<Layout title="Jeux & Mods - Stellar Project">
-  <Navbar currentPath={currentPath} client:load />
-  
-  <main class="flex-1">
-    <GamesClientView games={games} client:load />
-  </main>
+<Layout
+  title="Jeux & mods - Stellar Project"
+  description="Les autres projets et modifications disponibles autour d'Inazuma Eleven GO Galaxy."
+>
+  <main id="contenu" class="flex-1">
+    <PageHead
+      crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Jeux & mods' }]}
+      title="Jeux & mods"
+      desc="Découvrir les autres projets et modifications disponibles."
+    />
 
-  <Footer />
+    <section class="shell section">
+      {
+        games.length === 0 ? (
+          <div class="empty-state">
+            <span class="empty-state__label kicker">Section en préparation</span>
+            <h2 class="empty-state__title">Aucun projet publié pour le moment</h2>
+            <p class="empty-state__text">
+              Cette section présentera les autres projets et modifications disponibles. Le contenu
+              arrive prochainement — merci de votre patience.
+            </p>
+            <div class="empty-state__actions">
+              <a class="btn btn-primary btn-small" href="/telechargement">Télécharger le patch</a>
+              <a class="btn btn-outline btn-small" href="/actualites">Voir les actualités</a>
+            </div>
+          </div>
+        ) : (
+          <>
+            <SectionHead num="01" title="Projets" desc="Les projets et modifications disponibles." />
+            <div class="link-rows">
+              {games.map((game, index) => (
+                <a class="link-row" href={`/jeux/${game.id}`}>
+                  <span class="link-row__index num">{String(index + 1).padStart(2, '0')}</span>
+                  <span>
+                    <span class="link-row__title display">{game.data.name}</span>
+                    <span class="link-row__desc">{game.data.description}</span>
+                  </span>
+                  <span class="link-row__go">{game.data.status}</span>
+                </a>
+              ))}
+            </div>
+          </>
+        )
+      }
+    </section>
+  </main>
 </Layout>

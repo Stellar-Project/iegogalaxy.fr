@@ -1,18 +1,108 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { Navbar } from '@/components/Navbar';
-import { Footer } from '@/components/Footer';
-import { SiteNavigationClientView } from '@/components/SiteNavigationClientView';
+import PageHead from '@/components/site/PageHead.astro';
+import SectionHead from '@/components/site/SectionHead.astro';
 
-const currentPath = Astro.url.pathname;
+const sections = [
+  {
+    title: 'Le site',
+    links: [
+      {
+        label: 'Accueil',
+        href: '/',
+        description: 'Présentation du projet, dernières actualités et accès rapide au patch.',
+      },
+      {
+        label: 'À propos',
+        href: '/apropos',
+        description: "L'histoire du projet, l'équipe et les remerciements.",
+      },
+      {
+        label: 'FAQ',
+        href: '/faq',
+        description: 'Réponses aux questions les plus fréquentes sur le patch et son installation.',
+      },
+    ],
+  },
+  {
+    title: 'Traduction & téléchargement',
+    links: [
+      {
+        label: 'Téléchargement',
+        href: '/telechargement',
+        description: 'Récupérer la dernière version du patch de traduction française.',
+      },
+      {
+        label: "Tutoriel d'installation",
+        href: '/tutoriel',
+        description: 'Guide pas à pas pour installer le patch sur Citra, Azahar ou une 3DS.',
+      },
+      {
+        label: 'Jeux & mods',
+        href: '/jeux',
+        description: 'Découvrir les autres projets et modifications disponibles.',
+      },
+    ],
+  },
+  {
+    title: 'Ressources & communauté',
+    links: [
+      {
+        label: 'Wiki & outils',
+        href: '/wiki',
+        description: 'Documentation technique et outils utilisés pour la traduction du jeu.',
+      },
+      {
+        label: 'Flux RSS',
+        href: '/rss.xml',
+        description: 'Suivre les actualités du projet directement depuis votre lecteur de flux.',
+      },
+    ],
+  },
+  {
+    title: 'Informations légales',
+    links: [
+      {
+        label: 'Mentions légales',
+        href: '/mentions-legales',
+        description: "Droits d'auteur, propriété intellectuelle, hébergement et confidentialité.",
+      },
+    ],
+  },
+];
 ---
 
-<Layout title="Plan du site - Stellar Project">
-  <Navbar currentPath={currentPath} client:load />
-  
-  <main class="flex-1">
-    <SiteNavigationClientView client:load />
-  </main>
+<Layout
+  title="Plan du site - Stellar Project"
+  description="Toutes les pages du site Stellar Project, regroupées par catégorie."
+>
+  <main id="contenu" class="flex-1">
+    <PageHead
+      crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Plan du site' }]}
+      title="Plan du site"
+      desc="Toutes les pages du site Stellar Project, regroupées par catégorie."
+    />
 
-  <Footer />
+    <section class="shell">
+      {
+        sections.map((section, index) => (
+          <div class="sitemap-group">
+            <SectionHead num={String(index + 1).padStart(2, '0')} title={section.title} />
+            <div class="link-rows">
+              {section.links.map((link) => (
+                <a class="link-row" href={link.href}>
+                  <span class="link-row__index" aria-hidden="true">—</span>
+                  <span>
+                    <span class="link-row__title display">{link.label}</span>
+                    <span class="link-row__desc">{link.description}</span>
+                  </span>
+                  <span class="link-row__go">Ouvrir</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </section>
+  </main>
 </Layout>

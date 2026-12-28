@@ -1,20 +1,62 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { Navbar } from '@/components/Navbar';
-import { Footer } from '@/components/Footer';
-import { getPublishedFaq } from '@/data/faq';
-import { FaqClientView } from '@/components/FaqClientView';
+import PageHead from '@/components/site/PageHead.astro';
+import { getFaqByCategory, getPublishedFaq } from '@/data/faq';
 
+const grouped = getFaqByCategory();
+const categories = Object.keys(grouped);
 const items = getPublishedFaq();
-const currentPath = Astro.url.pathname;
 ---
 
-<Layout title="Foire Aux Questions (FAQ) - Stellar Project">
-  <Navbar currentPath={currentPath} client:load />
-  
-  <main class="flex-1">
-    <FaqClientView items={items} client:load />
-  </main>
+<Layout
+  title="Foire aux questions (FAQ) - Stellar Project"
+  description="Installation, compatibilités, sauvegardes : les réponses aux questions les plus fréquentes sur le patch français d'Inazuma Eleven GO Galaxy."
+>
+  <main id="contenu" class="flex-1">
+    <PageHead
+      crumbs={[{ label: 'Accueil', href: '/' }, { label: 'FAQ' }]}
+      title="Foire aux questions"
+      desc="Trouvez rapidement des réponses aux interrogations les plus fréquentes concernant l'installation, les compatibilités et l'avancement du patch."
+      meta={[`${items.length} questions`]}
+    />
 
-  <Footer />
+    <section class="shell section">
+      {
+        categories.length === 0 ? (
+          <div class="empty-state">
+            <span class="empty-state__label kicker">En préparation</span>
+            <h2 class="empty-state__title">Aucune question pour le moment</h2>
+            <p class="empty-state__text">
+              La foire aux questions est en cours de rédaction. En attendant, rejoignez le Discord
+              du projet pour poser vos questions à l'équipe.
+            </p>
+          </div>
+        ) : (
+          categories.map((category) => (
+            <div class="faq-group">
+              <h2 class="kicker kicker--amber">{category}</h2>
+              <div style="margin-top: 1.15rem;">
+                {grouped[category].map((item) => (
+                  <details class="faq-item">
+                    <summary>
+                      <span class="faq-item__q">{item.question}</span>
+                      <span class="faq-item__sign" aria-hidden="true" />
+                    </summary>
+                    <div class="faq-item__a">{item.answer}</div>
+                  </details>
+                ))}
+              </div>
+            </div>
+          ))
+        )
+      }
+
+      <div style="margin-top: clamp(2.5rem, 5vw, 3.5rem);">
+        <p class="legal-note" style="margin-top: 0; padding-top: 0; border-top: 0;">
+          Une question qui manque ? Rejoignez la communauté sur Discord — le lien figure dans le
+          pied de page.
+        </p>
+      </div>
+    </section>
+  </main>
 </Layout>
