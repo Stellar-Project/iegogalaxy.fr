@@ -1,15 +1,11 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { Navbar } from '@/components/Navbar';
-import { Footer } from '@/components/Footer';
+import PageHead from '@/components/site/PageHead.astro';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
-import { ChevronRight, Gamepad2, Calendar, Download, ExternalLink } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 
 export async function getStaticPaths() {
   const games = await getCollection('games', ({ data }) => data.published);
+
   return games.map((game) => ({
     params: { slug: game.id },
     props: { game },
@@ -22,102 +18,61 @@ interface Props {
 
 const { game } = Astro.props;
 const { Content } = await render(game);
-const currentPath = Astro.url.pathname;
 const hasDownload = Boolean(game.data.downloadUrl);
 ---
 
-<Layout title={`${game.data.name} — Jeux & Mods Stellar Project`}>
-  <Navbar currentPath={currentPath} client:load />
+<Layout title={`${game.data.name} - Jeux & mods Stellar Project`} description={game.data.description}>
+  <main id="contenu" class="flex-1">
+    <PageHead
+      crumbs={[
+        { label: 'Accueil', href: '/' },
+        { label: 'Jeux & mods', href: '/jeux' },
+        { label: game.data.name },
+      ]}
+      title={game.data.name}
+      desc={game.data.description}
+      meta={[game.data.status, game.data.releaseDate, game.data.fileSize].filter(Boolean) as string[]}
+    />
 
-  <main class="relative min-h-screen text-foreground bg-background px-4 py-16 sm:py-24">
-    <div class="relative z-10 max-w-4xl mx-auto space-y-10 w-full">
-      
-      <!-- Fil d'Ariane -->
-      <nav class="flex items-center gap-2 text-xs sm:text-sm text-muted-foreground flex-wrap">
-        <a href="/" class="hover:text-primary transition-colors cursor-pointer">
-          Accueil
-        </a>
-        <ChevronRight size={14} />
-        <a href="/jeux" class="hover:text-primary transition-colors cursor-pointer">
-          Jeux & Mods
-        </a>
-        <ChevronRight size={14} />
-        <span class="text-foreground font-black truncate max-w-50 sm:max-w-none">
-          {game.data.name}
-        </span>
-      </nav>
+    <section class="shell">
+      <div class="btn-row" style="margin-top: 0;">
+        {
+          hasDownload ? (
+            <a
+              class="btn btn-primary"
+              href={game.data.downloadUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Accéder au téléchargement
+            </a>
+          ) : (
+            <span class="kicker">Bientôt disponible au téléchargement</span>
+          )
+        }
+      </div>
 
-      <Card className="bg-card border-border shadow-xs">
-        <CardContent className="p-6 sm:p-10 space-y-8">
-          
-          <div class="grid md:grid-cols-2 gap-8 items-center">
-            <div class="w-full aspect-4/3 rounded-xl overflow-hidden bg-secondary/60 border border-border/40 flex items-center justify-center">
-              {game.data.imageUrl ? (
-                <img
-                  src={game.data.imageUrl}
-                  alt={game.data.name}
-                  class="w-full h-full object-cover"
-                />
-              ) : (
-                <Gamepad2 size={64} className="text-muted-foreground/40" />
-              )}
-            </div>
+      {
+        game.data.imageUrl && (
+          <img
+            class="game-visual"
+            src={game.data.imageUrl}
+            alt={game.data.name}
+            loading="lazy"
+            decoding="async"
+          />
+        )
+      }
+    </section>
 
-            <div class="space-y-4">
-              <div class="flex items-center gap-2">
-                {game.data.status && (
-                  <Badge
-                    variant="outline"
-                    className="border-accent/40 bg-accent/10 text-accent text-xs font-black font-mono uppercase tracking-wider px-2.5 py-1"
-                  >
-                    {game.data.status}
-                  </Badge>
-                )}
-                {game.data.releaseDate && (
-                  <span class="flex items-center gap-1.5 text-xs text-muted-foreground font-mono">
-                    <Calendar size={13} className="text-accent" />
-                    {game.data.releaseDate}
-                  </span>
-                )}
-              </div>
+    <div class="shell">
+      <article class="content-prose" style="padding-bottom: clamp(2.5rem, 5vw, 4rem);">
+        <Content />
+      </article>
+    </div>
 
-              <h1 class="text-2xl sm:text-3xl font-black text-foreground tracking-tight">
-                {game.data.name}
-              </h1>
-
-              <p class="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                {game.data.description}
-              </p>
-
-              <div class="pt-4">
-                {hasDownload ? (
-                  <Button asChild size="lg" className="bg-primary text-primary-foreground font-black hover:bg-primary/90">
-                    <a href={game.data.downloadUrl} class="inline-flex items-center gap-2">
-                      <ExternalLink size={16} />
-                      Accéder au téléchargement
-                    </a>
-                  </Button>
-                ) : (
-                  <span class="text-sm text-muted-foreground font-medium italic">
-                    Bientôt disponible au téléchargement
-                  </span>
-                )}
-              </div>
-            </div>
-          </div>
-
-          <!-- Contenu MDX détaillé sous la carte -->
-          <div class="border-t border-border pt-8 mt-8">
-            <div class="prose prose-invert max-w-none text-foreground/90">
-              <Content />
-            </div>
-          </div>
-
-        </CardContent>
-      </Card>
-
+    <div class="shell" style="padding-bottom: clamp(1.5rem, 3vw, 2.5rem);">
+      <a class="textlink" href="/jeux">Retour aux jeux & mods</a>
     </div>
   </main>
-
-  <Footer />
 </Layout>

@@ -1,67 +1,78 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { Navbar } from '@/components/Navbar';
-import { Footer } from '@/components/Footer';
+import PageHead from '@/components/site/PageHead.astro';
+import SectionHead from '@/components/site/SectionHead.astro';
 import { getCollection } from 'astro:content';
 import { getAllTools } from '@/data/wiki-tools';
-import { WikiClientView, type WikiToolItem } from '@/components/WikiClientView';
-import { ChevronRight } from 'lucide-react';
-
-const currentPath = Astro.url.pathname;
-
-const wikiPages = await getCollection('wiki', ({ data }) => data.published);
 
 const tools = getAllTools();
-const toolsWithPages: WikiToolItem[] = tools.map(tool => {
-  const pages = wikiPages.filter(p => {
-    const pageTool = p.data.tool || 'Général';
-    return pageTool.toLowerCase() === tool.name.toLowerCase() || tool.id === p.id;
-  });
-
-  const firstSlug = pages[0]?.id || tool.link;
-
-  return {
-    id: tool.id,
-    name: tool.name,
-    description: tool.description,
-    imagePath: tool.imagePath,
-    tags: tool.tags || [],
-    firstPageSlug: firstSlug ? (firstSlug.startsWith('http') ? firstSlug : `/wiki/${firstSlug}`) : undefined,
-    pagesCount: pages.length > 0 ? pages.length : (tool.link ? 1 : 0)
-  };
-});
+const wikiPages = await getCollection('wiki', ({ data }) => data.published);
+const isEmpty = tools.length === 0 && wikiPages.length === 0;
 ---
 
-<Layout title="Wiki & Outils - Stellar Project">
-  <Navbar currentPath={currentPath} client:load />
-  
-  <main class="flex-1">
-    <div class="relative min-h-screen text-foreground bg-background px-4 py-16 sm:py-24">
-      <div class="relative z-10 max-w-6xl mx-auto w-full space-y-8 sm:space-y-10">
-        
-        <div class="text-center space-y-4">
-          <div class="flex items-center justify-center gap-2 text-muted-foreground text-xs sm:text-sm">
-            <a href="/" class="hover:text-primary transition-colors">
-              Accueil
-            </a>
-            <ChevronRight size={14} />
-            <span class="text-primary font-medium">Wiki</span>
+<Layout
+  title="Wiki & outils - Stellar Project"
+  description="Documentation technique et outils utilisés pour la traduction française d'Inazuma Eleven GO Galaxy."
+>
+  <main id="contenu" class="flex-1">
+    <PageHead
+      crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Wiki' }]}
+      title="Wiki & outils"
+      desc="Ressources, guides détaillés et documentation pour le projet de traduction française d'Inazuma Eleven GO Galaxy."
+    />
+
+    <section class="shell section">
+      {
+        isEmpty ? (
+          <div class="empty-state">
+            <span class="empty-state__label kicker">Section en préparation</span>
+            <h2 class="empty-state__title">Le wiki est en cours de rédaction</h2>
+            <p class="empty-state__text">
+              Cette section regroupera la documentation technique et les outils utilisés pour la
+              traduction du jeu. Le contenu arrive prochainement — merci de votre patience.
+            </p>
+            <div class="empty-state__actions">
+              <a class="btn btn-primary btn-small" href="/telechargement">Télécharger le patch</a>
+              <a class="btn btn-outline btn-small" href="/faq">Consulter la FAQ</a>
+            </div>
           </div>
+        ) : (
+          <>
+            <SectionHead num="01" title="Outils" desc="Les outils référencés par la documentation du projet." />
+            <div class="link-rows">
+              {tools.map((tool, index) => (
+                <a class="link-row" href={tool.link ?? '#'}>
+                  <span class="link-row__index num">{String(index + 1).padStart(2, '0')}</span>
+                  <span>
+                    <span class="link-row__title display">{tool.name}</span>
+                    <span class="link-row__desc">{tool.description}</span>
+                  </span>
+                  <span class="link-row__go">Consulter</span>
+                </a>
+              ))}
+            </div>
 
-          <h1 class="text-4xl sm:text-5xl md:text-6xl font-black text-foreground tracking-tight">
-            Wiki <span class="text-accent">Stellar Project</span>
-          </h1>
-          <p class="text-muted-foreground max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
-            Ressources, guides détaillés et documentation pour le projet de
-            traduction française d'Inazuma Eleven GO Galaxy.
-          </p>
-        </div>
-
-        <WikiClientView tools={toolsWithPages} client:load />
-
-      </div>
-    </div>
+            {wikiPages.length > 0 && (
+              <>
+                <div style="height: clamp(2.5rem, 5vw, 4rem);" />
+                <SectionHead num="02" title="Documentation" desc="Les pages détaillées du wiki." />
+                <div class="link-rows">
+                  {wikiPages.map((page) => (
+                    <a class="link-row" href={`/wiki/${page.id}`}>
+                      <span class="link-row__index">—</span>
+                      <span>
+                        <span class="link-row__title display">{page.data.title}</span>
+                        {page.data.tool && <span class="link-row__desc">{page.data.tool}</span>}
+                      </span>
+                      <span class="link-row__go">Ouvrir</span>
+                    </a>
+                  ))}
+                </div>
+              </>
+            )}
+          </>
+        )
+      }
+    </section>
   </main>
-
-  <Footer />
 </Layout>

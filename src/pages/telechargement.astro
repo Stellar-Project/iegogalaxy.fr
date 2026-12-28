@@ -1,119 +1,209 @@
 ---
-import Layout from "@/layouts/Layout.astro";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
+import Layout from '@/layouts/Layout.astro';
+import PageHead from '@/components/site/PageHead.astro';
+import SectionHead from '@/components/site/SectionHead.astro';
 
-import { GameCard } from "@/components/GameCard";
-import { CurrentChangelog } from "@/components/CurrentChangelog";
-import { HistoryTimeline } from "@/components/HistoryTimeline";
-
-import { Calendar } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-
-import { getLatestPatch, getAllPatches } from "@/data/patches";
-import { siteConfig } from "@/data/site-config";
+import { getLatestPatch, getAllPatches } from '@/data/patches';
 
 const latest = getLatestPatch();
 const patches = getAllPatches();
-const currentPath = Astro.url.pathname;
+const pastPatches = patches.slice(1);
 
-const version = latest?.version || "?";
-const releaseDate = latest?.date || "?";
-const patchSize = latest?.size || "?";
-const supernovaPatch = latest?.supernovaLink || "#";
-const bigbangPatch = latest?.bigbangLink || "#";
-const supernovaRom = latest?.supernovaRomLink || "#";
-const bigbangRom = latest?.bigbangRomLink || "#";
-const supernovaRomSize = latest?.supernovaRomSize || "?";
-const bigbangRomSize = latest?.bigbangRomSize || "?";
+const version = latest?.version ?? '?';
+const releaseDate = latest?.date ?? '?';
+const patchSize = latest?.size ?? '?';
 
-const showPatch = siteConfig?.showPatch !== false;
-const showRom = siteConfig?.showRom === false;
+const versions = [
+  {
+    key: 'supernova',
+    name: 'Supernova',
+    logo: '/assets/pages/download/SN_Logo_HD.webp',
+    patchLink: latest?.supernovaLink ?? '#',
+    alt: 'Logo Inazuma Eleven GO Galaxy Supernova',
+  },
+  {
+    key: 'bigbang',
+    name: 'Big Bang',
+    logo: '/assets/pages/download/BB_Logo_HD.webp',
+    patchLink: latest?.bigbangLink ?? '#',
+    alt: 'Logo Inazuma Eleven GO Galaxy Big Bang',
+  },
+];
+
+const platforms = [
+  {
+    label: 'Windows',
+    link: latest?.patcherWindowsLink,
+    note: 'Télécharger le patcher',
+  },
+  {
+    label: 'Nintendo 3DS',
+    link: latest?.patcher3DSLink,
+    note: 'Télécharger le patcher',
+  },
+  {
+    label: 'Linux',
+    link: latest?.patcherLinuxLink,
+    note: 'Bientôt disponible',
+  },
+];
 ---
 
-<Layout title="Téléchargement - Stellar Project">
-  <Navbar currentPath={currentPath} client:load />
+<Layout
+  title="Téléchargement - Stellar Project"
+  description="Téléchargez le patch de traduction française d'Inazuma Eleven GO Galaxy : versions Supernova et Big Bang pour Nintendo 3DS."
+>
+  <main id="contenu" class="flex-1">
+    <PageHead
+      crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Téléchargement' }]}
+      title="Téléchargement"
+      desc="Redécouvrez Inazuma Eleven GO Galaxy en français intégral. Choisissez votre version : Supernova ou Big Bang."
+      meta={[`Version actuelle v${version}`, `Publié le ${releaseDate}`]}
+    />
 
-  <main
-    class="relative min-h-screen flex flex-col items-center justify-center text-foreground bg-background overflow-hidden px-4 py-16 sm:py-24"
-  >
-    <div
-      class="relative z-10 max-w-6xl mx-auto space-y-16 sm:space-y-20 w-full"
-    >
-      <div class="space-y-10 sm:space-y-12">
-        <div class="text-center space-y-4 sm:space-y-6">
-          <h1
-            class="text-4xl sm:text-6xl md:text-7xl font-black text-foreground tracking-tight"
-          >
-            Télécharge le <span class="text-accent">Jeu</span>
-          </h1>
+    <!-- 01 — Versions -->
+    <section class="shell shell--wide section">
+      <SectionHead num="01" title="Choisir sa version" desc="Le patch est distribué en deux versions correspondant aux deux opus du jeu. Le contenu traduit est identique." />
 
-          <p
-            class="text-muted-foreground text-base sm:text-lg md:text-xl max-w-2xl mx-auto leading-relaxed"
-          >
-            Redécouvrez Inazuma Eleven GO Galaxy en français intégral.
-            Choisissez votre version :{" "}
-            <span class="text-supernova font-black">Supernova</span>{" "}
-            ou <span class="text-bigbang font-black">Big Bang</span>.
-          </p>
+      <div class="version-grid">
+        {
+          versions.map((item) => (
+            <section class="panel version-panel">
+              <div class="panel__head">
+                <h2 class="version-panel__title">{item.name}</h2>
+                <span class="kicker num">v{version}</span>
+              </div>
 
-          <div class="flex flex-wrap justify-center gap-2.5 pt-2">
-            <Badge
-              variant="outline"
-              className="px-3.5 py-1.5 border-border bg-secondary/50 text-foreground text-xs gap-1.5 shadow-xs font-mono font-black"
-            >
-              <span class="font-semibold text-muted-foreground font-sans">
-                Version actuelle :
-              </span>{" "}
-              v{version}
-            </Badge>
-            <Badge
-              variant="outline"
-              className="px-3.5 py-1.5 border-border bg-secondary/50 text-foreground text-xs gap-1.5 shadow-xs font-black"
-            >
-              <Calendar size={13} className="text-accent" />
-              <span>Publié le {releaseDate}</span>
-            </Badge>
-          </div>
-        </div>
+              <div class="panel__body">
+                <div class="logo-crop logo-crop--version">
+                  <img src={item.logo} alt={item.alt} loading="lazy" decoding="async" />
+                </div>
 
-        <div class="grid md:grid-cols-2 gap-8 lg:gap-12 px-2 sm:px-4">
-          <GameCard
-            title="Supernova"
-            logo="/assets/pages/download/SN_Logo_HD.webp"
-            color="supernova"
-            patchLink={supernovaPatch}
-            patchSize={patchSize}
-            patcherWindowsLink={latest?.patcherWindowsLink}
-            patcher3DSLink={latest?.patcher3DSLink}
-            romLink={supernovaRom}
-            romSize={supernovaRomSize}
-            showPatch={showPatch}
-            showRom={showRom}
-            client:load
-          />
-          <GameCard
-            title="Big Bang"
-            logo="/assets/pages/download/BB_Logo_HD.webp"
-            color="bigbang"
-            patchLink={bigbangPatch}
-            patchSize={patchSize}
-            patcherWindowsLink={latest?.patcherWindowsLink}
-            patcher3DSLink={latest?.patcher3DSLink}
-            romLink={bigbangRom}
-            romSize={bigbangRomSize}
-            showPatch={showPatch}
-            showRom={showRom}
-            client:load
-          />
-        </div>
+                <div class="version-panel__specs">
+                  <div class="stat-line">
+                    <span>Taille du patch</span>
+                    <b class="num">{patchSize}</b>
+                  </div>
+                  <div class="stat-line">
+                    <span>Date de sortie</span>
+                    <b class="num">{releaseDate}</b>
+                  </div>
+                  <div class="stat-line">
+                    <span>Plateforme</span>
+                    <b>Nintendo 3DS</b>
+                  </div>
+                </div>
+
+                <a
+                  class="btn btn-primary version-panel__cta"
+                  href={item.patchLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-download={item.patchLink}
+                >
+                  Télécharger le patch (.zip)
+                </a>
+
+                <ul class="version-panel__platforms">
+                  {platforms.map((platform) => (
+                    <li class:list={{ 'is-disabled': !platform.link }}>
+                      {platform.link ? (
+                        <a
+                          class="platform-row"
+                          href={platform.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <span>{platform.label}</span>
+                          <small>{platform.note}</small>
+                        </a>
+                      ) : (
+                        <div class="platform-row">
+                          <span>{platform.label}</span>
+                          <small>{platform.note}</small>
+                        </div>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          ))
+        }
       </div>
+    </section>
 
-      <CurrentChangelog currentPatch={latest} client:visible />
+    <!-- 02 — Notes de version -->
+    {
+      latest && latest.changelog.length > 0 && (
+        <section class="shell shell--wide section">
+          <SectionHead
+            num="02"
+            title={`Notes de version ${version}`}
+            desc={`Publié le ${releaseDate} — ${patchSize}. Corrections et traductions apportées par cette version.`}
+          />
 
-      <HistoryTimeline patches={patches} client:visible />
-    </div>
+          <ol class="changelog">
+            {latest.changelog.map((change) => (
+              <li class="changelog__item num">{change}</li>
+            ))}
+          </ol>
+
+          <p class="legal-note">
+            Projet amateur bénévole à but non lucratif. Tous les droits appartiennent à Level-5.
+          </p>
+        </section>
+      )
+    }
+
+    <!-- 03 — Anciennes versions -->
+    {
+      pastPatches.length > 0 && (
+        <section class="shell shell--wide">
+          <SectionHead num="03" title="Anciennes versions" desc="Toutes les versions précédemment publiées du patch." />
+
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Version</th>
+                <th scope="col">Date</th>
+                <th scope="col">Taille</th>
+                <th scope="col">Téléchargements</th>
+              </tr>
+            </thead>
+            <tbody>
+              {pastPatches.map((patch) => (
+                <tr>
+                  <td class="cell-strong num">v{patch.version}</td>
+                  <td class="num">{patch.date}</td>
+                  <td class="num">{patch.size}</td>
+                  <td>
+                    <span class="meta-row">
+                      {patch.supernovaLink && <a href={patch.supernovaLink}>Supernova</a>}
+                      {patch.bigbangLink && <a href={patch.bigbangLink}>Big Bang</a>}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )
+    }
   </main>
-
-  <Footer patchVersion={version} />
 </Layout>
+
+<script>
+  // Mesure d'usage des téléchargements (analytics respectueux de la vie privée).
+  document.querySelectorAll<HTMLElement>('[data-download]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const file = link.dataset.download;
+      const w = window as unknown as {
+        umami?: { track: (name: string, data: Record<string, string>) => void };
+        plausible?: (name: string, data: { props: Record<string, string> }) => void;
+      };
+      if (w.umami) w.umami.track('download', { file: file ?? '' });
+      else if (w.plausible) w.plausible('Download', { props: { file: file ?? '' } });
+    });
+  });
+</script>

@@ -1,18 +1,266 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { Navbar } from '@/components/Navbar';
-import { Footer } from '@/components/Footer';
-import { TutorialClientView } from '@/components/TutorialClientView';
-
-const currentPath = Astro.url.pathname;
+import PageHead from '@/components/site/PageHead.astro';
+import SectionHead from '@/components/site/SectionHead.astro';
 ---
 
-<Layout title="Tutoriel d'installation - Stellar Project">
-  <Navbar currentPath={currentPath} client:load />
-  
-  <main class="flex-1">
-    <TutorialClientView client:load />
-  </main>
+<Layout
+  title="Tutoriel d'installation - Stellar Project"
+  description="Guide d'installation du patch français d'Inazuma Eleven GO Galaxy : Nintendo 3DS (Luma3DS) et émulateurs (Citra, Azahar), étape par étape."
+>
+  <main id="contenu" class="flex-1">
+    <PageHead
+      crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Tutoriel' }]}
+      title="Guide d'installation"
+      desc="Suivez attentivement les étapes ci-dessous pour installer le patch français sur console Nintendo 3DS (Luma3DS) ou sur émulateurs (Citra, Azahar)."
+      meta={['Prérequis', 'Nettoyage', 'Installation']}
+    />
 
-  <Footer />
+    <section class="shell section">
+      <div class="notice">
+        <p class="kicker kicker--amber">À propos du patch français</p>
+        <p class="notice__text">
+          Ce patch traduit les dialogues, l'histoire principale, les noms de techniques, les
+          talents et les interfaces pour vous offrir une immersion complète en français.
+        </p>
+      </div>
+    </section>
+
+    <!-- 01 -->
+    <section class="shell section">
+      <SectionHead num="01" title="Vérifier votre équipement" />
+
+      <div class="notice notice--warn">
+        <p class="kicker kicker--amber">Pas encore équipé ?</p>
+        <p class="notice__text">
+          Si votre 3DS n'est pas encore sous <strong>Custom Firmware (CFW)</strong> ou si vous
+          n'avez pas installé d'<strong>émulateur</strong>, consultez d'abord ces guides :
+        </p>
+      </div>
+
+      <div class="version-grid" style="margin-top: clamp(1.5rem, 3vw, 2.25rem);">
+        <section class="panel">
+          <div class="panel__head">
+            <h3 class="panel__title">Guide 3DS (CFW & Luma3DS)</h3>
+            <span class="kicker">Console</span>
+          </div>
+          <div class="panel__body">
+            <p class="notice__text">
+              Indispensable sur 2DS / 3DS. Votre console doit être équipée de Luma3DS pour
+              activer le patch sans altérer vos cartouches d'origine.
+            </p>
+            <div class="btn-row">
+              <a class="btn btn-outline btn-small" href="https://3ds.hacks.guide/fr_FR/" target="_blank" rel="noopener noreferrer">
+                Guide Hack 3DS
+              </a>
+              <a class="btn btn-outline btn-small" href="https://www.youtube.com/watch?v=A9f1izV-QVk" target="_blank" rel="noopener noreferrer">
+                Tutoriel vidéo
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel__head">
+            <h3 class="panel__title">Émulateurs PC / Android</h3>
+            <span class="kicker">Émulateur</span>
+          </div>
+          <div class="panel__body">
+            <p class="notice__text">
+              Logiciels recommandés pour faire tourner le jeu sur votre ordinateur ou smartphone
+              avec de meilleurs graphismes.
+            </p>
+            <div class="btn-row">
+              <a class="btn btn-outline btn-small" href="https://azahar-emu.org/pages/download/" target="_blank" rel="noopener noreferrer">
+                Azahar Emulator
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="shell section">
+      <SectionHead num="02" title="Nettoyage des anciens fichiers" />
+
+      <div class="notice notice--warn">
+        <p class="kicker kicker--amber">Étape critique : éviter les conflits de version</p>
+        <p class="notice__text">
+          Si vous possédiez une version antérieure du patch ou une ROM modifiée,
+          <strong>supprimez les anciens dossiers</strong> avant d'installer la dernière mise à
+          jour.
+        </p>
+      </div>
+
+      <div class="version-grid" style="margin-top: clamp(1.5rem, 3vw, 2.25rem);">
+        <section class="panel">
+          <div class="panel__head">
+            <h3 class="panel__title">Sur Nintendo 3DS</h3>
+            <span class="kicker num">3 étapes</span>
+          </div>
+          <div class="panel__body">
+            <ol class="steps">
+              <li class="steps__item">
+                Insérez votre carte SD sur PC et ouvrez le répertoire
+                <code>luma/titles/</code>.
+              </li>
+              <li class="steps__item">
+                Supprimez les dossiers correspondants s'ils existent :
+                <span class="code-stack">
+                  <code>000400000010BB00 (Supernova)</code>
+                  <code>000400000010BA00 (Big Bang)</code>
+                </span>
+              </li>
+              <li class="steps__item">
+                Si vous aviez un <strong>.CIA</strong> pré-patché installé, désinstallez-le
+                proprement via <strong>FBI</strong> (<em>Titles &gt; Delete Title And Ticket</em>).
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel__head">
+            <h3 class="panel__title">Sur émulateur (PC / Android)</h3>
+            <span class="kicker num">4 étapes</span>
+          </div>
+          <div class="panel__body">
+            <ol class="steps">
+              <li class="steps__item">
+                Dans la liste des jeux de l'émulateur, faites un <strong>clic droit</strong> sur
+                le jeu.
+              </li>
+              <li class="steps__item">
+                Cliquez sur <strong>Ouvrir l'emplacement des mods</strong> (ou <em>Open Mod
+                Location</em>).
+              </li>
+              <li class="steps__item">
+                Supprimez l'ancien dossier <code>RomFS</code> présent dans ce dossier.
+              </li>
+              <li class="steps__item">
+                Si vous utilisiez une ROM pré-patchée obsolète, supprimez l'ancien fichier
+                <code>.3ds / .cia</code>.
+              </li>
+            </ol>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="shell section">
+      <SectionHead num="03" title="Installation du patch" />
+
+      <div class="method-grid">
+        <section class="panel">
+          <div class="panel__head">
+            <h3 class="panel__title">Méthode console Nintendo 3DS</h3>
+            <span class="kicker">Luma3DS</span>
+          </div>
+          <div class="panel__body">
+            <div class="method-block">
+              <p class="kicker kicker--amber">LayeredFS — méthode recommandée</p>
+              <h4 class="method-block__title">Via l'archive Patch (.zip)</h4>
+              <ol class="steps">
+                <li class="steps__item">
+                  Extrayez l'archive <code>.zip</code> téléchargée depuis la page Téléchargement.
+                </li>
+                <li class="steps__item">
+                  Copiez le dossier <code>luma</code> directement à la <strong>racine</strong> de
+                  votre carte SD.
+                </li>
+                <li class="steps__item">
+                  Réinsérez la carte SD dans votre 3DS et allumez la console en maintenant le
+                  bouton <strong>SELECT</strong> enfoncé.
+                </li>
+                <li class="steps__item">
+                  Dans le menu de configuration Luma3DS, cochez l'option
+                  <strong>(x) Enable game patching</strong> avec le bouton <strong>A</strong>.
+                </li>
+                <li class="steps__item">
+                  Appuyez sur <strong>START</strong> pour sauvegarder et redémarrer la console.
+                  Lancez votre jeu original : il est désormais en français !
+                </li>
+              </ol>
+            </div>
+
+            <div class="method-block">
+              <p class="kicker kicker--amber">Installation directe</p>
+              <h4 class="method-block__title">Via ROM pré-patchée (.cia)</h4>
+              <ol class="steps">
+                <li class="steps__item">
+                  Copiez le fichier <code>.cia</code> dans le dossier <code>cias/</code> de votre
+                  carte SD.
+                </li>
+                <li class="steps__item">Lancez l'application <strong>FBI</strong> sur votre 3DS.</li>
+                <li class="steps__item">Naviguez dans <code>SD &gt; cias</code>.</li>
+                <li class="steps__item">
+                  Sélectionnez le fichier du jeu et choisissez <strong>Install and delete
+                  CIA</strong> pour installer le jeu sur le menu HOME.
+                </li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel__head">
+            <h3 class="panel__title">Méthode émulateur (Citra / Azahar)</h3>
+            <span class="kicker">PC & Android</span>
+          </div>
+          <div class="panel__body">
+            <div class="notice" style="margin-bottom: clamp(1.5rem, 3vw, 2.25rem);">
+              <p class="notice__text">
+                Compatible avec Citra Nightly/Canary et Azahar Emulator sur Windows, macOS,
+                Linux et Android.
+              </p>
+            </div>
+
+            <div class="method-block">
+              <p class="kicker kicker--amber">Dossier mod — recommandé</p>
+              <h4 class="method-block__title">Via Patch LayeredFS (.zip)</h4>
+              <ol class="steps">
+                <li class="steps__item">
+                  Dans votre émulateur, faites un <strong>clic droit</strong> sur la jaquette du
+                  jeu japonais.
+                </li>
+                <li class="steps__item">
+                  Sélectionnez <strong>Ouvrir l'emplacement des mods</strong> (ou <em>Open Mods
+                  Directory</em>).
+                </li>
+                <li class="steps__item">
+                  Ouvrez le dossier <code>luma/titles/&lt;TITLE_ID&gt;/</code> situé à
+                  l'intérieur du zip téléchargé.
+                </li>
+                <li class="steps__item">
+                  Glissez-déposez le sous-dossier <code>RomFS</code> directement dans le dossier
+                  des mods ouvert par l'émulateur.
+                </li>
+              </ol>
+            </div>
+
+            <div class="method-block">
+              <p class="kicker kicker--amber">Fichiers prêts à l'emploi</p>
+              <h4 class="method-block__title">Via ROM pré-patchée (.3ds / .cia)</h4>
+
+              <div class="notice">
+                <p class="notice__text">
+                  <strong>Fichier .3DS :</strong> faites <strong>Fichier &gt; Charger un
+                  fichier</strong> et sélectionnez votre fichier <code>.3ds</code> pour démarrer
+                  directement.
+                </p>
+              </div>
+              <div class="notice" style="margin-top: 1rem;">
+                <p class="notice__text">
+                  <strong>Fichier .CIA :</strong> faites <strong>Fichier &gt; Installer un
+                  CIA</strong>. Le jeu apparaîtra de manière permanente dans votre grille de jeux.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
 </Layout>

@@ -1,28 +1,121 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { Navbar } from '@/components/Navbar';
-import { Footer } from '@/components/Footer';
-import { AboutClientView } from '@/components/AboutClientView';
+import PageHead from '@/components/site/PageHead.astro';
+import SectionHead from '@/components/site/SectionHead.astro';
 
-import { teamMembers } from '@/data/team';
+import { teamMembers, getDiscordAvatarUrl } from '@/data/team';
 import { getTimeline } from '@/data/timeline';
-import { credits } from '@/data/credits';
+import { getCreditsByCategory } from '@/data/credits';
 
-const currentPath = Astro.url.pathname;
 const timelineEvents = getTimeline();
+const creditsByCategory = getCreditsByCategory();
+
+const stats = [
+  { label: 'Années de travail', value: '2+' },
+  { label: 'Bénévole & fan-made', value: '100%' },
+  { label: 'Lignes de texte traduites', value: '15k+' },
+];
 ---
 
-<Layout title="À propos - Stellar Project">
-  <Navbar currentPath={currentPath} client:load />
-  
-  <main class="flex-1">
-    <AboutClientView 
-      members={teamMembers} 
-      timelineEvents={timelineEvents} 
-      credits={credits} 
-      client:load 
+<Layout
+  title="À propos - Stellar Project"
+  description="L'histoire du projet de traduction française d'Inazuma Eleven GO Galaxy, son équipe bénévole et ses remerciements."
+>
+  <main id="contenu" class="flex-1">
+    <PageHead
+      crumbs={[{ label: 'Accueil', href: '/' }, { label: 'À propos' }]}
+      title="Stellar Project"
+      desc="Une équipe de passionnés réunis autour d'un but commun : rendre l'expérience Inazuma Eleven GO Galaxy accessible à l'ensemble de la communauté francophone."
     />
-  </main>
 
-  <Footer />
+    <section class="shell shell--wide" style="padding-bottom: clamp(1.5rem, 3vw, 2.5rem);">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th scope="col">Années de travail</th>
+            <th scope="col">Bénévole & fan-made</th>
+            <th scope="col">Lignes de texte traduites</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            {
+              stats.map((stat) => (
+                <td data-label={stat.label} class="num">
+                  {stat.value}
+                </td>
+              ))
+            }
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 01 — Notre histoire -->
+    <section class="shell shell--wide section">
+      <SectionHead num="01" title="Notre histoire" desc="Les étapes marquantes du projet, de l'analyse des fichiers du jeu à la reprise de la traduction." />
+
+      <div class="timeline">
+        {
+          timelineEvents.map((event) => (
+            <article class="timeline__row">
+              <span class="timeline__date num">{event.date}</span>
+              <div>
+                <h3 class="timeline__title">{event.title}</h3>
+                <p class="timeline__desc">{event.description}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- 02 — L'équipe -->
+    <section class="shell shell--wide section">
+      <SectionHead num="02" title="L'équipe active" desc="Les membres qui font vivre le projet au quotidien." />
+
+      <div class="team-list">
+        {
+          teamMembers.map((member) => (
+            <article class="team-row">
+              {member.discordId && (
+                <img
+                  class="team-row__avatar"
+                  src={getDiscordAvatarUrl(member.discordId)}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
+              <h3 class="team-row__name">{member.name}</h3>
+              <span class="team-row__role">{member.role}</span>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- 03 — Crédits -->
+    <section class="shell shell--wide section">
+      <SectionHead num="03" title="Crédits & remerciements" desc="Ceux qui ont contribué, de près ou de loin, à rendre ce projet possible." />
+
+      <div class="credits-grid">
+        {
+          Object.entries(creditsByCategory).map(([category, items]) => (
+            <div>
+              <h3 class="kicker kicker--amber">{category}</h3>
+              <div class="credits-list">
+                {items.map((item) => (
+                  <div class="stat-line">
+                    <span>{item.task}</span>
+                    <b>{item.personName}</b>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+  </main>
 </Layout>

@@ -1,34 +1,71 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { Navbar } from '@/components/Navbar';
-import { Footer } from '@/components/Footer';
-import { BlogClientView, type BlogPostItem } from '@/components/BlogClientView';
+import PageHead from '@/components/site/PageHead.astro';
 import { getCollection } from 'astro:content';
 
-const currentPath = Astro.url.pathname;
+const rawPosts = (await getCollection('actualites', ({ data }) => data.published)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
 
-const rawPosts = (await getCollection('actualites', ({ data }) => data.published))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const thumbs = [
+  '/assets/screenshots/Screenshots-4.webp',
+  '/assets/screenshots/menu_supernova.webp',
+  '/assets/screenshots/Screenshots-2.webp',
+  '/assets/screenshots/Screenshots-9.webp',
+];
 
-const posts: BlogPostItem[] = rawPosts.map(post => ({
-  id: post.id,
-  title: post.data.title,
-  category: post.data.category,
-  excerpt: post.data.excerpt,
-  date: new Intl.DateTimeFormat('fr-FR', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric'
-  }).format(post.data.date)
-}));
+const formatDate = (date: Date) =>
+  new Intl.DateTimeFormat('fr-FR', { year: 'numeric', month: '2-digit', day: '2-digit' })
+    .format(date)
+    .replace(/\//g, '.');
 ---
 
-<Layout title="Actualités - Stellar Project">
-  <Navbar currentPath={currentPath} client:load />
-  
-  <main class="flex-1">
-    <BlogClientView posts={posts} client:load />
-  </main>
+<Layout
+  title="Actualités - Stellar Project"
+  description="Suivez l'avancement de la traduction française d'Inazuma Eleven GO Galaxy : patchs, traductions et sorties."
+>
+  <main id="contenu" class="flex-1">
+    <PageHead
+      crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Actualités' }]}
+      title="Actualités"
+      desc="Suivez l'avancement des patchs, événements et sorties de la team Stellar Project."
+    />
 
-  <Footer />
+    <section class="shell shell--wide section">
+      {
+        rawPosts.length === 0 ? (
+          <div class="empty-state">
+            <span class="empty-state__label kicker">En préparation</span>
+            <h2 class="empty-state__title">Aucune actualité publiée pour le moment</h2>
+            <p class="empty-state__text">
+              Les prochaines nouvelles du projet apparaîtront ici. Suivez également le Discord et
+              le flux RSS pour ne rien manquer.
+            </p>
+          </div>
+        ) : (
+          <div class="news-list">
+            {rawPosts.map((post, index) => (
+              <a class="news-row" href={`/actualites/${post.id}`}>
+                <time class="news-row__date num" datetime={post.data.date.toISOString()}>
+                  {formatDate(post.data.date)}
+                </time>
+                <span class="news-row__cat">{post.data.category}</span>
+                <div class="news-row__body">
+                  <h2 class="news-row__title">{post.data.title}</h2>
+                  {post.data.excerpt && <p class="news-row__excerpt">{post.data.excerpt}</p>}
+                </div>
+                <img
+                  class="news-row__thumb"
+                  src={thumbs[index % thumbs.length]}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+            ))}
+          </div>
+        )
+      }
+    </section>
+  </main>
 </Layout>

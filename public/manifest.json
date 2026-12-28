@@ -1,21 +1,33 @@
 {
-  "name": "Stellar Project — Inazuma Eleven GO Galaxy FR",
+  "name": "Inazuma Eleven GO Galaxy — Stellar Project",
   "short_name": "Stellar Project",
-  "description": "Projet de traduction française des jeux Inazuma Eleven GO Galaxy",
+  "description": "Traduction française d'Inazuma Eleven GO Galaxy (Supernova et Big Bang) sur Nintendo 3DS.",
+  "lang": "fr",
+  "dir": "ltr",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#020617",
-  "theme_color": "#020617",
+  "orientation": "any",
+  "background_color": "#f4f1ec",
+  "theme_color": "#f4f1ec",
   "icons": [
     {
-      "src": "/assets/pages/home/SN_BB_Logo_HD.png",
+      "src": "/assets/pwa/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "/assets/pages/home/SN_BB_Logo_HD.png",
+      "src": "/assets/pwa/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/pwa/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

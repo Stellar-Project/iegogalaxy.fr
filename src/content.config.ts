@@ -5,6 +5,7 @@ const actualites = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/actualites' }),
   schema: z.object({
     title: z.string(),
+    slug: z.string().optional(),
     excerpt: z.string().optional(),
     category: z.string().default('non-classé'),
     published: z.boolean().default(false),
