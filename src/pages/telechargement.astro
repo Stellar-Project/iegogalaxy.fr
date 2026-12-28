@@ -31,9 +31,21 @@ const versions = [
 ];
 
 const platforms = [
-  { label: 'Windows', note: 'Patcher bientôt disponible' },
-  { label: 'Nintendo 3DS', note: 'Patcher bientôt disponible' },
-  { label: 'Linux', note: 'Bientôt disponible' },
+  {
+    label: 'Windows',
+    link: latest?.patcherWindowsLink,
+    note: 'Télécharger le patcher',
+  },
+  {
+    label: 'Nintendo 3DS',
+    link: latest?.patcher3DSLink,
+    note: 'Télécharger le patcher',
+  },
+  {
+    label: 'Linux',
+    link: latest?.patcherLinuxLink,
+    note: 'Bientôt disponible',
+  },
 ];
 ---
 
@@ -94,15 +106,25 @@ const platforms = [
 
                 <ul class="version-panel__platforms">
                   {platforms.map((platform) => (
-                    <li class="is-disabled">
-                      <span>{platform.label}</span>
-                      <small>{platform.note}</small>
+                    <li class:list={{ 'is-disabled': !platform.link }}>
+                      {platform.link ? (
+                        <a
+                          class="platform-row"
+                          href={platform.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <span>{platform.label}</span>
+                          <small>{platform.note}</small>
+                        </a>
+                      ) : (
+                        <div class="platform-row">
+                          <span>{platform.label}</span>
+                          <small>{platform.note}</small>
+                        </div>
+                      )}
                     </li>
                   ))}
-                  <li class="is-disabled">
-                    <span>ROM</span>
-                    <small>Bientôt disponible</small>
-                  </li>
                 </ul>
               </div>
             </section>

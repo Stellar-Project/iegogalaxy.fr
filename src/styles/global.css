@@ -1364,29 +1364,41 @@
     border-top: 1px solid var(--line);
   }
   .version-panel__platforms li {
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .version-panel__platforms .platform-row {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     gap: 1rem;
-    padding-block: 0.75rem;
-    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    color: inherit;
   }
-  .version-panel__platforms li > span {
+  .version-panel__platforms .platform-row > span {
     font-family: "Barlow Condensed", sans-serif;
     font-weight: 700;
     font-size: 1.0625rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+    transition: color 0.15s ease;
   }
-  .version-panel__platforms li > small {
+  .version-panel__platforms .platform-row > small {
     font-size: 0.6875rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--ink-faint);
     text-align: right;
+    transition: color 0.15s ease;
   }
-  .version-panel__platforms li.is-disabled > span {
+  .version-panel__platforms li.is-disabled > .platform-row > span {
     color: var(--ink-faint);
+  }
+  .version-panel__platforms a.platform-row:hover > span,
+  .version-panel__platforms a.platform-row:hover > small,
+  .version-panel__platforms a.platform-row:focus-visible > span,
+  .version-panel__platforms a.platform-row:focus-visible > small {
+    color: var(--amber-ink);
   }
 
   .changelog {
@@ -1753,6 +1765,30 @@
   .site-footer__legal strong {
     color: var(--ink-soft);
     font-weight: 600;
+  }
+
+  .site-footer__install {
+    appearance: none;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    border-radius: 0;
+    padding: 0 0 0.15rem;
+    margin-top: 0.85rem;
+    font-family: inherit;
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--amber-ink);
+    cursor: pointer;
+    transition: color 0.15s ease;
+  }
+  .site-footer__install:hover,
+  .site-footer__install:focus-visible {
+    color: var(--amber);
+  }
+  .site-footer__install[hidden] {
+    display: none;
   }
 
   /* ------------------------------ Divers ------------------------------ */

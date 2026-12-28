@@ -94,6 +94,9 @@ const informations = [
         <p class="num" style="margin-top: 1.35rem; font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint);">
           Site {websiteVersion} — Patch v{patchVersion}
         </p>
+        <button type="button" id="install-app" class="site-footer__install" hidden>
+          Installer l'application
+        </button>
       </div>
     </div>
 
@@ -107,3 +110,40 @@ const informations = [
     </div>
   </div>
 </footer>
+
+<script>
+  /**
+   * Installation de la PWA.
+   *
+   * Le lien n'apparaît que si le navigateur propose réellement une
+   * installation (événement `beforeinstallprompt`). Ailleurs — iOS notamment —
+   * le navigateur gère déjà l'ajout à l'écran d'accueil : inutile d'afficher
+   * un bouton qui ne mène à rien.
+   */
+  type InstallPromptEvent = Event & {
+    prompt: () => Promise<void>;
+    userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+  };
+
+  const installButton = document.getElementById('install-app');
+  let deferredPrompt: InstallPromptEvent | null = null;
+
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    deferredPrompt = event as InstallPromptEvent;
+    if (installButton) installButton.hidden = false;
+  });
+
+  installButton?.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    if (installButton) installButton.hidden = true;
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    if (installButton) installButton.hidden = true;
+  });
+</script>

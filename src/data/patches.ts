@@ -5,12 +5,12 @@ export interface PatchVersion {
   size: string;
   supernovaLink?: string;
   bigbangLink?: string;
+  /** Lien vers le patcher Windows, s'il existe. */
   patcherWindowsLink?: string;
+  /** Lien vers le patcher Nintendo 3DS, s'il existe. */
   patcher3DSLink?: string;
-  supernovaRomLink?: string;
-  bigbangRomLink?: string;
-  supernovaRomSize?: string;
-  bigbangRomSize?: string;
+  /** Lien vers le patcher Linux, s'il existe. */
+  patcherLinuxLink?: string;
   changelog: string[];
   isLatest: boolean;
 }
@@ -25,10 +25,6 @@ export const patches: PatchVersion[] = [
     bigbangLink: "https://download.iegogalaxy.fr/latest/patch/patch_bigbang_fr.zip",
     patcherWindowsLink: "https://github.com/Stellar-Project/IEGOGALAXY_PATCHER_FR",
     patcher3DSLink: "https://github.com/Stellar-Project/IEGOGALAXY_PATCHER_3DS_FR",
-    supernovaRomLink: "#",
-    bigbangRomLink: "#",
-    supernovaRomSize: "?",
-    bigbangRomSize: "?",
     changelog: [
       "Correction du bug de la Gare d'Inazuma où il était impossible de prendre le train.",
       "Correction d'un bug : lorsque vous parlez à Sky sur le terrain, le jeu se fige avec les joueurs animés.",
