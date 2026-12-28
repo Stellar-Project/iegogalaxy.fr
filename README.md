@@ -6,7 +6,9 @@ On y trouve le patch à télécharger, un tutoriel d'installation, une FAQ, les 
 
 ## Comment c'est fait
 
-Le site est statique, construit avec [Astro](https://astro.build). Les composants qui ont besoin d'interactivité (navbar, recherche, carrousel, galerie...) sont écrits en React, et le style vient de Tailwind CSS avec quelques composants shadcn/ui.
+Le site est statique, construit avec [Astro](https://astro.build). L'essentiel des pages est rendu en composants Astro, avec du CSS écrit à la main complété par les classes utilitaires de Tailwind CSS. Les rares éléments qui demandent de l'interactivité côté navigateur (la galerie d'images des articles) sont écrits en React.
+
+Le site est aussi installable en application (PWA) : le service worker est enregistré automatiquement en production, et un lien d'installation apparaît dans le pied de page quand le navigateur le propose.
 
 Il n'y a plus de backend ni de base de données. Tout le contenu vit dans le dépôt : des fichiers TypeScript pour les données, du MDX pour les articles. Pour changer un texte, on modifie un fichier, on commit, et c'est tout.
 
@@ -35,13 +37,13 @@ Les autres commandes :
 ```
 src/
   pages/        Les routes du site (accueil, telechargement, tutoriel, faq...)
-  components/   Les composants React, et ui/ pour ceux de shadcn
+  components/   site/ pour les composants Astro de mise en page
   content/      Les articles en MDX (actualites/, et wiki/ ou games/ si besoin)
   data/         Les données du site : patches, FAQ, équipe, crédits, timeline...
   layouts/      Les gabarits de page
-  styles/       Le CSS global
+  styles/       Le CSS global (thème clair et sombre)
 public/
-  assets/       Images, vidéos et logos
+  assets/       Images, vidéos, logos et icônes de la PWA
   sw.js         Le service worker (site installable en PWA)
 ```
 
@@ -63,13 +65,13 @@ Ton texte ici, en Markdown.
 
 Tant que `published` n'est pas à `true`, l'article n'apparaît pas. Il est automatiquement ajouté au flux RSS (`/rss.xml`).
 
-**Sortir une nouvelle version du patch.** Ajoute une entrée dans `src/data/patches.ts` avec la version, la date, la taille, les liens de téléchargement et la liste des changements, et mets `isLatest: true` sur la plus récente (et `false` sur l'ancienne). Le reste du site, y compris le bloc de nouveautés et la version affichée dans le footer, se met à jour à partir de là.
+**Sortir une nouvelle version du patch.** Ajoute une entrée dans `src/data/patches.ts` avec la version, la date, la taille, les liens de téléchargement, les liens des patchers (Windows, Nintendo 3DS, Linux — omets ceux qui n'existent pas) et la liste des changements, et mets `isLatest: true` sur la plus récente (et `false` sur l'ancienne). Le reste du site, y compris le bloc de nouveautés et la version affichée dans le footer, se met à jour à partir de là.
 
-**Le reste.** La FAQ est dans `src/data/faq.ts`, l'équipe dans `src/data/team.ts`, les crédits dans `src/data/credits.ts`, et les réglages généraux (nom du site, affichage de certaines sections, liens sociaux) dans `src/data/site-config.ts`.
+**Le reste.** La FAQ est dans `src/data/faq.ts`, l'équipe dans `src/data/team.ts`, les crédits dans `src/data/credits.ts`, et l'identité du site (nom, description, image de partage, liens sociaux) dans `src/data/site-config.ts`.
 
-## Une remarque sur la version du site
+## Les numéros de version
 
-Le numéro de version affiché en bas de page est écrit à la main dans `src/components/Footer.tsx`. Pense à le changer en même temps que la version de `package.json` quand tu sors une release.
+Ils sont lus automatiquement : la version du site vient de `package.json`, et la version du patch de la dernière entrée de `src/data/patches.ts` marquée `isLatest: true`. Les deux s'affichent en bas de page — rien à changer à la main.
 
 ## Liens utiles
 
