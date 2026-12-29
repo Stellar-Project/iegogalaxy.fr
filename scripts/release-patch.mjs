@@ -21,7 +21,7 @@
  */
 
 import { execFileSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
+import { createHash, createPrivateKey, sign } from 'node:crypto';
 import { existsSync, readFileSync, statSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
@@ -196,13 +196,60 @@ const sha256sums = files.map((f) => `${f.sha256}  ${f.remoteName}`).join('\n') +
 const workDir = mkdtempSync(join(tmpdir(), 'iego-release-'));
 const versionsFile = join(workDir, 'versions.json');
 const manifestFile = join(workDir, 'manifest.json');
+const sigFile = join(workDir, 'manifest.sig');
 const sumsFile = join(workDir, 'sha256sums.txt');
 writeFileSync(versionsFile, JSON.stringify(newVersionsJson, null, 2) + '\n');
 writeFileSync(manifestFile, JSON.stringify(manifestJson, null, 2) + '\n');
 writeFileSync(sumsFile, sha256sums);
 
+/**
+ * Signature Ed25519 de manifest.json.
+ *
+ * Les patchers vérifient `manifest.sig` avec une clé publique embarquée dans
+ * le binaire et **refusent un manifeste non signé ou mal signé**. Sans clé, le
+ * manifeste publié serait rejeté : on refuse donc de continuer dans ce cas.
+ */
+function signManifest() {
+  const keyPath = process.env.IEGO_SIGNING_KEY;
+  if (!keyPath) {
+    fail(
+      "Clé de signature manquante.\n\n" +
+        "  Les patchers vérifient manifest.json via manifest.sig (Ed25519) et\n" +
+        "  refusent tout manifeste non signé. Définis IEGO_SIGNING_KEY avec le\n" +
+        "  chemin de la clé privée (à conserver hors du dépôt).\n\n" +
+        "  Pour continuer sans signer :  --skip-sign  (le patcher refusera ce manifeste)"
+    );
+  }
+
+  let key;
+  try {
+    key = createPrivateKey(readFileSync(keyPath));
+  } catch (error) {
+    fail(`Clé de signature illisible (${keyPath}) : ${error.message}`);
+  }
+
+  if (key.asymmetricKeyType !== 'ed25519') {
+    fail(`La clé fournie est de type « ${key.asymmetricKeyType} », il faut une clé Ed25519.`);
+  }
+
+  const signature = sign(null, readFileSync(manifestFile), key);
+  writeFileSync(sigFile, signature);
+  return signature.length;
+}
+
+const SKIP_SIGN = flags.has('--skip-sign');
+let signatureLength = 0;
+if (SKIP_SIGN) {
+  console.log('\n  ⚠ --skip-sign : manifest.json sera publié SANS signature valide.');
+  console.log('    Les patchers le refuseront. À réserver aux tests.');
+} else if (DRY_RUN && !process.env.IEGO_SIGNING_KEY) {
+  console.log('\n  ⚠ simulation sans IEGO_SIGNING_KEY : signature non vérifiée ici.');
+} else {
+  signatureLength = signManifest();
+}
+
 console.log(`\n  versions.json : ${versions.length} version(s) listée(s)`);
-console.log(`  manifest.json : ${manifestJson.patches.length} patch(s)`);
+console.log(`  manifest.json : ${manifestJson.patches.length} patch(s)${signatureLength ? `, signé (${signatureLength} octets)` : ', NON SIGNÉ'}`);
 
 /* ------------------------------------------------------------------ */
 /* Téléversement                                                       */
@@ -240,7 +287,8 @@ if (DRY_RUN) {
     console.log('ok');
   }
 
-  for (const f of [versionsFile, manifestFile, sumsFile]) {
+  for (const f of [versionsFile, manifestFile, sigFile, sumsFile]) {
+    if (!existsSync(f)) continue;
     scp(f, `${remoteDir}/${basename(f)}`);
   }
 
