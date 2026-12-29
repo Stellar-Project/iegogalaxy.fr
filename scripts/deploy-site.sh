@@ -5,16 +5,37 @@
 #   scripts/deploy-site.sh            build puis déploie
 #   scripts/deploy-site.sh --dry-run  montre ce qui serait fait
 #
-# Nécessite uniquement une clé SSH autorisée sur le serveur (pas de sudo).
+# Nécessite une clé SSH autorisée sur le serveur (pas de mot de passe, pas
+# de sudo). La cible se définit dans IEGO_SSH (ou dans un .env non versionné).
 # Les fichiers sont remplacés un par un puis les fichiers obsolètes sont
 # supprimés : le site n'est jamais mis à plat.
 
 set -euo pipefail
 
-SSH_TARGET="${IEGO_SSH:-user@192.168.88.26}"
-REMOTE_ROOT="/var/www/iegogalaxy.fr"
-REMOTE_STAGE="/home/user/iegogalaxy.build"
 SITE_REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+# .env local (ignoré par git) : évite d'exporter IEGO_SSH à chaque lancement.
+if [[ -f "$SITE_REPO/.env" ]]; then
+  set -a
+  # shellcheck disable=SC1091
+  . "$SITE_REPO/.env"
+  set +a
+fi
+
+SSH_TARGET="${IEGO_SSH:-}"
+REMOTE_ROOT="${IEGO_REMOTE_ROOT:-/var/www/iegogalaxy.fr}"
+REMOTE_STAGE="/tmp/iegogalaxy.build"
+
+if [[ -z "$SSH_TARGET" ]]; then
+  echo
+  echo "  ✗ Cible SSH inconnue."
+  echo
+  echo "    Crée un fichier .env à la racine (ignoré par git) :"
+  echo "      IEGO_SSH=utilisateur@serveur"
+  echo "    ou exporte la variable IEGO_SSH avant de lancer le script."
+  echo
+  exit 1
+fi
 
 # Comparaison de listes de fichiers : le tri DOIT être identique des deux
 # côtés, sinon `comm` invente des différences. `LC_ALL=C` neutralise la locale.
@@ -52,7 +73,8 @@ LOCAL_COUNT=$(wc -l < "$LOCAL_LIST" | tr -d ' ')
 echo "     $LOCAL_COUNT fichiers, $(du -sh dist | cut -f1)"
 
 echo "  2. inventaire de l'existant…"
-run ssh "$SSH_TARGET" "cd $REMOTE_ROOT && find . -type f | sort" > "$BEFORE_LIST"
+# Lecture seule : exécutée même en simulation, pour des chiffres exacts.
+ssh "$SSH_TARGET" "cd $REMOTE_ROOT && find . -type f | sort" > "$BEFORE_LIST"
 BEFORE_COUNT=$(wc -l < "$BEFORE_LIST" | tr -d ' ')
 echo "     $BEFORE_COUNT fichiers sur le serveur"
 

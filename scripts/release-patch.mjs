@@ -15,10 +15,12 @@
  *   --date "<date>"     Date lisible, ex. "28 Juin 2024" (défaut : aujourd'hui)
  *   --dry-run           Affiche ce qui serait fait, sans rien modifier
  *   --skip-site         Ne pas toucher au site (uniquement le serveur de patchs)
- *   --ssh "<cible>"     Cible SSH (défaut : user@192.168.88.26)
+ *
+ * La cible SSH se définit dans la variable IEGO_SSH (ou dans un fichier .env
+ * non versionné, à la racine du projet).
  */
 
-import { execFileSync, execSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, statSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -28,9 +30,19 @@ import { basename, join, resolve } from 'node:path';
 /* Configuration                                                       */
 /* ------------------------------------------------------------------ */
 
-const SSH_TARGET = process.env.IEGO_SSH ?? 'user@192.168.88.26';
-const REMOTE_ROOT = '/var/www/download';
-const DOWNLOAD_ORIGIN = 'https://download.iegogalaxy.fr';
+// .env local (ignoré par git) : pratique pour ne pas exporter IEGO_SSH à chaque fois.
+const envFile = resolve(new URL('..', import.meta.url).pathname, '.env');
+if (existsSync(envFile)) {
+  for (const line of readFileSync(envFile, 'utf8').split('\n')) {
+    const m = line.match(/^\s*([A-Z_][A-Z0-9_]*)\s*=\s*(.*)\s*$/i);
+    if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^["']|["']$/g, '');
+  }
+}
+
+const SSH_TARGET = process.env.IEGO_SSH;
+const REMOTE_ROOT = process.env.IEGO_REMOTE_ROOT ?? '/var/www/download';
+const REMOTE_STAGE = '/tmp/iegogalaxy.build';
+const DOWNLOAD_ORIGIN = process.env.IEGO_DOWNLOAD_ORIGIN ?? 'https://download.iegogalaxy.fr';
 const SITE_REPO = resolve(new URL('..', import.meta.url).pathname);
 
 const ssh = (cmd) =>
@@ -69,6 +81,12 @@ const dateLabel =
 function fail(message) {
   console.error(`\n  ✗ ${message}\n`);
   process.exit(1);
+}
+
+if (!SSH_TARGET) {
+  fail(
+    "Cible SSH inconnue.\n\n  Crée un fichier .env à la racine (ignoré par git) :\n    IEGO_SSH=utilisateur@serveur\n  ou exporte la variable IEGO_SSH avant de lancer le script."
+  );
 }
 
 if (!version) fail(`Version manquante.\n  Usage : node scripts/release-patch.mjs <version> <patch_supernova.zip> <patch_bigbang.zip>`);
