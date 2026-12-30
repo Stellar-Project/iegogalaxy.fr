@@ -1,0 +1,40 @@
+---
+/**
+ * Bannière du portail : visuel composée en fond, texte à gauche sur voile
+ * d'encre, chevron à droite. Elle porte vers une page du site ou une ancre.
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  /** Visuel de fond (bannière composée). */
+  image: string;
+  alt?: string;
+  /** Petit libellé au-dessus du titre. */
+  kicker?: string;
+  title: string;
+  text?: string;
+  href: string;
+  /** Pastille « NOUVEAU » (dérivée des données, jamais saisie en dur). */
+  badge?: string;
+  /** Largeur : pleine (bannière empilée), moitié ou tiers (grilles du portail). */
+  size?: 'full' | 'half' | 'third';
+}
+
+const { image, alt = '', kicker, title, text, href, badge, size = 'full' } = Astro.props;
+---
+
+<a class:list={['banner', `banner--${size}`]} href={href}>
+  <span class="banner__media">
+    <img src={image} alt={alt} loading="lazy" decoding="async" />
+  </span>
+  <span class="banner__body">
+    {kicker && <span class="banner__kicker kicker">{kicker}</span>}
+    <span class="banner__title display">{title}</span>
+    {text && <span class="banner__text">{text}</span>}
+  </span>
+  {badge && <span class="banner__badge badge">{badge}</span>}
+  <span class="banner__go" aria-hidden="true">
+    <Icon name="chevron" />
+    <span class="sr-only">{title}</span>
+  </span>
+</a>

@@ -1,6 +1,8 @@
 ---
 import packageJson from '../../../package.json';
 import { siteConfig } from '@/data/site-config';
+import { art } from '@/data/media';
+import { featuredSpirits, spiritUrl } from '@/data/spirits';
 
 interface Props {
   patchVersion?: string;
@@ -21,6 +23,7 @@ const navigation = [
 ];
 
 const social = [
+  { label: 'Discord', href: siteConfig.social.discord },
   { label: 'Twitter / X', href: siteConfig.social.twitter },
   { label: 'GitHub', href: siteConfig.social.github },
   { label: 'YouTube', href: siteConfig.social.youtube },
@@ -32,39 +35,48 @@ const informations = [
   { label: 'Plan du site', href: '/plan-du-site' },
   { label: 'Jeux & mods', href: '/jeux' },
 ];
+
+const strip = featuredSpirits.slice(0, 10);
 ---
 
 <footer class="site-footer">
+  <!-- Frise d'Esprits : la seule décoration du pied de page -->
+  <div class="site-footer__strip" aria-hidden="true">
+    <div class="shell shell--wide site-footer__strip-inner">
+      {strip.map((n) => <img src={spiritUrl(n)} alt="" loading="lazy" decoding="async" />)}
+    </div>
+  </div>
+
   <div class="shell shell--wide">
+    <nav class="site-footer__quick" aria-label="Accès rapides">
+      {
+        navigation.map((item) => (
+          <a href={item.href}>{item.label}</a>
+        ))
+      }
+    </nav>
+
     <div class="site-footer__grid">
       <div class="site-footer__brand">
-        <a href="/" class="logo-crop logo-crop--footer" aria-label="Inazuma Eleven GO Galaxy — accueil">
-          <img src="/assets/pages/home/SN_BB_Logo_HD.webp" alt="Inazuma Eleven GO Galaxy — Supernova & Big Bang" />
+        <a href="/" class="site-footer__logo" aria-label="Inazuma Eleven GO Galaxy — accueil">
+          <img src={art.logoGame} alt="Inazuma Eleven GO Galaxy — Supernova & Big Bang" loading="lazy" decoding="async" />
         </a>
-        <p style="margin-top: 1.35rem; max-width: 46ch;">
+        <p class="site-footer__lede">
           Le patch de traduction française complet pour Inazuma Eleven GO Galaxy. Redécouvrez
           l'aventure spatiale sur Nintendo 3DS sans barrière de langue.
-        </p>
-        <p style="margin-top: 1rem; max-width: 52ch; font-size: 0.6875rem; line-height: 1.6; color: var(--ink-faint);">
-          Inazuma Eleven est une marque déposée de <strong>Level-5 Inc.</strong> Projet bénévole à
-          but non lucratif réalisé par la communauté.
         </p>
       </div>
 
       <div>
         <h2 class="site-footer__title">Navigation</h2>
         <div class="site-footer__list">
-          {
-            navigation.map((item) => (
-              <a href={item.href}>{item.label}</a>
-            ))
-          }
+          {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
         </div>
       </div>
 
       <div>
         <h2 class="site-footer__title">Suivre le projet</h2>
-        <p style="margin-bottom: 0.85rem;">
+        <p class="site-footer__note">
           Suivez les actualités et les mises à jour du projet sur nos plateformes :
         </p>
         <div class="site-footer__list">
@@ -85,13 +97,9 @@ const informations = [
       <div>
         <h2 class="site-footer__title">Informations</h2>
         <div class="site-footer__list">
-          {
-            informations.map((item) => (
-              <a href={item.href}>{item.label}</a>
-            ))
-          }
+          {informations.map((item) => <a href={item.href}>{item.label}</a>)}
         </div>
-        <p class="num" style="margin-top: 1.35rem; font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint);">
+        <p class="site-footer__versions num">
           Site {websiteVersion} — Patch v{patchVersion}
         </p>
         <button type="button" id="install-app" class="site-footer__install" hidden>
@@ -99,6 +107,11 @@ const informations = [
         </button>
       </div>
     </div>
+
+    <p class="site-footer__disclaimer">
+      Inazuma Eleven est une marque déposée de <strong>Level-5 Inc.</strong> Projet bénévole à but
+      non lucratif réalisé par la communauté.
+    </p>
 
     <div class="site-footer__legal">
       <p>© {currentYear} Stellar Project. Tous droits réservés.</p>

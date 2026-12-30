@@ -1,7 +1,9 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import PageHead from '@/components/site/PageHead.astro';
+import QuickLinks from '@/components/site/QuickLinks.astro';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { pageSpirits, spiritUrl } from '@/data/spirits';
 
 export async function getStaticPaths() {
   const pages = await getCollection('wiki', ({ data }) => data.published);
@@ -21,6 +23,12 @@ const { Content } = await render(page);
 
 const formatDate = (date: Date) =>
   new Intl.DateTimeFormat('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' }).format(date);
+
+const quickLinks = [
+  { label: 'Foire aux questions', href: '/faq' },
+  { label: 'Tutoriel d’installation', href: '/tutoriel' },
+  { label: 'Télécharger le patch', href: '/telechargement' },
+];
 ---
 
 <Layout title={`${page.data.title} - Wiki Stellar Project`} description={page.data.tool}>
@@ -33,16 +41,21 @@ const formatDate = (date: Date) =>
       ]}
       title={page.data.title}
       meta={[`Mis à jour le ${formatDate(page.data.date)}`, page.data.tool].filter(Boolean) as string[]}
+      spirit={spiritUrl(pageSpirits.wiki)}
     />
 
-    <div class="shell">
-      <article class="content-prose" style="padding-bottom: clamp(2.5rem, 5vw, 4rem);">
-        <Content />
-      </article>
-    </div>
+    <div class="portal">
+      <div class="shell shell--portal">
+        <article class="content-prose">
+          <Content />
+        </article>
 
-    <div class="shell" style="padding-bottom: clamp(1.5rem, 3vw, 2.5rem);">
-      <a class="textlink" href="/wiki">Retour au wiki</a>
+        <div class="portal-block">
+          <a class="backlink" href="/wiki">Retour au wiki</a>
+        </div>
+
+        <QuickLinks links={quickLinks} />
+      </div>
     </div>
   </main>
 </Layout>

@@ -1,7 +1,10 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import PageHead from '@/components/site/PageHead.astro';
+import Icon from '@/components/site/Icon.astro';
+import QuickLinks from '@/components/site/QuickLinks.astro';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { pageSpirits, spiritUrl } from '@/data/spirits';
 
 export async function getStaticPaths() {
   const games = await getCollection('games', ({ data }) => data.published);
@@ -19,6 +22,12 @@ interface Props {
 const { game } = Astro.props;
 const { Content } = await render(game);
 const hasDownload = Boolean(game.data.downloadUrl);
+
+const quickLinks = [
+  { label: 'Jeux & mods', href: '/jeux' },
+  { label: 'Télécharger le patch', href: '/telechargement' },
+  { label: 'Toutes les actualités', href: '/actualites' },
+];
 ---
 
 <Layout title={`${game.data.name} - Jeux & mods Stellar Project`} description={game.data.description}>
@@ -32,47 +41,40 @@ const hasDownload = Boolean(game.data.downloadUrl);
       title={game.data.name}
       desc={game.data.description}
       meta={[game.data.status, game.data.releaseDate, game.data.fileSize].filter(Boolean) as string[]}
+      spirit={spiritUrl(pageSpirits.jeux)}
     />
 
-    <section class="shell">
-      <div class="btn-row" style="margin-top: 0;">
+    <div class="portal">
+      <div class="shell shell--portal">
+        <div class="btn-row" style="margin-top: 0;">
+          {
+            hasDownload ? (
+              <a class="btn btn-primary" href={game.data.downloadUrl} target="_blank" rel="noopener noreferrer">
+                Accéder au téléchargement
+                <Icon name="external" />
+              </a>
+            ) : (
+              <span class="kicker">Bientôt disponible au téléchargement</span>
+            )
+          }
+        </div>
+
         {
-          hasDownload ? (
-            <a
-              class="btn btn-primary"
-              href={game.data.downloadUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Accéder au téléchargement
-            </a>
-          ) : (
-            <span class="kicker">Bientôt disponible au téléchargement</span>
+          game.data.imageUrl && (
+            <img class="game-visual" src={game.data.imageUrl} alt={game.data.name} loading="lazy" decoding="async" />
           )
         }
+
+        <article class="content-prose">
+          <Content />
+        </article>
+
+        <div class="portal-block">
+          <a class="backlink" href="/jeux">Retour aux jeux & mods</a>
+        </div>
+
+        <QuickLinks links={quickLinks} />
       </div>
-
-      {
-        game.data.imageUrl && (
-          <img
-            class="game-visual"
-            src={game.data.imageUrl}
-            alt={game.data.name}
-            loading="lazy"
-            decoding="async"
-          />
-        )
-      }
-    </section>
-
-    <div class="shell">
-      <article class="content-prose" style="padding-bottom: clamp(2.5rem, 5vw, 4rem);">
-        <Content />
-      </article>
-    </div>
-
-    <div class="shell" style="padding-bottom: clamp(1.5rem, 3vw, 2.5rem);">
-      <a class="textlink" href="/jeux">Retour aux jeux & mods</a>
     </div>
   </main>
 </Layout>

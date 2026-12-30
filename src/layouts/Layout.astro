@@ -9,7 +9,7 @@ interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
-  /** Le héros du site passe sous l'en-tête transparent. */
+  /** Conservé pour compatibilité : l'accueil n'est plus un héros sous un en-tête transparent. */
   heroMode?: boolean;
 }
 
@@ -17,7 +17,6 @@ const {
   title = siteConfig.siteName,
   description = siteConfig.siteDescription,
   ogImage = siteConfig.ogImage,
-  heroMode = false,
 } = Astro.props;
 
 const fullTitle = title === siteConfig.siteName ? title : `${title} | ${siteConfig.siteName}`;
@@ -91,7 +90,7 @@ const patchVersion = getLatestPatch()?.version ?? '?';
   <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
 
-    <SiteHeader currentPath={Astro.url.pathname} overlay={heroMode} />
+    <SiteHeader currentPath={Astro.url.pathname} />
 
     <div class="min-h-screen flex flex-col">
       <slot />

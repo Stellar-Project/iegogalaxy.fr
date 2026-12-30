@@ -2,8 +2,14 @@
 import Layout from '@/layouts/Layout.astro';
 import PageHead from '@/components/site/PageHead.astro';
 import SectionHead from '@/components/site/SectionHead.astro';
+import Icon from '@/components/site/Icon.astro';
+import Banner from '@/components/site/Banner.astro';
+import QuickLinks from '@/components/site/QuickLinks.astro';
+import ClosingBanners from '@/components/site/ClosingBanners.astro';
 
 import { getLatestPatch, getAllPatches } from '@/data/patches';
+import { art, bannerArt } from '@/data/media';
+import { pageSpirits, spiritUrl } from '@/data/spirits';
 
 const latest = getLatestPatch();
 const patches = getAllPatches();
@@ -17,14 +23,16 @@ const versions = [
   {
     key: 'supernova',
     name: 'Supernova',
-    logo: '/assets/pages/download/SN_Logo_HD.webp',
+    logo: art.logoSupernova,
+    image: art.versionSupernova,
     patchLink: latest?.supernovaLink ?? '#',
     alt: 'Logo Inazuma Eleven GO Galaxy Supernova',
   },
   {
     key: 'bigbang',
     name: 'Big Bang',
-    logo: '/assets/pages/download/BB_Logo_HD.webp',
+    logo: art.logoBigBang,
+    image: art.versionBigBang,
     patchLink: latest?.bigbangLink ?? '#',
     alt: 'Logo Inazuma Eleven GO Galaxy Big Bang',
   },
@@ -34,6 +42,12 @@ const platforms = [
   { label: 'Windows', link: latest?.patcherWindowsLink },
   { label: 'Nintendo 3DS', link: latest?.patcher3DSLink },
   { label: 'Linux', link: latest?.patcherLinuxLink },
+];
+
+const quickLinks = [
+  { label: "Tutoriel d'installation", href: '/tutoriel' },
+  { label: 'Foire aux questions', href: '/faq' },
+  { label: 'Toutes les actualités', href: '/actualites' },
 ];
 ---
 
@@ -46,138 +60,224 @@ const platforms = [
       crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Téléchargement' }]}
       title="Téléchargement"
       desc="Redécouvrez Inazuma Eleven GO Galaxy en français intégral. Choisissez votre version : Supernova ou Big Bang."
-      meta={[`Version actuelle v${version}`, `Publié le ${releaseDate}`]}
+      meta={[`Version actuelle v${version}`, `Publié le ${releaseDate}`, `Taille ${patchSize}`]}
+      spirit={spiritUrl(pageSpirits.telechargement)}
     />
 
-    <!-- 01 — Versions -->
-    <section class="shell shell--wide section">
-      <SectionHead num="01" title="Choisir sa version" desc="Le patch est distribué en deux versions correspondant aux deux opus du jeu. Le contenu traduit est identique." />
+    <div class="portal">
+      <div class="shell shell--portal">
+        <!-- Bannières de téléchargement, une par version -->
+        <div class="portal-block">
+          <h2 class="block-label">
+            <span class="block-label__title">Télécharger</span>
+            <span class="block-label__aside num">Patch v{version}</span>
+          </h2>
 
-      <div class="version-grid">
-        {
-          versions.map((item) => (
-            <section class="panel version-panel">
-              <div class="panel__head">
-                <h2 class="version-panel__title">{item.name}</h2>
-                <span class="kicker num">v{version}</span>
-              </div>
-
-              <div class="panel__body">
-                <div class="logo-crop logo-crop--version">
-                  <img src={item.logo} alt={item.alt} loading="lazy" decoding="async" />
-                </div>
-
-                <div class="version-panel__specs">
-                  <div class="stat-line">
-                    <span>Taille du patch</span>
-                    <b class="num">{patchSize}</b>
-                  </div>
-                  <div class="stat-line">
-                    <span>Date de sortie</span>
-                    <b class="num">{releaseDate}</b>
-                  </div>
-                  <div class="stat-line">
-                    <span>Plateforme</span>
-                    <b>Nintendo 3DS</b>
-                  </div>
-                </div>
-
+          <div class="banner-stack">
+            {
+              versions.map((item) => (
                 <a
-                  class="btn btn-primary version-panel__cta"
+                  class="banner banner--full"
                   href={item.patchLink}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-download={item.patchLink}
                 >
-                  Télécharger le patch (.zip)
-                </a>
-
-                <ul class="version-panel__platforms">
-                  {platforms.map((platform) => (
-                    <li class:list={{ 'is-disabled': !platform.link }}>
-                      {platform.link ? (
-                        <a
-                          class="platform-row"
-                          href={platform.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <span>{platform.label}</span>
-                          <small>{platform.link ? 'Télécharger le patcher' : 'Bientôt disponible'}</small>
-                        </a>
-                      ) : (
-                        <div class="platform-row">
-                          <span>{platform.label}</span>
-                          <small>{platform.link ? 'Télécharger le patcher' : 'Bientôt disponible'}</small>
-                        </div>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </section>
-          ))
-        }
-      </div>
-    </section>
-
-    <!-- 02 — Notes de version -->
-    {
-      latest && latest.changelog.length > 0 && (
-        <section class="shell shell--wide section">
-          <SectionHead
-            num="02"
-            title={`Notes de version ${version}`}
-            desc={`Publié le ${releaseDate} — ${patchSize}. Corrections et traductions apportées par cette version.`}
-          />
-
-          <ol class="changelog">
-            {latest.changelog.map((change) => (
-              <li class="changelog__item num">{change}</li>
-            ))}
-          </ol>
-
-          <p class="legal-note">
-            Projet amateur bénévole à but non lucratif. Tous les droits appartiennent à Level-5.
-          </p>
-        </section>
-      )
-    }
-
-    <!-- 03 — Anciennes versions -->
-    {
-      pastPatches.length > 0 && (
-        <section class="shell shell--wide">
-          <SectionHead num="03" title="Anciennes versions" desc="Toutes les versions précédemment publiées du patch." />
-
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th scope="col">Version</th>
-                <th scope="col">Date</th>
-                <th scope="col">Taille</th>
-                <th scope="col">Téléchargements</th>
-              </tr>
-            </thead>
-            <tbody>
-              {pastPatches.map((patch) => (
-                <tr>
-                  <td class="cell-strong num">v{patch.version}</td>
-                  <td class="num">{patch.date}</td>
-                  <td class="num">{patch.size}</td>
-                  <td>
-                    <span class="meta-row">
-                      {patch.supernovaLink && <a href={patch.supernovaLink}>Supernova</a>}
-                      {patch.bigbangLink && <a href={patch.bigbangLink}>Big Bang</a>}
+                  <span class="banner__media">
+                    <img src={item.image} alt="" loading="lazy" decoding="async" />
+                  </span>
+                  <span class="banner__body">
+                    <span class="banner__kicker kicker num">
+                      Patch v{version} · {patchSize}
                     </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+                    <span class="banner__title display">Version {item.name}</span>
+                    <span class="banner__text">
+                      Archive .zip du patch français pour Inazuma Eleven GO Galaxy {item.name}.
+                    </span>
+                  </span>
+                  <span class="banner__go" aria-hidden="true">
+                    <Icon name="external" />
+                    <span class="sr-only">Télécharger le patch {item.name} (.zip)</span>
+                  </span>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+
+        <!-- Fiche du patch en 3 colonnes -->
+        <div class="portal-block">
+          <h2 class="block-label">
+            <span class="block-label__title">Informations</span>
+            <span class="block-label__aside num">Fiche du patch</span>
+          </h2>
+
+          <div class="info-grid">
+            <div class="info-card info-card--accent">
+              <span class="info-card__label kicker">Dernière version</span>
+              <span class="info-card__title display num">Patch v{version}</span>
+              <span class="info-card__text">Publié le {releaseDate}.</span>
+              <span class="info-card__chips">
+                <span class="chip num">Nintendo 3DS</span>
+                <span class="chip num">{patchSize}</span>
+              </span>
+            </div>
+            <a class="info-card" href="/tutoriel">
+              <span class="info-card__label kicker">Installation</span>
+              <span class="info-card__title display">Tutoriel pas à pas</span>
+              <span class="info-card__text">
+                Les étapes pour installer le patch sur console Nintendo 3DS ou sur émulateur.
+              </span>
+              <span class="info-card__more">Lire le tutoriel <Icon name="chevron" /></span>
+            </a>
+            <div class="info-card">
+              <span class="info-card__label kicker">Patchers</span>
+              <span class="info-card__title display">Outils d'installation</span>
+              <span class="info-card__text">
+                {
+                  platforms.every((platform) => !platform.link)
+                    ? 'Les patchers Windows, Nintendo 3DS et Linux ne sont pas encore disponibles : l’archive .zip s’installe avec le tutoriel.'
+                    : 'Choisissez votre plateforme pour télécharger le patcher correspondant.'
+                }
+              </span>
+              <span class="info-card__chips">
+                {platforms.map((platform) => <span class:list={['chip', !platform.link && 'chip--off']}>{platform.label}</span>)}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Détail par version -->
+        <section class="portal-block" aria-label="Détail des versions">
+          <SectionHead num="01" title="Choisir sa version" desc="Le patch est distribué en deux versions correspondant aux deux opus du jeu. Le contenu traduit est identique." />
+
+          <div class="version-grid">
+            {
+              versions.map((item) => (
+                <section class="panel version-panel">
+                  <div class="panel__head">
+                    <h3 class="version-panel__title">{item.name}</h3>
+                    <span class="kicker num">v{version}</span>
+                  </div>
+
+                  <div class="panel__body">
+                    <div class="version-panel__media">
+                      <img src={item.image} alt="" loading="lazy" decoding="async" />
+                      <img class="version-panel__logo" src={item.logo} alt={item.alt} loading="lazy" decoding="async" />
+                    </div>
+
+                    <div class="version-panel__specs">
+                      <div class="stat-line">
+                        <span>Taille du patch</span>
+                        <b class="num">{patchSize}</b>
+                      </div>
+                      <div class="stat-line">
+                        <span>Date de sortie</span>
+                        <b class="num">{releaseDate}</b>
+                      </div>
+                      <div class="stat-line">
+                        <span>Plateforme</span>
+                        <b>Nintendo 3DS</b>
+                      </div>
+                    </div>
+
+                    <a
+                      class="btn btn-primary version-panel__cta"
+                      href={item.patchLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-download={item.patchLink}
+                    >
+                      Télécharger le patch (.zip)
+                    </a>
+
+                    <ul class="version-panel__platforms">
+                      {platforms.map((platform) => (
+                        <li class:list={{ 'is-disabled': !platform.link }}>
+                          {platform.link ? (
+                            <a class="platform-row" href={platform.link} target="_blank" rel="noopener noreferrer">
+                              <span>{platform.label}</span>
+                              <small>Télécharger le patcher</small>
+                            </a>
+                          ) : (
+                            <div class="platform-row">
+                              <span>{platform.label}</span>
+                              <small>Bientôt disponible</small>
+                            </div>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </section>
+              ))
+            }
+          </div>
         </section>
-      )
-    }
+
+        <!-- Notes de version -->
+        {
+          latest && latest.changelog.length > 0 && (
+            <section class="portal-block" aria-label="Notes de version">
+              <SectionHead
+                num="02"
+                title={`Notes de version ${version}`}
+                desc={`Publié le ${releaseDate} — ${patchSize}. Corrections et traductions apportées par cette version.`}
+              />
+
+              <ol class="changelog">
+                {latest.changelog.map((change) => (
+                  <li class="changelog__item">{change}</li>
+                ))}
+              </ol>
+
+              <p class="legal-note">
+                Projet amateur bénévole à but non lucratif. Tous les droits appartiennent à Level-5.
+              </p>
+            </section>
+          )
+        }
+
+        <!-- Anciennes versions -->
+        {
+          pastPatches.length > 0 && (
+            <section class="portal-block" aria-label="Anciennes versions">
+              <SectionHead num="03" title="Anciennes versions" desc="Toutes les versions précédemment publiées du patch." />
+
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Version</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Taille</th>
+                    <th scope="col">Téléchargements</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {pastPatches.map((patch) => (
+                    <tr>
+                      <td class="cell-strong num">v{patch.version}</td>
+                      <td class="num">{patch.date}</td>
+                      <td class="num">{patch.size}</td>
+                      <td>
+                        <span class="meta-row">
+                          {patch.supernovaLink && <a href={patch.supernovaLink}>Supernova</a>}
+                          {patch.bigbangLink && <a href={patch.bigbangLink}>Big Bang</a>}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          )
+        }
+
+        <QuickLinks links={quickLinks} />
+      </div>
+    </div>
+
+    <ClosingBanners />
   </main>
 </Layout>
 

@@ -1,4 +1,9 @@
 ---
+/**
+ * En-tête des sections intérieures, construit comme la signature d'une
+ * section immersive du portail : titre posé sur une pastille claire inclinée,
+ * vignette d'Esprit, bandeau sombre en bas.
+ */
 interface Crumb {
   label: string;
   href?: string;
@@ -9,33 +14,61 @@ interface Props {
   desc?: string;
   crumbs?: Crumb[];
   meta?: string[];
+  /** Vignette d'Esprit (URL complète). */
+  spirit?: string;
+  /** Nature de la vignette : illustration d'Esprit détourée ou capture. */
+  spiritKind?: 'spirit' | 'shot';
 }
 
-const { title, desc, crumbs = [], meta = [] } = Astro.props;
+const { title, desc, crumbs = [], meta = [], spirit, spiritKind = 'spirit' } = Astro.props;
 ---
 
-<header class="page-head shell">
-  {
-    crumbs.length > 0 && (
-      <nav class="page-head__crumbs kicker" aria-label="Fil d'Ariane">
-        {crumbs.map((crumb, index) => (
-          <>
-            {index > 0 && <span class="sep" aria-hidden="true">/</span>}
-            {crumb.href ? <a href={crumb.href}>{crumb.label}</a> : <span class="kicker--ink">{crumb.label}</span>}
-          </>
-        ))}
-      </nav>
-    )
-  }
-  <h1 class="page-head__title">{title}</h1>
-  {desc && <p class="page-head__desc">{desc}</p>}
-  {
-    meta.length > 0 && (
-      <div class="meta-row" style="margin-top: 1.5rem;">
-        {meta.map((item) => (
-          <span class="kicker num">{item}</span>
-        ))}
+<header class="page-hero">
+  <div class="page-hero__band">
+    <div class="shell shell--wide page-hero__inner">
+      {
+        crumbs.length > 0 && (
+          <nav class="page-hero__crumbs kicker" aria-label="Fil d'Ariane">
+            {crumbs.map((crumb, index) => (
+              <>
+                {index > 0 && (
+                  <span class="sep" aria-hidden="true">
+                    ›
+                  </span>
+                )}
+                {crumb.href ? <a href={crumb.href}>{crumb.label}</a> : <span class="here">{crumb.label}</span>}
+              </>
+            ))}
+          </nav>
+        )
+      }
+      <div class="page-hero__plate">
+        <h1 class="page-hero__title display">{title}</h1>
       </div>
-    )
-  }
+      {desc && <p class="page-hero__desc">{desc}</p>}
+      {
+        meta.length > 0 && (
+          <div class="page-hero__meta">
+            {meta.map((item) => (
+              <span class="chip num">{item}</span>
+            ))}
+          </div>
+        )
+      }
+      {
+        spirit && (
+          <img
+            class:list={['page-hero__spirit', `page-hero__spirit--${spiritKind}`]}
+            src={spirit}
+            alt=""
+            loading="eager"
+            decoding="async"
+          />
+        )
+      }
+    </div>
+  </div>
+  <div class="page-hero__strip" aria-hidden="true">
+    <span></span>
+  </div>
 </header>

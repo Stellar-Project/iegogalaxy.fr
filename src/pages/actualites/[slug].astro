@@ -1,7 +1,10 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import PageHead from '../../components/site/PageHead.astro';
+import QuickLink from '../../components/site/QuickLink.astro';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { formatLongDate, formatNewsDate, getPostThumb, getPublishedPosts } from '../../data/actualites';
+import { spiritUrl, spiritAlt } from '../../data/spirits';
 
 export async function getStaticPaths() {
   const posts = await getCollection(
@@ -22,14 +25,16 @@ interface Props {
 const { post } = Astro.props;
 const { Content } = await render(post);
 
-const formatDate = (date: Date) =>
-  new Intl.DateTimeFormat('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' }).format(date);
+// Autres articles publiés, du plus récent au plus ancien.
+const posts = await getPublishedPosts();
+const currentIndex = Math.max(0, posts.findIndex((item) => item.id === post.id));
+const others = posts
+  .map((item, index) => ({ item, index }))
+  .filter(({ item }) => item.id !== post.id);
+const thumb = getPostThumb(post, currentIndex);
 ---
 
-<Layout
-  title={`${post.data.title} - Stellar Project`}
-  description={post.data.excerpt}
->
+<Layout title={`${post.data.title} - Stellar Project`} description={post.data.excerpt}>
   <main id="contenu" class="flex-1">
     <PageHead
       crumbs={[
@@ -39,17 +44,73 @@ const formatDate = (date: Date) =>
       ]}
       title={post.data.title}
       desc={post.data.excerpt}
-      meta={[formatDate(post.data.date)]}
+      meta={[formatLongDate(post.data.date), post.data.category]}
     />
 
-    <div class="shell">
-      <article class="content-prose" style="padding-bottom: clamp(2.5rem, 5vw, 4rem);">
-        <Content />
-      </article>
-    </div>
+    <div class="portal">
+      <div class="shell shell--wide article-layout">
+        <article class="article">
+          <div class="article__media">
+            <img src={thumb} alt="" decoding="async" />
+          </div>
+          <div class="article__prose content-prose">
+            <Content />
+          </div>
+          <a class="backlink" href="/actualites">
+            Toutes les actualités
+          </a>
+        </article>
 
-    <div class="shell" style="padding-bottom: clamp(1.5rem, 3vw, 2.5rem);">
-      <a class="textlink" href="/actualites">Toutes les actualités</a>
+        <aside class="article-aside" aria-label="À lire aussi">
+          {
+            others.length > 0 && (
+              <div>
+                <h2 class="article-aside__title">Autres actualités</h2>
+                <div class="article-aside__list">
+                  {others.map(({ item, index }) => (
+                    <a class="news-card news-card--mini" href={`/actualites/${item.id}`}>
+                      <span class="news-card__media">
+                        <img src={getPostThumb(item, index)} alt="" loading="lazy" decoding="async" />
+                      </span>
+                      <span class="news-card__body">
+                        <span class="news-card__meta">
+                          <time class="news-card__date num" datetime={item.data.date.toISOString()}>
+                            {formatNewsDate(item.data.date)}
+                          </time>
+                          <span class="news-card__cat kicker">{item.data.category}</span>
+                        </span>
+                        <span class="news-card__title">
+                          <span>{item.data.title}</span>
+                        </span>
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )
+          }
+
+          <div>
+            <h2 class="article-aside__title">Liens rapides</h2>
+            <div class="quick-grid">
+              <QuickLink label="Télécharger le patch" href="/telechargement" />
+              <QuickLink label="Tutoriel d'installation" href="/tutoriel" />
+              <QuickLink label="Foire aux questions" href="/faq" />
+              <QuickLink label="Flux RSS" href="/rss.xml" />
+            </div>
+          </div>
+
+          <img
+            class="article-aside__spirit"
+            src={spiritUrl(18)}
+            alt={spiritAlt}
+            width="512"
+            height="512"
+            loading="lazy"
+            decoding="async"
+          />
+        </aside>
+      </div>
     </div>
   </main>
 </Layout>

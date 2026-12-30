@@ -1,7 +1,9 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import PageHead from '@/components/site/PageHead.astro';
-import SectionHead from '@/components/site/SectionHead.astro';
+import Icon from '@/components/site/Icon.astro';
+import QuickLink from '@/components/site/QuickLink.astro';
+import { pageSpirits, spiritUrl } from '@/data/spirits';
 
 const sections = [
   {
@@ -81,28 +83,43 @@ const sections = [
       crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Plan du site' }]}
       title="Plan du site"
       desc="Toutes les pages du site Stellar Project, regroupées par catégorie."
+      spirit={spiritUrl(pageSpirits.plan)}
     />
 
-    <section class="shell">
-      {
-        sections.map((section, index) => (
-          <div class="sitemap-group">
-            <SectionHead num={String(index + 1).padStart(2, '0')} title={section.title} />
-            <div class="link-rows">
-              {section.links.map((link) => (
-                <a class="link-row" href={link.href}>
-                  <span class="link-row__index" aria-hidden="true">—</span>
-                  <span>
-                    <span class="link-row__title display">{link.label}</span>
-                    <span class="link-row__desc">{link.description}</span>
-                  </span>
-                  <span class="link-row__go">Ouvrir</span>
-                </a>
-              ))}
-            </div>
+    <div class="portal">
+      <div class="shell shell--portal">
+        {
+          sections.map((section, index) => (
+            <section class="portal-block sitemap-group" aria-label={section.title}>
+              <h2 class="block-label">
+                <span class="block-label__title">{section.title}</span>
+                <span class="block-label__aside num">{String(index + 1).padStart(2, '0')}</span>
+              </h2>
+              <div class="info-grid">
+                {section.links.map((link) => (
+                  <a class="info-card" href={link.href}>
+                    <span class="info-card__label kicker">Page</span>
+                    <span class="info-card__title display">{link.label}</span>
+                    <span class="info-card__text">{link.description}</span>
+                    <span class="info-card__more">Ouvrir <Icon name="chevron" /></span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          ))
+        }
+
+        <div class="portal-block">
+          <h2 class="block-label">
+            <span class="block-label__title">Accès rapides</span>
+          </h2>
+          <div class="quick-grid">
+            <QuickLink label="Accueil" href="/" />
+            <QuickLink label="Télécharger le patch" href="/telechargement" />
+            <QuickLink label="Toutes les actualités" href="/actualites" />
           </div>
-        ))
-      }
-    </section>
+        </div>
+      </div>
+    </div>
   </main>
 </Layout>

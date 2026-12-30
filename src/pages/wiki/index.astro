@@ -2,12 +2,25 @@
 import Layout from '@/layouts/Layout.astro';
 import PageHead from '@/components/site/PageHead.astro';
 import SectionHead from '@/components/site/SectionHead.astro';
+import Icon from '@/components/site/Icon.astro';
+import Banner from '@/components/site/Banner.astro';
+import EmptyState from '@/components/site/EmptyState.astro';
+import QuickLinks from '@/components/site/QuickLinks.astro';
+import ClosingBanners from '@/components/site/ClosingBanners.astro';
 import { getCollection } from 'astro:content';
 import { getAllTools } from '@/data/wiki-tools';
+import { bannerArt } from '@/data/media';
+import { pageSpirits, spiritUrl } from '@/data/spirits';
 
 const tools = getAllTools();
 const wikiPages = await getCollection('wiki', ({ data }) => data.published);
 const isEmpty = tools.length === 0 && wikiPages.length === 0;
+
+const quickLinks = [
+  { label: 'Foire aux questions', href: '/faq' },
+  { label: 'Tutoriel d’installation', href: '/tutoriel' },
+  { label: 'Jeux & mods', href: '/jeux' },
+];
 ---
 
 <Layout
@@ -19,60 +32,74 @@ const isEmpty = tools.length === 0 && wikiPages.length === 0;
       crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Wiki' }]}
       title="Wiki & outils"
       desc="Ressources, guides détaillés et documentation pour le projet de traduction française d'Inazuma Eleven GO Galaxy."
+      spirit={spiritUrl(pageSpirits.wiki)}
     />
 
-    <section class="shell section">
-      {
-        isEmpty ? (
-          <div class="empty-state">
-            <span class="empty-state__label kicker">Section en préparation</span>
-            <h2 class="empty-state__title">Le wiki est en cours de rédaction</h2>
-            <p class="empty-state__text">
-              Cette section regroupera la documentation technique et les outils utilisés pour la
-              traduction du jeu. Le contenu arrive prochainement — merci de votre patience.
-            </p>
-            <div class="empty-state__actions">
-              <a class="btn btn-primary btn-small" href="/telechargement">Télécharger le patch</a>
-              <a class="btn btn-outline btn-small" href="/faq">Consulter la FAQ</a>
+    <div class="portal">
+      <div class="shell shell--portal">
+        {
+          isEmpty ? (
+            <div class="portal-block">
+              <EmptyState
+                label="Section en préparation"
+                title="Le wiki est en cours de rédaction"
+                text="Cette section regroupera la documentation technique et les outils utilisés pour la traduction du jeu. Le contenu arrive prochainement — merci de votre patience."
+                spirit={pageSpirits.wiki}
+              >
+                <a class="btn btn-primary btn-small" href="/telechargement">Télécharger le patch</a>
+                <a class="btn btn-outline btn-small" href="/faq">Consulter la FAQ</a>
+              </EmptyState>
             </div>
-          </div>
-        ) : (
-          <>
-            <SectionHead num="01" title="Outils" desc="Les outils référencés par la documentation du projet." />
-            <div class="link-rows">
-              {tools.map((tool, index) => (
-                <a class="link-row" href={tool.link ?? '#'}>
-                  <span class="link-row__index num">{String(index + 1).padStart(2, '0')}</span>
-                  <span>
-                    <span class="link-row__title display">{tool.name}</span>
-                    <span class="link-row__desc">{tool.description}</span>
-                  </span>
-                  <span class="link-row__go">Consulter</span>
-                </a>
-              ))}
-            </div>
-
-            {wikiPages.length > 0 && (
-              <>
-                <div style="height: clamp(2.5rem, 5vw, 4rem);" />
-                <SectionHead num="02" title="Documentation" desc="Les pages détaillées du wiki." />
-                <div class="link-rows">
-                  {wikiPages.map((page) => (
-                    <a class="link-row" href={`/wiki/${page.id}`}>
-                      <span class="link-row__index">—</span>
-                      <span>
-                        <span class="link-row__title display">{page.data.title}</span>
-                        {page.data.tool && <span class="link-row__desc">{page.data.tool}</span>}
-                      </span>
-                      <span class="link-row__go">Ouvrir</span>
+          ) : (
+            <>
+              <section class="portal-block" aria-label="Outils">
+                <SectionHead num="01" title="Outils" desc="Les outils référencés par la documentation du projet." />
+                <div class="info-grid">
+                  {tools.map((tool) => (
+                    <a class="info-card" href={tool.link ?? '#'}>
+                      <span class="info-card__label kicker">Outil</span>
+                      <span class="info-card__title display">{tool.name}</span>
+                      <span class="info-card__text">{tool.description}</span>
+                      <span class="info-card__more">Consulter <Icon name="chevron" /></span>
                     </a>
                   ))}
                 </div>
-              </>
-            )}
-          </>
-        )
-      }
-    </section>
+              </section>
+
+              {wikiPages.length > 0 && (
+                <section class="portal-block" aria-label="Documentation">
+                  <SectionHead num="02" title="Documentation" desc="Les pages détaillées du wiki." />
+                  <div class="info-grid">
+                    {wikiPages.map((page) => (
+                      <a class="info-card" href={`/wiki/${page.id}`}>
+                        <span class="info-card__label kicker">Page du wiki</span>
+                        <span class="info-card__title display">{page.data.title}</span>
+                        {page.data.tool && <span class="info-card__text">{page.data.tool}</span>}
+                        <span class="info-card__more">Ouvrir <Icon name="chevron" /></span>
+                      </a>
+                    ))}
+                  </div>
+                </section>
+              )}
+            </>
+          )
+        }
+
+        <div class="portal-block">
+          <Banner
+            image={bannerArt.spirits}
+            alt=""
+            kicker="Illustrations du jeu"
+            title="Les Esprits du jeu"
+            text="Les esprits guerriers d'Inazuma Eleven GO Galaxy, en illustrations d'origine."
+            href="/#esprits"
+          />
+        </div>
+
+        <QuickLinks links={quickLinks} />
+      </div>
+    </div>
+
+    <ClosingBanners />
   </main>
 </Layout>

@@ -1,23 +1,14 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import PageHead from '@/components/site/PageHead.astro';
-import { getCollection } from 'astro:content';
+import Icon from '@/components/site/Icon.astro';
+import EmptyState from '@/components/site/EmptyState.astro';
+import ClosingBanners from '@/components/site/ClosingBanners.astro';
+import { formatNewsDate, getPublishedPosts, getPostThumb } from '@/data/actualites';
+import { pageSpirits, spiritUrl } from '@/data/spirits';
 
-const rawPosts = (await getCollection('actualites', ({ data }) => data.published)).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
-);
-
-const thumbs = [
-  '/assets/screenshots/Screenshots-4.webp',
-  '/assets/screenshots/menu_supernova.webp',
-  '/assets/screenshots/Screenshots-2.webp',
-  '/assets/screenshots/Screenshots-9.webp',
-];
-
-const formatDate = (date: Date) =>
-  new Intl.DateTimeFormat('fr-FR', { year: 'numeric', month: '2-digit', day: '2-digit' })
-    .format(date)
-    .replace(/\//g, '.');
+const posts = await getPublishedPosts();
+const newestIsRecent = posts[0] ? Date.now() - posts[0].data.date.valueOf() < 45 * 24 * 60 * 60 * 1000 : false;
 ---
 
 <Layout
@@ -29,43 +20,66 @@ const formatDate = (date: Date) =>
       crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Actualités' }]}
       title="Actualités"
       desc="Suivez l'avancement des patchs, événements et sorties de la team Stellar Project."
+      spirit={spiritUrl(pageSpirits.actualites)}
     />
 
-    <section class="shell shell--wide section">
-      {
-        rawPosts.length === 0 ? (
-          <div class="empty-state">
-            <span class="empty-state__label kicker">En préparation</span>
-            <h2 class="empty-state__title">Aucune actualité publiée pour le moment</h2>
-            <p class="empty-state__text">
-              Les prochaines nouvelles du projet apparaîtront ici. Suivez également le Discord et
-              le flux RSS pour ne rien manquer.
-            </p>
-          </div>
-        ) : (
-          <div class="news-list">
-            {rawPosts.map((post, index) => (
-              <a class="news-row" href={`/actualites/${post.id}`}>
-                <time class="news-row__date num" datetime={post.data.date.toISOString()}>
-                  {formatDate(post.data.date)}
-                </time>
-                <span class="news-row__cat">{post.data.category}</span>
-                <div class="news-row__body">
-                  <h2 class="news-row__title">{post.data.title}</h2>
-                  {post.data.excerpt && <p class="news-row__excerpt">{post.data.excerpt}</p>}
-                </div>
-                <img
-                  class="news-row__thumb"
-                  src={thumbs[index % thumbs.length]}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                />
-              </a>
-            ))}
-          </div>
-        )
-      }
+    <section class="portal">
+      <div class="shell shell--portal">
+        {
+          posts.length === 0 ? (
+            <EmptyState
+              label="En préparation"
+              title="Aucune actualité publiée pour le moment"
+              text="Les prochaines nouvelles du projet apparaîtront ici. Suivez également le Discord et le flux RSS pour ne rien manquer."
+              spirit={pageSpirits.actualites}
+            />
+          ) : (
+            <>
+              <div class="portal-block">
+                <h2 class="block-label">
+                  <span class="block-label__title">Toutes les actualités</span>
+                  <span class="block-label__aside num">{posts.length} publications</span>
+                </h2>
+
+                <ul class="news-list">
+                  {posts.map((post, index) => (
+                    <li class="news-list__item">
+                      <a class="news-card" href={`/actualites/${post.id}`}>
+                        <span class="news-card__media">
+                          <img src={getPostThumb(post, index)} alt="" loading="lazy" decoding="async" />
+                          {index === 0 && newestIsRecent && <span class="news-card__badge badge">Nouveau</span>}
+                        </span>
+                        <span class="news-card__body">
+                          <span class="news-card__meta">
+                            <time class="news-card__date num" datetime={post.data.date.toISOString()}>
+                              {formatNewsDate(post.data.date)}
+                            </time>
+                            <span class="news-card__cat kicker">{post.data.category}</span>
+                          </span>
+                          <span class="news-card__title">
+                            <Icon name="chevron" class="news-card__chev" />
+                            <span>{post.data.title}</span>
+                          </span>
+                          {post.data.excerpt && <span class="news-card__excerpt">{post.data.excerpt}</span>}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="portal-block portal-block--center">
+                <a class="btn" href="/rss.xml">
+                  Suivre le flux RSS
+                  <Icon name="chevron" />
+                </a>
+              </div>
+            </>
+          )
+        }
+      </div>
     </section>
+
+    <ClosingBanners />
   </main>
 </Layout>

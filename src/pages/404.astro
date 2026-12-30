@@ -1,6 +1,15 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import PageHead from '@/components/site/PageHead.astro';
+import EmptyState from '@/components/site/EmptyState.astro';
+import QuickLinks from '@/components/site/QuickLinks.astro';
+import { pageSpirits, spiritUrl } from '@/data/spirits';
+
+const quickLinks = [
+  { label: 'Télécharger le patch', href: '/telechargement' },
+  { label: "Tutoriel d'installation", href: '/tutoriel' },
+  { label: 'Plan du site', href: '/plan-du-site' },
+];
 ---
 
 <Layout title="Page introuvable - Stellar Project" description="La page demandée est introuvable.">
@@ -9,18 +18,25 @@ import PageHead from '@/components/site/PageHead.astro';
       crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Erreur 404' }]}
       title="Page introuvable"
       desc="La page que tu recherches semble s'être égarée sur le terrain. L'URL est peut-être incorrecte ou la page a été déplacée."
+      spirit={spiritUrl(pageSpirits.notFound)}
     />
 
-    <section class="shell">
-      <div class="btn-row" style="margin-top: 0;">
-        <button id="back-button" class="btn btn-primary" type="button">Page précédente</button>
-        <a class="btn btn-outline" href="/">Retour à l'accueil</a>
-      </div>
+    <div class="portal">
+      <div class="shell shell--portal">
+        <EmptyState
+          code="404"
+          label="Erreur 404"
+          title="Cette page n'existe pas"
+          text="La page demandée est introuvable. Tu cherches le patch ? Il se trouve sur la page Téléchargement, et le guide d'installation sur la page Tutoriel."
+          spirit={pageSpirits.notFound}
+        >
+          <button id="back-button" class="btn btn-primary" type="button">Page précédente</button>
+          <a class="btn btn-outline" href="/">Retour à l'accueil</a>
+        </EmptyState>
 
-      <p class="legal-note" style="margin-top: 2.5rem;">
-        Tu cherches le patch ? Il se trouve sur la page <a href="/telechargement">Téléchargement</a>, et le guide d'installation sur la page <a href="/tutoriel">Tutoriel</a>.
-      </p>
-    </section>
+        <QuickLinks links={quickLinks} />
+      </div>
+    </div>
   </main>
 </Layout>
 

@@ -1,10 +1,15 @@
 ---
+import Icon from './Icon.astro';
+import { bannerSpirits, spiritUrl } from '@/data/spirits';
+import { siteConfig } from '@/data/site-config';
+
 interface Props {
   currentPath?: string;
+  /** Conservé pour compatibilité : l'en-tête n'est plus superposé au héros. */
   overlay?: boolean;
 }
 
-const { currentPath = '/', overlay = false } = Astro.props;
+const { currentPath = '/' } = Astro.props;
 
 const navItems = [
   { label: 'Accueil', href: '/', index: '01' },
@@ -20,14 +25,53 @@ function isActive(href: string): boolean {
   if (href === '/') return currentPath === '/';
   return currentPath === href || currentPath.startsWith(`${href}/`);
 }
+
+const social = [
+  { label: 'Discord', href: siteConfig.social.discord },
+  { label: 'X', href: siteConfig.social.twitter },
+  { label: 'YouTube', href: siteConfig.social.youtube },
+  { label: 'Flux RSS', href: siteConfig.social.rss },
+].filter((item): item is { label: string; href: string } => Boolean(item.href));
 ---
 
-<header class="site-header" data-overlay={overlay ? 'true' : 'false'} id="site-header">
-  <div class="shell shell--wide site-header__inner">
+<!-- 1. Bandeau d'en-tête : logo à gauche, liens secondaires à droite -->
+<div class="topbar">
+  <div class="shell shell--wide topbar__inner">
     <a href="/" class="wordmark" aria-label="Stellar Project — accueil">
       <span class="wordmark__name">Stellar Project</span>
-      <span class="wordmark__sub">Inazuma Eleven GO Galaxy · Traduction FR</span>
+      <span class="wordmark__sub">Traduction française · Inazuma Eleven GO Galaxy</span>
     </a>
+
+    <nav class="topbar__links" aria-label="Liens du projet">
+      {
+        social.map((item) => (
+          <a
+            class="topbar__link"
+            href={item.href}
+            target={item.href.startsWith('http') ? '_blank' : undefined}
+            rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="theme-switch" role="group" aria-label="Thème du site">
+      <button type="button" class="theme-switch__btn" data-theme-set="light" aria-pressed="true" aria-label="Thème clair" title="Thème clair">
+        <Icon name="sun" class="theme-switch__icon" />
+      </button>
+      <button type="button" class="theme-switch__btn" data-theme-set="dark" aria-pressed="false" aria-label="Thème sombre" title="Thème sombre">
+        <Icon name="moon" class="theme-switch__icon" />
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Navigation principale : texte, fond encre -->
+<header class="site-header" id="site-header">
+  <div class="shell shell--wide site-header__inner">
+    <a href="/" class="site-header__brand" aria-label="Stellar Project — accueil">Stellar Project</a>
 
     <nav class="site-nav" aria-label="Navigation principale">
       {
@@ -41,20 +85,12 @@ function isActive(href: string): boolean {
           </a>
         ))
       }
-      <div class="theme-switch" role="group" aria-label="Thème du site">
-        <button type="button" class="theme-switch__btn" data-theme-set="light" aria-pressed="true" aria-label="Thème clair" title="Thème clair">
-          <svg class="theme-switch__icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <circle cx="12" cy="12" r="4.1" />
-            <path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.3 5.3l1.55 1.55M17.15 17.15l1.55 1.55M18.7 5.3l-1.55 1.55M6.85 17.15 5.3 18.7" />
-          </svg>
-        </button>
-        <button type="button" class="theme-switch__btn" data-theme-set="dark" aria-pressed="false" aria-label="Thème sombre" title="Thème sombre">
-          <svg class="theme-switch__icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="M20.2 14.4A8.4 8.4 0 0 1 9.6 3.8a8.4 8.4 0 1 0 10.6 10.6Z" />
-          </svg>
-        </button>
-      </div>
     </nav>
+
+    <a class="site-header__cta" href="/telechargement">
+      Télécharger
+      <Icon name="chevron" />
+    </a>
 
     <button
       type="button"
@@ -71,7 +107,7 @@ function isActive(href: string): boolean {
   </div>
 
   <div class="mobile-nav" id="mobile-nav">
-    <div class="shell">
+    <div class="shell shell--wide">
       <nav aria-label="Navigation mobile">
         {
           navItems.map((item) => (
@@ -82,25 +118,37 @@ function isActive(href: string): boolean {
             >
               <span class="mobile-nav__index num">{item.index}</span>
               {item.label}
+              <Icon name="chevron" class="mobile-nav__chev" />
             </a>
           ))
         }
       </nav>
-      <div style="padding-block: 1.35rem; border-top: 1px solid var(--line);">
+
+      <div class="mobile-nav__social">
+        <nav aria-label="Liens du projet">
+          {
+            social.map((item) => (
+              <a
+                href={item.href}
+                target={item.href.startsWith('http') ? '_blank' : undefined}
+                rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+              >
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
         <div class="theme-switch" role="group" aria-label="Thème du site">
           <button type="button" class="theme-switch__btn" data-theme-set="light" aria-pressed="true" aria-label="Thème clair" title="Thème clair">
-            <svg class="theme-switch__icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <circle cx="12" cy="12" r="4.1" />
-              <path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.3 5.3l1.55 1.55M17.15 17.15l1.55 1.55M18.7 5.3l-1.55 1.55M6.85 17.15 5.3 18.7" />
-            </svg>
+            <Icon name="sun" class="theme-switch__icon" />
           </button>
           <button type="button" class="theme-switch__btn" data-theme-set="dark" aria-pressed="false" aria-label="Thème sombre" title="Thème sombre">
-            <svg class="theme-switch__icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="M20.2 14.4A8.4 8.4 0 0 1 9.6 3.8a8.4 8.4 0 1 0 10.6 10.6Z" />
-            </svg>
+            <Icon name="moon" class="theme-switch__icon" />
           </button>
         </div>
       </div>
+
+      <img class="mobile-nav__spirit" src={spiritUrl(bannerSpirits.about)} alt="" loading="lazy" decoding="async" />
     </div>
   </div>
 </header>
@@ -135,14 +183,12 @@ function isActive(href: string): boolean {
   function initNav() {
     const toggle = document.getElementById('nav-toggle');
     const panel = document.getElementById('mobile-nav');
-    const header = document.getElementById('site-header');
-    if (!toggle || !panel || !header) return;
+    if (!toggle || !panel) return;
 
     const setOpen = (open: boolean) => {
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
       panel.classList.toggle('is-open', open);
-      if (header.dataset.overlay === 'true') header.classList.toggle('is-solid', open);
     };
 
     toggle.addEventListener('click', () => {
@@ -154,20 +200,11 @@ function isActive(href: string): boolean {
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') setOpen(false);
     });
-  }
-
-  function initOverlay() {
-    const header = document.getElementById('site-header');
-    if (!header || header.dataset.overlay !== 'true') return;
-    const update = () => {
-      const menuOpen = document.getElementById('nav-toggle')?.getAttribute('aria-expanded') === 'true';
-      header.classList.toggle('is-solid', window.scrollY > 32 || menuOpen);
-    };
-    update();
-    window.addEventListener('scroll', update, { passive: true });
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
+      if (event.matches) setOpen(false);
+    });
   }
 
   initTheme();
   initNav();
-  initOverlay();
 </script>

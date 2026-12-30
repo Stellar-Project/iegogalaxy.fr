@@ -1,11 +1,22 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import PageHead from '@/components/site/PageHead.astro';
+import Icon from '@/components/site/Icon.astro';
+import EmptyState from '@/components/site/EmptyState.astro';
+import QuickLinks from '@/components/site/QuickLinks.astro';
+import ClosingBanners from '@/components/site/ClosingBanners.astro';
 import { getFaqByCategory, getPublishedFaq } from '@/data/faq';
+import { pageSpirits, spiritUrl } from '@/data/spirits';
 
 const grouped = getFaqByCategory();
 const categories = Object.keys(grouped);
 const items = getPublishedFaq();
+
+const quickLinks = [
+  { label: 'Tutoriel d’installation', href: '/tutoriel' },
+  { label: 'Télécharger le patch', href: '/telechargement' },
+  { label: 'Toutes les actualités', href: '/actualites' },
+];
 ---
 
 <Layout
@@ -18,45 +29,59 @@ const items = getPublishedFaq();
       title="Foire aux questions"
       desc="Trouvez rapidement des réponses aux interrogations les plus fréquentes concernant l'installation, les compatibilités et l'avancement du patch."
       meta={[`${items.length} questions`]}
+      spirit={spiritUrl(pageSpirits.faq)}
     />
 
-    <section class="shell section">
-      {
-        categories.length === 0 ? (
-          <div class="empty-state">
-            <span class="empty-state__label kicker">En préparation</span>
-            <h2 class="empty-state__title">Aucune question pour le moment</h2>
-            <p class="empty-state__text">
-              La foire aux questions est en cours de rédaction. En attendant, rejoignez le Discord
-              du projet pour poser vos questions à l'équipe.
-            </p>
-          </div>
-        ) : (
-          categories.map((category) => (
-            <div class="faq-group">
-              <h2 class="kicker kicker--amber">{category}</h2>
-              <div style="margin-top: 1.15rem;">
-                {grouped[category].map((item) => (
-                  <details class="faq-item">
-                    <summary>
-                      <span class="faq-item__q">{item.question}</span>
-                      <span class="faq-item__sign" aria-hidden="true" />
-                    </summary>
-                    <div class="faq-item__a">{item.answer}</div>
-                  </details>
-                ))}
-              </div>
-            </div>
-          ))
-        )
-      }
+    <div class="portal">
+      <div class="shell shell--portal">
+        {
+          categories.length === 0 ? (
+            <EmptyState
+              label="En préparation"
+              title="Aucune question pour le moment"
+              text="La foire aux questions est en cours de rédaction. En attendant, rejoignez le Discord du projet pour poser vos questions à l'équipe."
+              spirit={pageSpirits.faq}
+            />
+          ) : (
+            categories.map((category) => (
+              <section class="portal-block" aria-label={category}>
+                <h2 class="block-label">
+                  <span class="block-label__title">{category}</span>
+                  <span class="block-label__aside num">
+                    {grouped[category].length} question{grouped[category].length > 1 ? 's' : ''}
+                  </span>
+                </h2>
+                <div class="faq-group">
+                  {grouped[category].map((item) => (
+                    <details class="faq-item">
+                      <summary>
+                        <span>
+                          <span class="faq-item__q">{item.question}</span>
+                        </span>
+                        <span class="faq-item__sign" aria-hidden="true">
+                          <Icon name="plus" class="ico--plus" />
+                        </span>
+                      </summary>
+                      <div class="faq-item__a">{item.answer}</div>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            ))
+          )
+        }
 
-      <div style="margin-top: clamp(2.5rem, 5vw, 3.5rem);">
-        <p class="legal-note" style="margin-top: 0; padding-top: 0; border-top: 0;">
-          Une question qui manque ? Rejoignez la communauté sur Discord — le lien figure dans le
-          pied de page.
-        </p>
+        <div class="portal-block">
+          <p class="legal-note" style="margin-top: 0; padding-top: 0; border-top: 0;">
+            Une question qui manque ? Rejoignez la communauté sur Discord — le lien figure dans le
+            pied de page.
+          </p>
+        </div>
+
+        <QuickLinks links={quickLinks} />
       </div>
-    </section>
+    </div>
+
+    <ClosingBanners />
   </main>
 </Layout>

@@ -1,0 +1,28 @@
+---
+import { spiritUrl, spiritAlt } from '@/data/spirits';
+
+/** État vide des sections encore sans contenu : encadré et illustration d'Esprit. */
+interface Props {
+  label: string;
+  title: string;
+  text: string;
+  spirit: number;
+  /** Variante « erreur » : le titre porte un grand code. */
+  code?: string;
+}
+
+const { label, title, text, spirit, code } = Astro.props;
+---
+
+<div class="empty-state">
+  <div class="empty-state__body">
+    {code && <p class="empty-state__code num" aria-hidden="true">{code}</p>}
+    <span class="empty-state__label kicker">{label}</span>
+    <h2 class="empty-state__title">{title}</h2>
+    <p class="empty-state__text">{text}</p>
+    <div class="empty-state__actions">
+      <slot />
+    </div>
+  </div>
+  <img class="empty-state__art" src={spiritUrl(spirit)} alt={spiritAlt} width="512" height="512" loading="lazy" decoding="async" />
+</div>

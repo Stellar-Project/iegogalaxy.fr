@@ -1,0 +1,45 @@
+---
+import Banner from './Banner.astro';
+import { bannerArt } from '@/data/media';
+
+/**
+ * Bandeau d'accès à l'accueil du site : les trois actions principales du
+ * projet, reprises des bannières du portail pour fermer chaque page.
+ */
+const items = [
+  {
+    image: bannerArt.download,
+    kicker: 'Supernova et Big Bang',
+    title: 'Télécharger le patch',
+    text: 'La traduction française complète, en une archive .zip.',
+    href: '/telechargement',
+  },
+  {
+    image: bannerArt.tutorial,
+    kicker: 'Pas à pas',
+    title: "Tutoriel d'installation",
+    text: 'Nintendo 3DS sous Luma3DS ou émulateur.',
+    href: '/tutoriel',
+  },
+  {
+    image: bannerArt.spirits,
+    kicker: 'Illustrations du jeu',
+    title: 'Les Esprits du jeu',
+    text: 'Les esprits guerriers, en illustrations d’origine.',
+    href: '/#esprits',
+  },
+];
+---
+
+<section class="portal closing" aria-label="Accès principaux">
+  <div class="shell shell--portal">
+    <div class="portal-block">
+      <h2 class="block-label">
+        <span class="block-label__title">Accès directs</span>
+      </h2>
+      <div class="banner-grid banner-grid--thirds">
+        {items.map((item) => <Banner size="third" {...item} alt="" />)}
+      </div>
+    </div>
+  </div>
+</section>

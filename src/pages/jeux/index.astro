@@ -2,11 +2,22 @@
 import Layout from '@/layouts/Layout.astro';
 import PageHead from '@/components/site/PageHead.astro';
 import SectionHead from '@/components/site/SectionHead.astro';
+import Icon from '@/components/site/Icon.astro';
+import EmptyState from '@/components/site/EmptyState.astro';
+import QuickLinks from '@/components/site/QuickLinks.astro';
+import ClosingBanners from '@/components/site/ClosingBanners.astro';
 import { getCollection } from 'astro:content';
+import { pageSpirits, spiritUrl } from '@/data/spirits';
 
 const games = (await getCollection('games', ({ data }) => data.published)).sort(
   (a, b) => a.data.sortOrder - b.data.sortOrder
 );
+
+const quickLinks = [
+  { label: 'Télécharger le patch', href: '/telechargement' },
+  { label: 'Toutes les actualités', href: '/actualites' },
+  { label: 'Wiki & outils', href: '/wiki' },
+];
 ---
 
 <Layout
@@ -18,41 +29,45 @@ const games = (await getCollection('games', ({ data }) => data.published)).sort(
       crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Jeux & mods' }]}
       title="Jeux & mods"
       desc="Découvrir les autres projets et modifications disponibles."
+      spirit={spiritUrl(pageSpirits.jeux)}
     />
 
-    <section class="shell section">
-      {
-        games.length === 0 ? (
-          <div class="empty-state">
-            <span class="empty-state__label kicker">Section en préparation</span>
-            <h2 class="empty-state__title">Aucun projet publié pour le moment</h2>
-            <p class="empty-state__text">
-              Cette section présentera les autres projets et modifications disponibles. Le contenu
-              arrive prochainement — merci de votre patience.
-            </p>
-            <div class="empty-state__actions">
-              <a class="btn btn-primary btn-small" href="/telechargement">Télécharger le patch</a>
-              <a class="btn btn-outline btn-small" href="/actualites">Voir les actualités</a>
+    <div class="portal">
+      <div class="shell shell--portal">
+        {
+          games.length === 0 ? (
+            <div class="portal-block">
+              <EmptyState
+                label="Section en préparation"
+                title="Aucun projet publié pour le moment"
+                text="Cette section présentera les autres projets et modifications disponibles. Le contenu arrive prochainement — merci de votre patience."
+                spirit={pageSpirits.jeux}
+              >
+                <a class="btn btn-primary btn-small" href="/telechargement">Télécharger le patch</a>
+                <a class="btn btn-outline btn-small" href="/actualites">Voir les actualités</a>
+              </EmptyState>
             </div>
-          </div>
-        ) : (
-          <>
-            <SectionHead num="01" title="Projets" desc="Les projets et modifications disponibles." />
-            <div class="link-rows">
-              {games.map((game, index) => (
-                <a class="link-row" href={`/jeux/${game.id}`}>
-                  <span class="link-row__index num">{String(index + 1).padStart(2, '0')}</span>
-                  <span>
-                    <span class="link-row__title display">{game.data.name}</span>
-                    <span class="link-row__desc">{game.data.description}</span>
-                  </span>
-                  <span class="link-row__go">{game.data.status}</span>
-                </a>
-              ))}
-            </div>
-          </>
-        )
-      }
-    </section>
+          ) : (
+            <section class="portal-block" aria-label="Projets">
+              <SectionHead num="01" title="Projets" desc="Les projets et modifications disponibles." />
+              <div class="info-grid">
+                {games.map((game) => (
+                  <a class="info-card" href={`/jeux/${game.id}`}>
+                    <span class="info-card__label kicker num">{game.data.status}</span>
+                    <span class="info-card__title display">{game.data.name}</span>
+                    <span class="info-card__text">{game.data.description}</span>
+                    <span class="info-card__more">Ouvrir <Icon name="chevron" /></span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )
+        }
+
+        <QuickLinks links={quickLinks} />
+      </div>
+    </div>
+
+    <ClosingBanners />
   </main>
 </Layout>

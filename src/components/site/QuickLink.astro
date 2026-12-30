@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  label: string;
+  href: string;
+  external?: boolean;
+  /** Libellé compact, sur une ligne, pour les libellés courts (réseaux). */
+  layout?: 'default' | 'compact';
+}
+
+const { label, href, external = false, layout = 'default' } = Astro.props;
+---
+
+<a
+  class:list={['quicklink', layout === 'compact' && 'quicklink--compact']}
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+>
+  <span class="quicklink__chev" aria-hidden="true">
+    <Icon name="chevron" />
+  </span>
+  <span class="quicklink__label">{label}</span>
+  {external && <Icon name="external" class="quicklink__ext" />}
+</a>
