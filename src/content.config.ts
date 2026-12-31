@@ -8,6 +8,8 @@ const actualites = defineCollection({
     slug: z.string().optional(),
     excerpt: z.string().optional(),
     category: z.string().default('non-classé'),
+    /** Vignette de l'article. À défaut, une image du jeu est utilisée en secours. */
+    thumb: z.string().optional(),
     published: z.boolean().default(false),
     date: z.coerce.date(),
     updatedAt: z.coerce.date().optional(),

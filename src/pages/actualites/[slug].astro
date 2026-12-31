@@ -31,7 +31,7 @@ const currentIndex = Math.max(0, posts.findIndex((item) => item.id === post.id))
 const others = posts
   .map((item, index) => ({ item, index }))
   .filter(({ item }) => item.id !== post.id);
-const thumb = getPostThumb(post, currentIndex);
+const thumb = getPostThumb(post);
 ---
 
 <Layout title={`${post.data.title} - Stellar Project`} description={post.data.excerpt}>
@@ -70,7 +70,7 @@ const thumb = getPostThumb(post, currentIndex);
                   {others.map(({ item, index }) => (
                     <a class="news-card news-card--mini" href={`/actualites/${item.id}`}>
                       <span class="news-card__media">
-                        <img src={getPostThumb(item, index)} alt="" loading="lazy" decoding="async" />
+                        <img src={getPostThumb(item)} alt="" loading="lazy" decoding="async" />
                       </span>
                       <span class="news-card__body">
                         <span class="news-card__meta">

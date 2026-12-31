@@ -21,7 +21,14 @@ export async function getPublishedPosts(): Promise<Post[]> {
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
-/** Vignette d'un article : fixe par article, la plus récente en premier. */
-export function getPostThumb(post: Post, index: number): string {
-  return newsThumbs[index % newsThumbs.length];
+/**
+ * Vignette d'un article : celle déclarée dans son en-tête MDX. À défaut, une
+ * image du jeu est choisie de façon déterministe d'après l'identifiant de
+ * l'article — ainsi la vignette ne change pas quand une nouvelle actualité
+ * est publiée.
+ */
+export function getPostThumb(post: Post): string {
+  if (post.data.thumb) return post.data.thumb;
+  const key = post.id.split('').reduce((acc, c) => acc + c.charCodeAt(0), 0);
+  return newsThumbs[key % newsThumbs.length];
 }

@@ -37,7 +37,7 @@ const newsItems = posts.map((post, index) => ({
   date: post.data.date,
   category: post.data.category,
   excerpt: post.data.excerpt,
-  thumb: getPostThumb(post, index),
+  thumb: getPostThumb(post),
   isNew: index === 0 && newestIsRecent,
 }));
 
@@ -67,13 +67,10 @@ const shots = [
 const castFaces = [galaxy.faces.a, galaxy.faces.b, galaxy.faces.c, galaxy.faces.d, galaxy.faces.e, galaxy.faces.f, galaxy.faces.g, galaxy.faces.h];
 
 const quickRow = [
-  { label: 'Télécharger le patch', href: '/telechargement' },
   { label: "Tutoriel d'installation", href: '/tutoriel' },
   { label: 'Toutes les actualités', href: '/actualites' },
   { label: 'Foire aux questions', href: '/faq' },
-  { label: 'Wiki & outils', href: '/wiki' },
   { label: "L'équipe du projet", href: '/apropos' },
-  { label: 'Jeux & mods', href: '/jeux' },
   { label: 'Plan du site', href: '/plan-du-site' },
   { label: 'Mentions légales', href: '/mentions-legales' },
 ];
@@ -328,19 +325,9 @@ const socialLinks = [
             </a>
           </div>
 
-          <div class="banner-grid banner-grid--halves" style="margin-top: 0.7rem;">
+          <div class="banner-grid" style="margin-top: 0.7rem;">
             <Banner
-              size="half"
-              image={galaxy.epCutinShot}
-              alt="Vignette de chapitre du jeu : incrustations de personnages"
-              kicker="Documentation"
-              title="Wiki & outils"
-              text="Joueurs, techniques, esprits guerriers et objets."
-              href="/wiki"
-              emblem={sectionEmblems.wiki}
-            />
-            <Banner
-              size="half"
+              size="full"
               image={galaxy.lunarStage}
               alt="Décor du jeu : stade souterrain obscur"
               kicker="Centre d'aide"
@@ -413,10 +400,6 @@ const socialLinks = [
             Noms de chapitres, d’équipes et de planètes : tels qu’affichés par la traduction du jeu.
             Vignettes de planètes et emblèmes extraits des archives du jeu, propriété de Level-5 Inc.
           </p>
-          <a class="btn btn-onart btn-small" href="/wiki">
-            Consulter le wiki
-            <Icon name="chevron" />
-          </a>
         </div>
       </div>
     </section>
@@ -452,10 +435,6 @@ const socialLinks = [
             ))
           }
         </div>
-        <a class="btn btn-onart btn-small immersive__cta" href="/telechargement">
-          Télécharger le patch
-          <Icon name="chevron" />
-        </a>
       </Immersive>
     </div>
 
@@ -540,8 +519,8 @@ const socialLinks = [
               <span class="totem-card__label kicker">Dans le jeu · {spiritTotal} illustrations d’origine</span>
               <h3 class="totem-card__title">Les Esprits guerriers</h3>
               <p class="totem-card__text">
-                Le wiki documentera les esprits guerriers d’Inazuma Eleven GO Galaxy : {spiritTotal} visuels
-                extraits des archives du jeu. 
+                Les Esprits guerriers d’Inazuma Eleven GO Galaxy : {spiritTotal} visuels
+                extraits des archives du jeu, propriété de Level-5 Inc.
               </p>
             </div>
           </aside>
