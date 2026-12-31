@@ -8,8 +8,8 @@ import QuickLinks from '@/components/site/QuickLinks.astro';
 import ClosingBanners from '@/components/site/ClosingBanners.astro';
 
 import { getLatestPatch, getAllPatches } from '@/data/patches';
-import { art, bannerArt } from '@/data/media';
-import { pageSpirits, spiritUrl } from '@/data/spirits';
+import { art } from '@/data/media';
+import { galaxy, sectionEmblems } from '@/data/galaxy';
 
 const latest = getLatestPatch();
 const patches = getAllPatches();
@@ -25,6 +25,8 @@ const versions = [
     name: 'Supernova',
     logo: art.logoSupernova,
     image: art.versionSupernova,
+    emblem: galaxy.ui.logoSupernovaIngame,
+    tone: 'supernova',
     patchLink: latest?.supernovaLink ?? '#',
     alt: 'Logo Inazuma Eleven GO Galaxy Supernova',
   },
@@ -33,6 +35,8 @@ const versions = [
     name: 'Big Bang',
     logo: art.logoBigBang,
     image: art.versionBigBang,
+    emblem: galaxy.ui.logoBigbangIngame,
+    tone: 'bigbang',
     patchLink: latest?.bigbangLink ?? '#',
     alt: 'Logo Inazuma Eleven GO Galaxy Big Bang',
   },
@@ -61,7 +65,7 @@ const quickLinks = [
       title="Téléchargement"
       desc="Redécouvrez Inazuma Eleven GO Galaxy en français intégral. Choisissez votre version : Supernova ou Big Bang."
       meta={[`Version actuelle v${version}`, `Publié le ${releaseDate}`, `Taille ${patchSize}`]}
-      spirit={spiritUrl(pageSpirits.telechargement)}
+      emblem={sectionEmblems.download}
     />
 
     <div class="portal">
@@ -77,14 +81,14 @@ const quickLinks = [
             {
               versions.map((item) => (
                 <a
-                  class="banner banner--full"
+                  class:list={['banner', 'banner--full', item.tone === 'supernova' && 'banner--supernova']}
                   href={item.patchLink}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-download={item.patchLink}
                 >
                   <span class="banner__media">
-                    <img src={item.image} alt="" loading="lazy" decoding="async" />
+                    <img src={item.tone === 'supernova' ? galaxy.hexSupernovaBand : galaxy.hexBigbangBand} alt="" loading="lazy" decoding="async" />
                   </span>
                   <span class="banner__body">
                     <span class="banner__kicker kicker num">
@@ -95,6 +99,7 @@ const quickLinks = [
                       Archive .zip du patch français pour Inazuma Eleven GO Galaxy {item.name}.
                     </span>
                   </span>
+                  <img class="banner__emblem" src={item.emblem} alt={item.alt} width="68" height="68" loading="lazy" decoding="async" />
                   <span class="banner__go" aria-hidden="true">
                     <Icon name="external" />
                     <span class="sr-only">Télécharger le patch {item.name} (.zip)</span>
@@ -148,13 +153,13 @@ const quickLinks = [
         </div>
 
         <!-- Détail par version -->
-        <section class="portal-block" aria-label="Détail des versions">
+        <section class="portal-block method-anchor" id="versions" aria-label="Détail des versions">
           <SectionHead num="01" title="Choisir sa version" desc="Le patch est distribué en deux versions correspondant aux deux opus du jeu. Le contenu traduit est identique." />
 
           <div class="version-grid">
             {
               versions.map((item) => (
-                <section class="panel version-panel">
+                <section class:list={['panel', 'version-panel', `version-panel--${item.tone}`]}>
                   <div class="panel__head">
                     <h3 class="version-panel__title">{item.name}</h3>
                     <span class="kicker num">v{version}</span>

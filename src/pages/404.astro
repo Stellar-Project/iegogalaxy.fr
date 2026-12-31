@@ -3,7 +3,7 @@ import Layout from '@/layouts/Layout.astro';
 import PageHead from '@/components/site/PageHead.astro';
 import EmptyState from '@/components/site/EmptyState.astro';
 import QuickLinks from '@/components/site/QuickLinks.astro';
-import { pageSpirits, spiritUrl } from '@/data/spirits';
+import { sectionEmblems } from '@/data/galaxy';
 
 const quickLinks = [
   { label: 'Télécharger le patch', href: '/telechargement' },
@@ -18,7 +18,7 @@ const quickLinks = [
       crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Erreur 404' }]}
       title="Page introuvable"
       desc="La page que tu recherches semble s'être égarée sur le terrain. L'URL est peut-être incorrecte ou la page a été déplacée."
-      spirit={spiritUrl(pageSpirits.notFound)}
+      emblem={sectionEmblems.zigzag}
     />
 
     <div class="portal">
@@ -27,8 +27,7 @@ const quickLinks = [
           code="404"
           label="Erreur 404"
           title="Cette page n'existe pas"
-          text="La page demandée est introuvable. Tu cherches le patch ? Il se trouve sur la page Téléchargement, et le guide d'installation sur la page Tutoriel."
-          spirit={pageSpirits.notFound}
+          text="La page demandée est introuvable. Tu cherches le patch ? Il se trouve sur la page Téléchargement, et le guide d'installation sur la page Tutoriel." 
         >
           <button id="back-button" class="btn btn-primary" type="button">Page précédente</button>
           <a class="btn btn-outline" href="/">Retour à l'accueil</a>

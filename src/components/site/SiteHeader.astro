@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
-import { bannerSpirits, spiritUrl } from '@/data/spirits';
 import { siteConfig } from '@/data/site-config';
+import { galaxy } from '@/data/galaxy';
 
 interface Props {
   currentPath?: string;
@@ -38,6 +38,7 @@ const social = [
 <div class="topbar">
   <div class="shell shell--wide topbar__inner">
     <a href="/" class="wordmark" aria-label="Stellar Project — accueil">
+      <img class="wordmark__emblem" src={galaxy.ui.sparkle} alt="" width="24" height="32" decoding="async" />
       <span class="wordmark__name">Stellar Project</span>
       <span class="wordmark__sub">Traduction française · Inazuma Eleven GO Galaxy</span>
     </a>
@@ -148,7 +149,7 @@ const social = [
         </div>
       </div>
 
-      <img class="mobile-nav__spirit" src={spiritUrl(bannerSpirits.about)} alt="" loading="lazy" decoding="async" />
+      <img class="mobile-nav__deco" src={galaxy.ui.ballGold} alt="" width="80" height="80" loading="lazy" decoding="async" />
     </div>
   </div>
 </header>
@@ -167,7 +168,7 @@ const social = [
       btn.setAttribute('aria-pressed', String(btn.dataset.themeSet === theme));
     });
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B0B0D' : '#F4F1EC');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#050A20' : '#EEF1F8');
   }
 
   function initTheme() {

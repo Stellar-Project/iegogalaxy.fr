@@ -4,7 +4,7 @@ import PageHead from '@/components/site/PageHead.astro';
 import Icon from '@/components/site/Icon.astro';
 import QuickLinks from '@/components/site/QuickLinks.astro';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
-import { pageSpirits, spiritUrl } from '@/data/spirits';
+import { sectionEmblems } from '@/data/galaxy';
 
 export async function getStaticPaths() {
   const games = await getCollection('games', ({ data }) => data.published);
@@ -41,7 +41,7 @@ const quickLinks = [
       title={game.data.name}
       desc={game.data.description}
       meta={[game.data.status, game.data.releaseDate, game.data.fileSize].filter(Boolean) as string[]}
-      spirit={spiritUrl(pageSpirits.jeux)}
+      emblem={sectionEmblems.games}
     />
 
     <div class="portal">

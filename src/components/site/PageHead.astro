@@ -1,8 +1,8 @@
 ---
 /**
- * En-tête des sections intérieures, construit comme la signature d'une
- * section immersive du portail : titre posé sur une pastille claire inclinée,
- * vignette d'Esprit, bandeau sombre en bas.
+ * En-tête des pages intérieures : bandeau spatial (ciel étoilé et planète
+ * du jeu), fil d'Ariane, titre sur une pastille claire à angle coupé,
+ * description, puces, et un emblème d'équipe du jeu posé à droite.
  */
 interface Crumb {
   label: string;
@@ -14,13 +14,12 @@ interface Props {
   desc?: string;
   crumbs?: Crumb[];
   meta?: string[];
-  /** Vignette d'Esprit (URL complète). */
-  spirit?: string;
-  /** Nature de la vignette : illustration d'Esprit détourée ou capture. */
-  spiritKind?: 'spirit' | 'shot';
+  /** Emblème d'équipe du jeu, posé à droite du titre (URL complète). */
+  emblem?: string;
+  emblemAlt?: string;
 }
 
-const { title, desc, crumbs = [], meta = [], spirit, spiritKind = 'spirit' } = Astro.props;
+const { title, desc, crumbs = [], meta = [], emblem, emblemAlt = '' } = Astro.props;
 ---
 
 <header class="page-hero">
@@ -56,19 +55,10 @@ const { title, desc, crumbs = [], meta = [], spirit, spiritKind = 'spirit' } = A
         )
       }
       {
-        spirit && (
-          <img
-            class:list={['page-hero__spirit', `page-hero__spirit--${spiritKind}`]}
-            src={spirit}
-            alt=""
-            loading="eager"
-            decoding="async"
-          />
+        emblem && (
+          <img class="page-hero__deco" src={emblem} alt={emblemAlt} width="88" height="88" loading="eager" decoding="async" />
         )
       }
     </div>
-  </div>
-  <div class="page-hero__strip" aria-hidden="true">
-    <span></span>
   </div>
 </header>

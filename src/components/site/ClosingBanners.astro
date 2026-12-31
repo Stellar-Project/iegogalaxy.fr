@@ -1,32 +1,41 @@
 ---
 import Banner from './Banner.astro';
-import { bannerArt } from '@/data/media';
+import { galaxy, sectionEmblems } from '@/data/galaxy';
 
 /**
- * Bandeau d'accès à l'accueil du site : les trois actions principales du
- * projet, reprises des bannières du portail pour fermer chaque page.
+ * Bandeau d'accès direct qui ferme chaque page : les trois actions
+ * principales du projet, chacune portée par un visuel du jeu (vignette de
+ * chapitre, matière hexagonale, stade spatial).
  */
 const items = [
   {
-    image: bannerArt.download,
+    image: galaxy.epDuelShot,
     kicker: 'Supernova et Big Bang',
     title: 'Télécharger le patch',
     text: 'La traduction française complète, en une archive .zip.',
     href: '/telechargement',
+    tone: 'supernova' as const,
+    emblem: galaxy.ui.logoSupernovaIngame,
+    emblemAlt: 'Logo Supernova tel qu’affiché par le jeu',
   },
   {
-    image: bannerArt.tutorial,
+    image: galaxy.epStadiumShot,
     kicker: 'Pas à pas',
     title: "Tutoriel d'installation",
     text: 'Nintendo 3DS sous Luma3DS ou émulateur.',
     href: '/tutoriel',
+    tone: 'bigbang' as const,
+    emblem: sectionEmblems.tutorial,
   },
   {
-    image: bannerArt.spirits,
-    kicker: 'Illustrations du jeu',
-    title: 'Les Esprits du jeu',
-    text: 'Les esprits guerriers, en illustrations d’origine.',
-    href: '/#esprits',
+    image: galaxy.crystalStage,
+    kicker: 'Planètes & équipes du jeu',
+    title: 'La traversée de la galaxie',
+    text: 'Les chapitres du jeu, de la Terre à Falam Medius.',
+    href: '/#galaxie',
+    tone: 'bigbang' as const,
+    emblem: galaxy.planets.naiadi,
+    emblemAlt: 'Planète à anneau turquoise, vignette du mode Histoire',
   },
 ];
 ---

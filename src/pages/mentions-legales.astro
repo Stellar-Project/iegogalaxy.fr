@@ -3,7 +3,7 @@ import Layout from '@/layouts/Layout.astro';
 import PageHead from '@/components/site/PageHead.astro';
 import SectionHead from '@/components/site/SectionHead.astro';
 import QuickLinks from '@/components/site/QuickLinks.astro';
-import { pageSpirits, spiritUrl } from '@/data/spirits';
+import { sectionEmblems } from '@/data/galaxy';
 
 const quickLinks = [
   { label: 'Accueil', href: '/' },
@@ -21,7 +21,7 @@ const quickLinks = [
       crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Mentions légales' }]}
       title="Mentions légales"
       desc="Droits d'auteur, propriété intellectuelle, hébergement et politique de protection des données."
-      spirit={spiritUrl(pageSpirits.mentions)}
+      emblem={sectionEmblems.legal}
     />
 
     <div class="portal">

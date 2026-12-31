@@ -9,8 +9,7 @@ import QuickLinks from '@/components/site/QuickLinks.astro';
 import ClosingBanners from '@/components/site/ClosingBanners.astro';
 import { getCollection } from 'astro:content';
 import { getAllTools } from '@/data/wiki-tools';
-import { bannerArt } from '@/data/media';
-import { pageSpirits, spiritUrl } from '@/data/spirits';
+import { galaxy, sectionEmblems } from '@/data/galaxy';
 
 const tools = getAllTools();
 const wikiPages = await getCollection('wiki', ({ data }) => data.published);
@@ -32,7 +31,7 @@ const quickLinks = [
       crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Wiki' }]}
       title="Wiki & outils"
       desc="Ressources, guides détaillés et documentation pour le projet de traduction française d'Inazuma Eleven GO Galaxy."
-      spirit={spiritUrl(pageSpirits.wiki)}
+      emblem={sectionEmblems.wiki}
     />
 
     <div class="portal">
@@ -43,8 +42,7 @@ const quickLinks = [
               <EmptyState
                 label="Section en préparation"
                 title="Le wiki est en cours de rédaction"
-                text="Cette section regroupera la documentation technique et les outils utilisés pour la traduction du jeu. Le contenu arrive prochainement — merci de votre patience."
-                spirit={pageSpirits.wiki}
+                text="Cette section regroupera la documentation technique et les outils utilisés pour la traduction du jeu. Le contenu arrive prochainement — merci de votre patience." 
               >
                 <a class="btn btn-primary btn-small" href="/telechargement">Télécharger le patch</a>
                 <a class="btn btn-outline btn-small" href="/faq">Consulter la FAQ</a>
@@ -87,12 +85,14 @@ const quickLinks = [
 
         <div class="portal-block">
           <Banner
-            image={bannerArt.spirits}
+            image={galaxy.skyFaram}
             alt=""
-            kicker="Illustrations du jeu"
-            title="Les Esprits du jeu"
-            text="Les esprits guerriers d'Inazuma Eleven GO Galaxy, en illustrations d'origine."
-            href="/#esprits"
+            kicker="Planètes & équipes adverses"
+            title="La traversée de la galaxie"
+            text="Les chapitres du jeu, de la Terre à Falam Medius, tels que le jeu les présente."
+            href="/#galaxie"
+            emblem={galaxy.planets.fertilia}
+            emblemAlt="Planète verte, vignette du mode Histoire"
           />
         </div>
 

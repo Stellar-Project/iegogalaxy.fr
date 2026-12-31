@@ -3,7 +3,7 @@ import Layout from '@/layouts/Layout.astro';
 import PageHead from '@/components/site/PageHead.astro';
 import QuickLinks from '@/components/site/QuickLinks.astro';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
-import { pageSpirits, spiritUrl } from '@/data/spirits';
+import { sectionEmblems } from '@/data/galaxy';
 
 export async function getStaticPaths() {
   const pages = await getCollection('wiki', ({ data }) => data.published);
@@ -41,7 +41,7 @@ const quickLinks = [
       ]}
       title={page.data.title}
       meta={[`Mis à jour le ${formatDate(page.data.date)}`, page.data.tool].filter(Boolean) as string[]}
-      spirit={spiritUrl(pageSpirits.wiki)}
+      emblem={sectionEmblems.wiki}
     />
 
     <div class="portal">

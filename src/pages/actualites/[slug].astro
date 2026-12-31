@@ -4,7 +4,7 @@ import PageHead from '../../components/site/PageHead.astro';
 import QuickLink from '../../components/site/QuickLink.astro';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { formatLongDate, formatNewsDate, getPostThumb, getPublishedPosts } from '../../data/actualites';
-import { spiritUrl, spiritAlt } from '../../data/spirits';
+import { galaxy } from '../../data/galaxy';
 
 export async function getStaticPaths() {
   const posts = await getCollection(
@@ -101,11 +101,11 @@ const thumb = getPostThumb(post, currentIndex);
           </div>
 
           <img
-            class="article-aside__spirit"
-            src={spiritUrl(18)}
-            alt={spiritAlt}
-            width="512"
-            height="512"
+            class="article-aside__deco"
+            src={galaxy.lostPlanet}
+            alt="Planète morcelée de la Galaxie perdue, décor du jeu"
+            width="640"
+            height="640"
             loading="lazy"
             decoding="async"
           />

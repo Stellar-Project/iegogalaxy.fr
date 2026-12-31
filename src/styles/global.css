@@ -9,119 +9,158 @@
 
 /* ------------------------------------------------------------------ */
 /* Polices — auto-hébergées (aucune dépendance externe au rendu)       */
-/* Titres : Barlow Condensed · Corps : Archivo                         */
+/* Titres : Chakra Petch (géométrique, taillée, esprit « interface     */
+/* spatiale ») · Corps : Exo 2 (lisible, légère tension futuriste).    */
+/* Deux familles seulement, toutes deux réellement chargées.           */
 /* ------------------------------------------------------------------ */
 
 @font-face {
-  font-family: "Barlow Condensed";
+  font-family: "Chakra Petch";
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url("/fonts/barlow-condensed-500-latin.woff2") format("woff2");
+  src: url("/fonts/chakra-petch-500-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Barlow Condensed";
+  font-family: "Chakra Petch";
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url("/fonts/barlow-condensed-500-latin-ext.woff2") format("woff2");
+  src: url("/fonts/chakra-petch-500-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: "Barlow Condensed";
+  font-family: "Chakra Petch";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/chakra-petch-600-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Chakra Petch";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/chakra-petch-600-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Chakra Petch";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("/fonts/barlow-condensed-700-latin.woff2") format("woff2");
+  src: url("/fonts/chakra-petch-700-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Barlow Condensed";
+  font-family: "Chakra Petch";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("/fonts/barlow-condensed-700-latin-ext.woff2") format("woff2");
+  src: url("/fonts/chakra-petch-700-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: "Barlow Condensed";
-  font-style: normal;
-  font-weight: 900;
-  font-display: swap;
-  src: url("/fonts/barlow-condensed-900-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Barlow Condensed";
-  font-style: normal;
-  font-weight: 900;
-  font-display: swap;
-  src: url("/fonts/barlow-condensed-900-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "Archivo";
+  font-family: "Exo 2";
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url("/fonts/archivo-var-latin.woff2") format("woff2");
+  src: url("/fonts/exo2-var-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Archivo";
+  font-family: "Exo 2";
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url("/fonts/archivo-var-latin-ext.woff2") format("woff2");
+  src: url("/fonts/exo2-var-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 /* ------------------------------------------------------------------ */
-/* Palettes — clair par défaut, sombre via [data-theme="dark"]          */
-/* Fond papier chaud / encre · accent unique ambre-or (#B4791F)        */
+/* Palettes — « galaxie » : clair par défaut, sombre via [data-theme]  */
 /*                                                                     */
-/* Les jetons d'origine sont conservés. S'y ajoutent :                 */
-/*  · --fill / --on-fill : fond des actions principales (texte lisible  */
-/*    dans les deux thèmes) ;                                          */
-/*  · des jetons « sur encre » pour les blocs qui restent sombres      */
-/*    quel que soit le thème (bandeaux, panneaux posés sur un visuel). */
+/* Le jeu se déroule dans l'espace : Supernova (magenta lumineux) et   */
+/* Big Bang (bleu éclatant) donnent la palette. Le bleu spatial est la */
+/* couleur de structure ; magenta et bleu « Big Bang » sont les deux   */
+/* accents de version, jamais utilisés en dégradé décoratif.           */
+/*                                                                     */
+/* Les jetons d'origine (--paper, --ink, --amber…) sont conservés et   */
+/* re-pointés vers la palette spatiale, pour ne rien casser dans les   */
+/* composants qui les lisent.                                          */
 /* ------------------------------------------------------------------ */
 
 :root {
-  --paper: #f4f1ec;
-  --paper-raised: #fbf9f5;
-  --paper-sunk: #eae5db;
-  --ink: #12100e;
-  --ink-soft: #55504a;
-  --ink-faint: #8a8377;
-  --line: #ddd7cb;
-  --line-strong: #b3a997;
-  --amber: #b4791f;
-  --amber-ink: #8a5a12;
-  --amber-wash: #ece0c9;
-  --on-amber: #12100e;
-  --veil: 9 8 7;
+  /* Surfaces — thème clair : blanc d'étoile, bleu très pâle */
+  --paper: #eef1f8;
+  --paper-raised: #ffffff;
+  --paper-sunk: #e2e8f4;
+  --ink: #0b1433;
+  --ink-soft: #3c4868;
+  --ink-faint: #6a7593;
+  --line: #cfd7ea;
+  --line-strong: #9ba8c7;
 
-  --fill: var(--amber);
-  --on-fill: #12100e;
+  /* Structure : bleu spatial du jeu */
+  --space-950: #050a26;
+  --space-900: #0a1640;
+  --space-800: #101f52;
+  --space-700: #172d74;
+  --space-600: #1f3c94;
+  --space-500: #2c50bd;
+  /* Accents de version */
+  --supernova: #c41f7b; /* magenta Supernova — lisible sur clair */
+  --supernova-ink: #a31766;
+  --supernova-wash: #f7e3ef;
+  --supernova-light: #ff6fb5; /* sur fonds sombres */
+  --bigbang: #1f63d9; /* bleu éclatant Big Bang — lisible sur clair */
+  --bigbang-ink: #174fb4;
+  --bigbang-wash: #e1ebfb;
+  --bigbang-light: #8db8ff; /* sur fonds sombres */
+  --starlight: #ffffff;
+  --comet: #ffd166; /* éclat d'étoile — usage très ponctuel */
+
+  /* Jetons d'origine re-pointés : « ambre » devient magenta Supernova */
+  --amber: var(--supernova);
+  --amber-ink: var(--supernova-ink);
+  --amber-wash: var(--supernova-wash);
+  --on-amber: #ffffff;
+  --veil: 5 10 38;
+
+  --fill: var(--supernova);
+  --on-fill: #ffffff;
+  --fill-alt: var(--bigbang);
+  --on-fill-alt: #ffffff;
 
   /* Blocs sombres (bandeaux, navigation, panneaux sur visuel) */
-  --dark: #12100e;
-  --dark-raised: #1b1916;
-  --dark-panel: rgb(11 10 9 / 0.86);
-  --dark-panel-solid: #0d0c0b;
-  --on-dark: #f6f2ec;
-  --on-dark-soft: rgb(246 242 236 / 0.76);
-  --on-dark-faint: rgb(246 242 236 / 0.6);
-  --line-on-dark: rgb(246 242 236 / 0.2);
-  --amber-on-dark: #e3aa54;
-  /* Pastille claire inclinée : toujours du papier sur un visuel */
-  --plate: #f6f2ec;
-  --plate-ink: #12100e;
+  --dark: #070e2e;
+  --dark-raised: #0e1a47;
+  --dark-panel: rgb(6 11 34 / 0.88);
+  --dark-panel-solid: #070d2a;
+  --on-dark: #f3f6ff;
+  --on-dark-soft: rgb(229 235 255 / 0.78);
+  --on-dark-faint: rgb(214 224 255 / 0.62);
+  --line-on-dark: rgb(190 206 255 / 0.22);
+  --amber-on-dark: var(--supernova-light);
+  --accent-on-dark: var(--supernova-light);
+  --bigbang-on-dark: var(--bigbang-light);
+  /* Pastille claire posée sur un visuel spatial : blanc d'étoile */
+  --plate: #f6f8ff;
+  --plate-ink: #0b1433;
 
-  /* Rayon des pastilles inclinées */
+  /* Filet d'interface cyan du jeu (cadre de menu) */
+  --hud: #4cc9f0;
+
+  /* Bandeau de section : filet magenta → bleu, emprunté aux deux versions */
+  --beam: linear-gradient(90deg, var(--supernova) 0%, var(--bigbang) 100%);
+  /* Angle coupé des panneaux « menu du jeu » */
   --cut: 0.75rem;
+  --cut-panel: 0.9rem;
+
+  --font-display: "Chakra Petch", "Exo 2", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Exo 2", ui-sans-serif, system-ui, sans-serif;
 
   --topbar-h: 44px;
   --header-h: 54px;
@@ -133,29 +172,46 @@
 }
 
 [data-theme="dark"] {
-  --paper: #0b0b0d;
-  --paper-raised: #121216;
-  --paper-sunk: #17171b;
-  --ink: #edeae5;
-  --ink-soft: #a49d93;
-  --ink-faint: #7b756c;
-  --line: #24242a;
-  --line-strong: #3d3d45;
-  --amber: #b4791f;
-  --amber-ink: #d2963f;
-  --amber-wash: #231a0d;
-  --on-amber: #f7f2e9;
-  --veil: 6 6 8;
+  /* Surfaces — thème sombre : encre spatiale profonde */
+  --paper: #050a20;
+  --paper-raised: #0b1434;
+  --paper-sunk: #081030;
+  --ink: #eaf0ff;
+  --ink-soft: #b3bedf;
+  --ink-faint: #7d89ad;
+  --line: #1a2653;
+  --line-strong: #2c3d77;
 
-  --fill: var(--amber-ink);
-  --on-fill: #12100e;
+  --supernova: #ff6fb5;
+  --supernova-ink: #ff8cc4;
+  --supernova-wash: #2a1030;
+  --bigbang: #6ea8ff;
+  --bigbang-ink: #8db8ff;
+  --bigbang-wash: #0f1f4a;
+  --comet: #ffd166;
+
+  --amber: var(--supernova);
+  --amber-ink: var(--supernova-ink);
+  --amber-wash: var(--supernova-wash);
+  --on-amber: #050a20;
+  --veil: 2 5 18;
+
+  --fill: var(--supernova);
+  --on-fill: #050a20;
+  --fill-alt: var(--bigbang);
+  --on-fill-alt: #050a20;
+
+  --dark: #03071a;
+  --dark-raised: #0a1433;
+  --plate: #eaf0ff;
+  --plate-ink: #0b1433;
 
   color-scheme: dark;
 }
 
 @theme inline {
-  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Barlow Condensed", "Archivo", ui-sans-serif, sans-serif;
+  --font-sans: "Exo 2", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Chakra Petch", "Exo 2", ui-sans-serif, sans-serif;
 
   --color-background: var(--paper);
   --color-foreground: var(--ink);
@@ -171,9 +227,9 @@
   --color-on-accent: var(--on-amber);
 
   --radius-sm: 2px;
-  --radius-md: 2px;
-  --radius-lg: 3px;
-  --radius-xl: 4px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
 }
 
 /* ------------------------------------------------------------------ */
@@ -193,12 +249,29 @@ html {
 body {
   background-color: var(--paper);
   color: var(--ink);
-  font-family: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-body);
   font-size: 1rem;
-  line-height: 1.6;
+  line-height: 1.62;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
+}
+
+/* Ciel du jeu (data/menu/galaxy_00u.xa) en papier peint : lavé d'étoile en
+   thème clair, tel quel en thème sombre. Le corps des pages reste lisible :
+   le motif n'est qu'à peine perceptible sous le contenu. */
+body {
+  background-image: url("/assets/galaxy/starfield-light.webp"),
+    radial-gradient(1200px 700px at 85% -10%, rgb(205 216 245 / 0.5), transparent 70%),
+    radial-gradient(900px 600px at -10% 30%, rgb(236 214 238 / 0.3), transparent 70%);
+  background-size: 440px 440px, auto, auto;
+  background-repeat: repeat, no-repeat, no-repeat;
+  background-attachment: scroll, fixed, fixed;
+}
+[data-theme="dark"] body {
+  background-image: linear-gradient(rgb(5 10 32 / 0.62), rgb(5 10 32 / 0.62)),
+    url("/assets/galaxy/starfield.webp");
+  background-size: auto, 900px 900px;
 }
 
 h1,
@@ -207,17 +280,17 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: "Barlow Condensed", "Archivo", ui-sans-serif, sans-serif;
-  font-weight: 900;
+  font-family: var(--font-display);
+  font-weight: 700;
   text-transform: uppercase;
-  line-height: 1;
-  letter-spacing: 0.012em;
+  line-height: 1.05;
+  letter-spacing: 0.03em;
   color: var(--ink);
 }
 
 b,
 strong {
-  font-weight: 600;
+  font-weight: 700;
   color: inherit;
 }
 
@@ -256,13 +329,13 @@ button:not(:disabled),
 }
 
 :focus-visible {
-  outline: 2px solid var(--amber-ink);
+  outline: 2px solid var(--bigbang-ink);
   outline-offset: 2px;
 }
 
 ::selection {
-  background-color: var(--amber);
-  color: var(--on-amber);
+  background-color: var(--supernova);
+  color: #ffffff;
 }
 
 ::-webkit-scrollbar {
@@ -302,10 +375,10 @@ button:not(:disabled),
   font-feature-settings: "tnum" 1;
 }
 
-/* Petites capitales serrées : libellés, sur-titres, colonnes de tableau */
+/* Petites capitales espacées : libellés, sur-titres, colonnes de tableau */
 .kicker {
-  font-family: "Archivo", sans-serif;
-  font-size: 0.6875rem;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -316,13 +389,16 @@ button:not(:disabled),
 .kicker--amber {
   color: var(--amber-ink);
 }
+.kicker--bigbang {
+  color: var(--bigbang-ink);
+}
 
 .display {
-  font-family: "Barlow Condensed", sans-serif;
-  font-weight: 900;
+  font-family: var(--font-display);
+  font-weight: 700;
   text-transform: uppercase;
-  line-height: 0.94;
-  letter-spacing: 0.01em;
+  line-height: 1;
+  letter-spacing: 0.02em;
 }
 
 .sr-only {
@@ -342,104 +418,140 @@ button:not(:disabled),
   flex: none;
 }
 
-/* Boutons */
+/* Boutons : angles coupés comme les plaques de menu du jeu */
 .btn {
+  --btn-bg: transparent;
+  --btn-fg: var(--ink);
+  --btn-line: var(--line-strong);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.65rem;
   max-width: 100%;
   padding: 0.9rem 1.6rem;
-  border: 1px solid transparent;
-  border-radius: 2px;
-  font-family: "Barlow Condensed", sans-serif;
+  background-color: var(--btn-bg);
+  color: var(--btn-fg);
+  border: 1px solid var(--btn-line);
+  clip-path: polygon(0.55rem 0, 100% 0, 100% calc(100% - 0.55rem), calc(100% - 0.55rem) 100%, 0 100%, 0 0.55rem);
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.0625rem;
   line-height: 1;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
   transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 .btn-primary {
-  background-color: var(--fill);
-  color: var(--on-fill);
-  border-color: var(--fill);
+  --btn-bg: var(--fill);
+  --btn-fg: var(--on-fill);
+  --btn-line: var(--fill);
 }
 .btn-primary:hover {
-  background-color: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
+  --btn-bg: var(--space-900);
+  --btn-line: var(--space-900);
+  --btn-fg: var(--on-dark);
+  color: var(--on-dark);
+  text-decoration: none;
+}
+[data-theme="dark"] .btn-primary:hover {
+  --btn-bg: var(--starlight);
+  --btn-line: var(--starlight);
+  --btn-fg: var(--space-950);
+  color: var(--space-950);
+}
+.btn-bigbang {
+  --btn-bg: var(--fill-alt);
+  --btn-fg: var(--on-fill-alt);
+  --btn-line: var(--fill-alt);
+}
+.btn-bigbang:hover {
+  --btn-bg: var(--space-900);
+  --btn-line: var(--space-900);
+  --btn-fg: var(--on-dark);
+  color: var(--on-dark);
   text-decoration: none;
 }
 .btn-outline {
-  background-color: transparent;
-  color: var(--ink);
-  border-color: var(--line-strong);
+  --btn-bg: transparent;
+  --btn-fg: var(--ink);
+  --btn-line: var(--line-strong);
 }
 .btn-outline:hover {
-  background-color: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
+  --btn-bg: var(--space-900);
+  --btn-line: var(--space-900);
+  --btn-fg: var(--on-dark);
+  color: var(--on-dark);
   text-decoration: none;
 }
+[data-theme="dark"] .btn-outline:hover {
+  --btn-bg: var(--starlight);
+  --btn-line: var(--starlight);
+  --btn-fg: var(--space-950);
+  color: var(--space-950);
+}
 .btn-onart {
-  background-color: rgb(11 10 9 / 0.45);
-  color: var(--on-dark);
-  border-color: rgb(246 242 236 / 0.7);
+  --btn-bg: rgb(5 10 38 / 0.55);
+  --btn-fg: var(--on-dark);
+  --btn-line: rgb(214 224 255 / 0.7);
 }
 .btn-onart:hover {
-  background-color: var(--plate);
-  border-color: var(--plate);
+  --btn-bg: var(--plate);
+  --btn-line: var(--plate);
+  --btn-fg: var(--plate-ink);
   color: var(--plate-ink);
   text-decoration: none;
 }
 .btn-small {
   padding: 0.65rem 1.15rem;
   font-size: 0.9375rem;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.1em;
 }
 .btn .ico {
   width: 0.75em;
   height: 0.75em;
 }
 
-/* Pastille « NOUVEAU » : losange d'ambre, texte encre */
+/* Pastille « NOUVEAU » : losange magenta Supernova, texte blanc */
 .badge {
   display: inline-block;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 0.8125rem;
   line-height: 1;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #12100e;
-  background-color: var(--fill);
+  color: #ffffff;
+  background-color: var(--supernova);
   padding: 0.34rem 0.8rem 0.36rem;
   transform: skewX(-12deg);
   white-space: nowrap;
 }
 
-/* Puce d'information (plateforme, version) */
+/* Puce d'information (plateforme, version) : filet d'interface du jeu */
 .chip {
   display: inline-flex;
   align-items: center;
-  font-family: "Barlow Condensed", sans-serif;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: 600;
   font-size: 0.875rem;
   line-height: 1;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--bigbang);
   border-radius: 2px;
-  padding: 0.4rem 0.7rem;
+  padding: 0.4rem 0.7rem 0.4rem 0.55rem;
   color: var(--ink);
+  background-color: var(--paper-raised);
   white-space: nowrap;
 }
 .chip--off {
   color: var(--ink-faint);
   border-style: dashed;
+  border-left-style: solid;
+  border-left-color: var(--line-strong);
 }
 
 .skip-link {
@@ -460,13 +572,26 @@ button:not(:disabled),
 /* ==================================================================== */
 
 /* ------------------------------------------------------------------ */
-/* 1. Bandeau d'en-tête : logo à gauche, liens secondaires à droite     */
+/* 1. Bandeau d'en-tête : signature du projet à gauche, liens et        */
+/*    bascule de thème à droite. Le filet magenta → bleu rappelle les   */
+/*    deux versions du jeu.                                             */
 /* ------------------------------------------------------------------ */
 
 .topbar {
-  background-color: var(--paper);
+  background-color: var(--paper-raised);
   border-bottom: 1px solid var(--line);
   color: var(--ink);
+  position: relative;
+}
+.topbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--beam);
+  opacity: 0.9;
 }
 .topbar__inner {
   min-height: var(--topbar-h);
@@ -476,24 +601,31 @@ button:not(:disabled),
 }
 .wordmark {
   display: flex;
-  align-items: baseline;
-  gap: 0.85rem;
+  align-items: center;
+  gap: 0.7rem;
   text-decoration: none;
   line-height: 1;
   min-width: 0;
 }
+.wordmark__emblem {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  object-fit: contain;
+}
 .wordmark__name {
-  font-family: "Barlow Condensed", sans-serif;
-  font-weight: 900;
-  font-size: 1.25rem;
-  letter-spacing: 0.14em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.125rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   white-space: nowrap;
 }
 .wordmark__sub {
-  font-size: 0.5625rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--ink-faint);
   white-space: nowrap;
@@ -507,8 +639,8 @@ button:not(:disabled),
   margin-left: auto;
 }
 .topbar__link {
-  font-family: "Archivo", sans-serif;
-  font-size: 0.6875rem;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -555,33 +687,39 @@ button:not(:disabled),
   border-left: 1px solid var(--line-strong);
 }
 .theme-switch__btn[aria-pressed="true"] {
-  background-color: var(--ink);
-  color: var(--paper);
+  background-color: var(--space-900);
+  color: var(--on-dark);
+}
+[data-theme="dark"] .theme-switch__btn[aria-pressed="true"] {
+  background-color: var(--starlight);
+  color: var(--space-950);
 }
 
 /* ------------------------------------------------------------------ */
-/* Navigation principale : texte, fond encre                           */
+/* Navigation principale : texte sur bleu spatial, filet d'interface   */
+/* cyan du jeu en dessous.                                             */
 /* ------------------------------------------------------------------ */
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 60;
-  background-color: var(--dark);
+  background-color: var(--space-950);
   color: var(--on-dark);
-  border-bottom: 3px solid var(--amber);
+  border-bottom: 2px solid var(--hud);
 }
 .site-header__inner {
   height: var(--header-h);
   display: flex;
   align-items: center;
   gap: 1rem;
+  min-width: 0;
 }
 .site-header__brand {
-  font-family: "Barlow Condensed", sans-serif;
-  font-weight: 900;
-  font-size: 1.125rem;
-  letter-spacing: 0.14em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   text-decoration: none;
   color: currentColor;
@@ -596,21 +734,25 @@ button:not(:disabled),
   align-items: stretch;
   height: var(--header-h);
   margin-inline: auto;
+  min-width: 0;
+}
+.site-nav__link {
+  white-space: nowrap;
 }
 .site-nav__link {
   display: inline-flex;
   align-items: center;
   padding-inline: 1rem;
-  font-family: "Barlow Condensed", sans-serif;
-  font-weight: 700;
-  font-size: 1.0625rem;
-  letter-spacing: 0.13em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   text-decoration: none;
   color: currentColor;
   opacity: 0.8;
   border-bottom: 3px solid transparent;
-  margin-bottom: -3px;
+  margin-bottom: -2px;
   transition: opacity 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 .site-nav__link:hover {
@@ -619,17 +761,19 @@ button:not(:disabled),
 }
 .site-nav__link[aria-current="page"] {
   opacity: 1;
-  color: var(--amber-on-dark);
-  border-bottom-color: var(--amber);
+  color: var(--on-dark);
+  border-bottom-color: var(--supernova-light);
 }
 .site-header__cta {
   display: none;
+  flex: none;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.5rem 0.95rem 0.55rem;
-  background-color: var(--fill);
-  color: #12100e;
-  font-family: "Barlow Condensed", sans-serif;
+  padding: 0.5rem 1rem 0.55rem;
+  background-color: var(--supernova);
+  color: #ffffff;
+  clip-path: polygon(0.4rem 0, 100% 0, 100% calc(100% - 0.4rem), calc(100% - 0.4rem) 100%, 0 100%, 0 0.4rem);
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 0.9375rem;
   line-height: 1;
@@ -640,8 +784,8 @@ button:not(:disabled),
   transition: background-color 0.18s ease, color 0.18s ease;
 }
 .site-header__cta:hover {
-  background-color: var(--plate);
-  color: #12100e;
+  background-color: var(--bigbang-light);
+  color: var(--space-950);
   text-decoration: none;
 }
 .site-header__cta .ico {
@@ -689,9 +833,9 @@ button:not(:disabled),
   top: 100%;
   max-height: calc(100dvh - var(--header-h));
   overflow-y: auto;
-  background-color: var(--paper);
-  border-bottom: 3px solid var(--amber);
-  color: var(--ink);
+  background-color: var(--space-950);
+  border-bottom: 2px solid var(--hud);
+  color: var(--on-dark);
 }
 .mobile-nav.is-open {
   display: block;
@@ -705,33 +849,34 @@ button:not(:disabled),
   align-items: center;
   gap: 1rem;
   padding: 0.85rem 0;
-  border-top: 1px solid var(--line);
-  font-family: "Barlow Condensed", sans-serif;
+  border-top: 1px solid var(--line-on-dark);
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.5rem;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   text-decoration: none;
+  color: var(--on-dark);
 }
 .mobile-nav__link:first-child {
   border-top: 0;
 }
 .mobile-nav__link[aria-current="page"] {
-  color: var(--amber-ink);
+  color: var(--supernova-light);
 }
 .mobile-nav__index {
-  font-family: "Archivo", sans-serif;
-  font-size: 0.625rem;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.2em;
-  color: var(--ink-faint);
+  color: var(--bigbang-on-dark);
   min-width: 1.75rem;
 }
 .mobile-nav__chev {
   margin-left: auto;
   width: 0.9rem;
   height: 0.9rem;
-  color: var(--ink-faint);
+  color: var(--on-dark-faint);
 }
 .mobile-nav__social {
   display: flex;
@@ -740,7 +885,7 @@ button:not(:disabled),
   justify-content: space-between;
   gap: 1rem;
   padding-top: 1.1rem;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--line-on-dark);
 }
 .mobile-nav__social nav {
   display: flex;
@@ -748,32 +893,46 @@ button:not(:disabled),
   gap: 0.75rem 1.25rem;
 }
 .mobile-nav__social nav a {
-  font-family: "Archivo", sans-serif;
-  font-size: 0.6875rem;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--ink-soft);
+  color: var(--on-dark-soft);
   text-decoration: none;
+}
+.mobile-nav__social nav a:hover {
+  color: var(--supernova-light);
 }
 .mobile-nav__social .theme-switch {
   margin-left: 0;
+  color: var(--on-dark);
+  border-color: var(--line-on-dark);
 }
-.mobile-nav__spirit {
+.mobile-nav__social .theme-switch__btn + .theme-switch__btn {
+  border-left-color: var(--line-on-dark);
+}
+.mobile-nav__social .theme-switch__btn[aria-pressed="true"] {
+  background-color: var(--starlight);
+  color: var(--space-950);
+}
+/* Éléments d'interface du jeu posés dans le panneau : balle dorée (img/inal_bg01u) */
+.mobile-nav__deco {
   display: none;
 }
 
 /* ------------------------------------------------------------------ */
 /* 2. Héros (accueil)                                                  */
-/* Key art en fond, logo du jeu posé en haut à gauche, accroche,       */
-/* deux boutons d'action, bandeau d'accroche sombre en bas.            */
+/* Ciel étoilé et planète du jeu en fond, logo du jeu posé en haut à   */
+/* gauche, accroche, deux boutons, bandeau d'accroche spatial en bas.  */
 /* ------------------------------------------------------------------ */
 
 .hero {
   position: relative;
   isolation: isolate;
-  background-color: var(--dark);
+  background-color: var(--space-950);
   overflow: hidden;
+  color: var(--on-dark);
 }
 .hero__media {
   position: absolute;
@@ -786,44 +945,51 @@ button:not(:disabled),
   object-fit: cover;
 }
 .hero__media--wide img {
-  object-position: 62% 22%;
+  object-position: 60% 60%;
 }
 .hero__media--narrow {
   display: none;
 }
 .hero__media--narrow img {
-  object-position: 50% 0%;
+  object-position: 50% 20%;
 }
+/* Voile de lisibilité : encre spatiale à gauche, rien à droite (la planète reste visible) */
 .hero__veil {
   position: absolute;
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(
-      to right,
-      rgb(var(--veil) / 0.94) 0%,
-      rgb(var(--veil) / 0.86) 22%,
-      rgb(var(--veil) / 0.5) 42%,
-      rgb(var(--veil) / 0) 62%
-    ),
-    linear-gradient(to bottom, rgb(var(--veil) / 0.4) 0%, rgb(var(--veil) / 0) 30%),
-    linear-gradient(to top, rgb(var(--veil) / 0.45) 0%, rgb(var(--veil) / 0) 34%);
+    linear-gradient(to right, rgb(5 10 38 / 0.96) 0%, rgb(5 10 38 / 0.82) 26%, rgb(5 10 38 / 0.3) 50%, rgb(5 10 38 / 0) 70%),
+    linear-gradient(to bottom, rgb(3 6 22 / 0.4) 0%, rgb(3 6 22 / 0) 22%),
+    linear-gradient(to top, rgb(3 6 22 / 0.45) 0%, rgb(3 6 22 / 0) 26%);
   pointer-events: none;
 }
 .hero__body {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
   gap: 1.05rem;
-  min-height: clamp(25rem, 38vw, 32rem);
-  padding-block: clamp(1.5rem, 3.5vw, 2.75rem);
+  min-height: clamp(27rem, 42vw, 35rem);
+  padding-block: clamp(1.75rem, 4vw, 3rem);
+}
+/* Filet d'interface du jeu le long du héros : barre verticale cyan à gauche */
+.hero__body::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--gutter) * 0.35);
+  top: 18%;
+  bottom: 18%;
+  width: 3px;
+  background: linear-gradient(to bottom, transparent, var(--hud) 20%, var(--hud) 80%, transparent);
+  opacity: 0.8;
 }
 .hero__logo {
   display: block;
-  width: min(100%, 22.5rem);
+  width: min(100%, 23.5rem);
   height: auto;
-  filter: drop-shadow(0 2px 1px rgb(var(--veil) / 0.6)) drop-shadow(0 10px 26px rgb(var(--veil) / 0.6));
+  filter: drop-shadow(0 2px 2px rgb(3 6 22 / 0.6)) drop-shadow(0 12px 28px rgb(3 6 22 / 0.55));
 }
 .hero__kicker {
   display: flex;
@@ -834,42 +1000,63 @@ button:not(:disabled),
   text-shadow: 0 1px 2px rgb(var(--veil) / 0.95), 0 0 18px rgb(var(--veil) / 0.9);
 }
 .hero__kicker .bar {
-  width: 22px;
+  width: 28px;
   height: 2px;
-  background-color: var(--amber-on-dark);
+  background: var(--beam);
 }
 .hero__hook {
-  font-family: "Barlow Condensed", sans-serif;
-  font-weight: 900;
+  font-family: var(--font-display);
+  font-weight: 700;
   text-transform: uppercase;
-  line-height: 1;
-  letter-spacing: 0.012em;
-  font-size: clamp(1.875rem, 3.3vw, 2.875rem);
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+  font-size: clamp(1.875rem, 3.4vw, 3rem);
   color: var(--on-dark);
   text-wrap: balance;
-  text-shadow: 0 2px 2px rgb(var(--veil) / 0.6), 0 0 26px rgb(var(--veil) / 0.85);
-  max-width: 17ch;
+  text-shadow: 0 2px 2px rgb(var(--veil) / 0.7), 0 0 26px rgb(var(--veil) / 0.9);
+  max-width: 18ch;
 }
 .hero__hook em {
   font-style: normal;
-  color: var(--amber-on-dark);
+  color: var(--supernova-light);
 }
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 0.3rem;
+  margin-top: 0.4rem;
 }
 .hero__actions .btn {
   padding: 1rem 1.8rem;
   font-size: 1.1875rem;
 }
+.hero__coords {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 1rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.6875rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--on-dark-faint);
+  text-shadow: 0 1px 2px rgb(var(--veil) / 0.9);
+}
+.hero__coords b {
+  color: var(--bigbang-on-dark);
+  font-weight: 600;
+}
 
-/* Bandeau d'accroche sombre, en bas du héros */
+/* Bandeau d'accroche spatial, en bas du héros : matière hexagonale du jeu */
 .hero__strap {
-  background-color: var(--dark);
+  position: relative;
+  background-color: var(--space-900);
+  background-image: linear-gradient(90deg, rgb(5 10 38 / 0.92) 0%, rgb(5 10 38 / 0.55) 60%, rgb(5 10 38 / 0.35) 100%),
+    url("/assets/galaxy/hex-bigbang.webp");
+  background-size: cover, 680px auto;
+  background-position: center, right center;
   color: var(--on-dark);
-  border-top: 3px solid var(--amber);
+  border-top: 2px solid var(--hud);
 }
 .hero__strap-inner {
   display: flex;
@@ -877,13 +1064,13 @@ button:not(:disabled),
   align-items: center;
   justify-content: space-between;
   gap: 0.85rem 2rem;
-  padding-block: 0.85rem;
+  padding-block: 0.95rem;
 }
 .hero__strap-text {
   min-width: 0;
 }
 .hero__strap-title {
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font-display);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -893,7 +1080,7 @@ button:not(:disabled),
 }
 .hero__strap-sub {
   margin-top: 0.2rem;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.5;
   color: var(--on-dark-soft);
 }
@@ -908,8 +1095,8 @@ button:not(:disabled),
   list-style: none;
 }
 .platforms__label {
-  font-family: "Archivo", sans-serif;
-  font-size: 0.625rem;
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -919,7 +1106,7 @@ button:not(:disabled),
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 1rem;
   letter-spacing: 0.12em;
@@ -937,52 +1124,11 @@ button:not(:disabled),
   border-left: 1px solid var(--line-on-dark);
 }
 .platforms__item small {
-  font-family: "Archivo", sans-serif;
-  font-size: 0.625rem;
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.14em;
   color: var(--on-dark-faint);
-}
-
-/* ------------------------------------------------------------------ */
-/* Frise d'Esprits (remplace le fond à motif du site de référence)     */
-/* ------------------------------------------------------------------ */
-
-.spirit-marquee {
-  background-color: var(--paper-sunk);
-  border-bottom: 1px solid var(--line);
-  overflow: hidden;
-}
-.spirit-marquee__track {
-  display: flex;
-  width: max-content;
-  animation: marquee 100s linear infinite;
-}
-.spirit-marquee__set {
-  display: flex;
-  align-items: center;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.spirit-marquee__set li {
-  flex: none;
-  width: 4.75rem;
-  padding: 0.4rem 0.7rem;
-}
-.spirit-marquee__set img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-  object-fit: contain;
-}
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -1025,9 +1171,6 @@ button:not(:disabled),
 .method-anchor {
   scroll-margin-top: calc(var(--header-h) + 1rem);
 }
-.panel-spirit[src$=".svg"] {
-  width: 3.75rem;
-}
 
 /* Article */
 .article {
@@ -1038,7 +1181,7 @@ button:not(:disabled),
   overflow: hidden;
   background-color: var(--dark);
   border: 1px solid var(--line-strong);
-  border-top: 3px solid var(--amber);
+  border-top: 3px solid var(--bigbang);
 }
 .article__media img {
   width: 100%;
@@ -1086,23 +1229,33 @@ button:not(:disabled),
   margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
 }
 
+/* Titre de bloc : barre de menu du jeu (filet cyan et points) puis filet */
 .block-label {
   display: flex;
   align-items: center;
   gap: 0.9rem;
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.85rem;
+}
+.block-label::before {
+  content: "";
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  background-color: var(--bigbang);
+  clip-path: polygon(50% 0, 100% 50%, 0 50%);
+  transform: none;
 }
 .block-label::after {
   content: "";
   flex: 1;
-  height: 1px;
-  background-color: var(--line);
+  height: 2px;
+  background: linear-gradient(90deg, var(--bigbang) 0%, var(--line) 38%, var(--line) 100%);
 }
 .block-label__title {
-  font-family: "Archivo", sans-serif;
-  font-weight: 600;
-  font-size: 0.75rem;
-  letter-spacing: 0.22em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--ink);
   white-space: nowrap;
@@ -1110,8 +1263,9 @@ button:not(:disabled),
 .block-label__aside {
   order: 3;
   min-width: 0;
-  font-size: 0.6875rem;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-faint);
@@ -1122,8 +1276,9 @@ button:not(:disabled),
 
 /* ------------------------------------------------------------------ */
 /* 3. Bannières pleine largeur empilées                                */
-/* Visuel composée (fond tiré du jeu + Esprit), texte à gauche sur     */
-/* voile d'encre, chevron à droite.                                    */
+/* Fond tiré du jeu (capture de chapitre, ciel de planète, matière      */
+/* hexagonale), texte à gauche sur voile spatial, emblème ou planète    */
+/* du jeu à droite, chevron.                                            */
 /* ------------------------------------------------------------------ */
 
 .banner-stack {
@@ -1137,13 +1292,17 @@ button:not(:disabled),
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  min-height: clamp(6.25rem, 9.5vw, 7.5rem);
-  background-color: var(--dark);
+  min-height: clamp(6.75rem, 10vw, 8rem);
+  background-color: var(--space-900);
   color: var(--on-dark);
-  border: 1px solid var(--dark);
+  border: 1px solid var(--space-700);
+  border-left: 4px solid var(--bigbang-light);
   text-decoration: none;
   overflow: hidden;
   transition: border-color 0.18s ease;
+}
+.banner--supernova {
+  border-left-color: var(--supernova-light);
 }
 .banner__media {
   position: absolute;
@@ -1162,13 +1321,14 @@ button:not(:disabled),
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(to right, rgb(11 10 9 / 0.94) 0%, rgb(11 10 9 / 0.84) 40%, rgb(11 10 9 / 0.2) 68%, rgb(11 10 9 / 0) 100%);
-  transition: background-color 0.18s ease;
+  background:
+    linear-gradient(to right, rgb(5 10 38 / 0.97) 0%, rgb(5 10 38 / 0.92) 30%, rgb(5 10 38 / 0.7) 52%, rgb(5 10 38 / 0.25) 74%, rgb(5 10 38 / 0.05) 100%),
+    linear-gradient(to top, rgb(5 10 38 / 0.45) 0%, rgb(5 10 38 / 0) 60%);
 }
 a.banner:hover {
   color: var(--on-dark);
   text-decoration: none;
-  border-color: var(--amber);
+  border-color: var(--hud);
 }
 a.banner:hover .banner__media img {
   transform: scale(1.03);
@@ -1176,33 +1336,49 @@ a.banner:hover .banner__media img {
 .banner__body {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
-  padding: 0.95rem 1.25rem 1rem;
+  gap: 0.3rem;
+  padding: 1rem 1.25rem 1.05rem;
   min-width: 0;
 }
 .banner__kicker {
-  color: var(--amber-on-dark);
+  color: var(--bigbang-on-dark);
+}
+.banner--supernova .banner__kicker {
+  color: var(--supernova-light);
 }
 .banner__title {
-  font-size: clamp(1.625rem, 3vw, 2.375rem);
+  font-size: clamp(1.625rem, 3vw, 2.25rem);
   line-height: 1;
   color: var(--on-dark);
 }
 .banner__text {
-  font-size: 0.875rem;
+  font-size: 0.9rem;
   line-height: 1.45;
   color: var(--on-dark-soft);
   max-width: 54ch;
 }
+/* Emblème, planète ou pictogramme du jeu posé à droite */
+.banner__emblem {
+  position: absolute;
+  right: 4.6rem;
+  top: 50%;
+  width: clamp(3rem, 6vw, 4.25rem);
+  height: auto;
+  transform: translateY(-50%);
+  filter: drop-shadow(0 4px 10px rgb(3 6 22 / 0.7));
+  pointer-events: none;
+  z-index: 0;
+}
 .banner__go {
+  position: relative;
   display: grid;
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
   margin-right: 1.1rem;
-  background-color: rgb(11 10 9 / 0.55);
-  border: 1px solid rgb(246 242 236 / 0.6);
-  border-radius: 2px;
+  background-color: rgb(5 10 38 / 0.55);
+  border: 1px solid rgb(214 224 255 / 0.6);
+  clip-path: polygon(0.35rem 0, 100% 0, 100% calc(100% - 0.35rem), calc(100% - 0.35rem) 100%, 0 100%, 0 0.35rem);
   color: var(--on-dark);
   transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
@@ -1211,9 +1387,9 @@ a.banner:hover .banner__media img {
   height: 1.1rem;
 }
 a.banner:hover .banner__go {
-  background-color: var(--fill);
-  border-color: var(--fill);
-  color: #12100e;
+  background-color: var(--starlight);
+  border-color: var(--starlight);
+  color: var(--space-950);
 }
 .banner__badge {
   position: absolute;
@@ -1230,7 +1406,7 @@ a.banner:hover .banner__go {
   min-height: 10.5rem;
 }
 .banner--third::before {
-  background: linear-gradient(to right, rgb(11 10 9 / 0.95) 0%, rgb(11 10 9 / 0.86) 55%, rgb(11 10 9 / 0.35) 100%);
+  background: linear-gradient(to right, rgb(5 10 38 / 0.96) 0%, rgb(5 10 38 / 0.88) 55%, rgb(5 10 38 / 0.55) 100%);
 }
 .banner--third .banner__body {
   padding: 0.9rem 0 0.95rem 1rem;
@@ -1246,6 +1422,9 @@ a.banner:hover .banner__go {
   height: 2.25rem;
   margin-right: 0.85rem;
 }
+.banner--third .banner__emblem {
+  display: none;
+}
 @media (max-width: 767px) {
   .banner--third .banner__body {
     padding: 0.8rem 0 0.85rem 0.95rem;
@@ -1254,7 +1433,8 @@ a.banner:hover .banner__go {
 
 /* ------------------------------------------------------------------ */
 /* 4. Cartes d'information en grille de 3 colonnes                     */
-/* Bordure marquée, titre, information courte, puces, badge éventuel.  */
+/* Cadre de menu du jeu : filet d'interface cyan, angle coupé, bandeau  */
+/* de titre bleu.                                                       */
 /* ------------------------------------------------------------------ */
 
 .info-grid {
@@ -1269,38 +1449,63 @@ a.banner:hover .banner__go {
   gap: 0.5rem;
   padding: 1rem 1.1rem 1.05rem;
   background-color: var(--paper-raised);
-  border: 2px solid var(--ink);
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--bigbang);
   color: var(--ink);
   text-decoration: none;
   min-width: 0;
-  transition: background-color 0.18s ease, color 0.18s ease;
-}
-a.info-card:hover {
-  background-color: var(--ink);
-  color: var(--paper);
-  text-decoration: none;
+  clip-path: polygon(0 0, calc(100% - var(--cut-panel)) 0, 100% var(--cut-panel), 100% 100%, 0 100%);
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 .info-card--accent {
-  border-color: var(--amber);
+  border-top-color: var(--supernova);
+}
+/* Coin supérieur droit : la découpe est soulignée d'un filet cyan, comme
+   l'angle des panneaux de menu du jeu. */
+.info-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--cut-panel);
+  height: var(--cut-panel);
+  background: linear-gradient(45deg, transparent 47%, var(--hud) 48%, var(--hud) 56%, transparent 57%);
+  pointer-events: none;
+  opacity: 0.9;
+}
+a.info-card:hover {
+  background-color: var(--space-900);
+  color: var(--on-dark);
+  border-color: var(--hud);
+  text-decoration: none;
+}
+[data-theme="dark"] a.info-card:hover {
+  background-color: var(--space-800);
 }
 .info-card__badge {
   position: absolute;
   top: -0.72rem;
-  right: 0.8rem;
+  right: 1rem;
 }
 .info-card__label {
-  color: var(--amber-ink);
+  color: var(--bigbang-ink);
   padding-right: 5.25rem;
 }
+.info-card--accent .info-card__label {
+  color: var(--supernova-ink);
+}
 a.info-card:hover .info-card__label {
-  color: var(--amber-on-dark);
+  color: var(--bigbang-on-dark);
+}
+a.info-card:hover.info-card--accent .info-card__label {
+  color: var(--supernova-light);
 }
 .info-card__title {
   font-size: clamp(1.5rem, 2.2vw, 1.875rem);
   line-height: 1;
 }
 .info-card__text {
-  font-size: 0.875rem;
+  font-size: 0.9rem;
   line-height: 1.5;
   color: var(--ink-soft);
   max-width: 46ch;
@@ -1316,8 +1521,10 @@ a.info-card:hover .info-card__text {
   padding-top: 0.5rem;
 }
 a.info-card:hover .chip {
-  border-color: rgb(246 242 236 / 0.45);
-  color: var(--paper);
+  border-color: rgb(214 224 255 / 0.45);
+  border-left-color: var(--hud);
+  color: var(--on-dark);
+  background-color: transparent;
 }
 .info-card__more {
   display: inline-flex;
@@ -1325,7 +1532,7 @@ a.info-card:hover .chip {
   gap: 0.4rem;
   margin-top: auto;
   padding-top: 0.5rem;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 0.9375rem;
   letter-spacing: 0.13em;
@@ -1333,7 +1540,7 @@ a.info-card:hover .chip {
   color: var(--ink);
 }
 a.info-card:hover .info-card__more {
-  color: var(--amber-on-dark);
+  color: var(--starlight);
 }
 .info-card__more .ico {
   width: 0.75rem;
@@ -1349,7 +1556,7 @@ a.info-card:hover .info-card__more {
   display: grid;
   place-items: center;
   aspect-ratio: 5 / 4;
-  background-color: var(--paper-sunk);
+  background-color: var(--space-900);
   border: 1px solid var(--line);
   overflow: hidden;
 }
@@ -1366,18 +1573,26 @@ a.info-card:hover .info-card__more {
   left: 0;
   bottom: 0;
   padding: 0.18rem 0.5rem 0.24rem;
-  background-color: var(--dark);
+  background-color: var(--space-950);
   color: var(--on-dark);
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 0.8125rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
+.version-tile--supernova span {
+  background-color: var(--supernova);
+  color: #ffffff;
+}
+.version-tile--bigbang span {
+  background-color: var(--bigbang);
+  color: #ffffff;
+}
 a.info-card:hover .version-tile {
   border-color: var(--line-on-dark);
 }
-/* Ligne de statuts de la version 2.0 */
+/* Ligne de statuts de la version 2.0 : jauge du jeu (balle de chargement) */
 .progress-line {
   display: grid;
   gap: 0.3rem;
@@ -1386,7 +1601,8 @@ a.info-card:hover .version-tile {
   display: flex;
   justify-content: space-between;
   gap: 0.5rem;
-  font-size: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1397,9 +1613,10 @@ a.info-card:hover .progress-line__label {
 }
 .progress-line__track {
   display: block;
-  height: 6px;
+  height: 8px;
   background-color: var(--paper-sunk);
   border: 1px solid var(--line-strong);
+  overflow: hidden;
 }
 a.info-card:hover .progress-line__track {
   background-color: var(--dark-raised);
@@ -1408,7 +1625,7 @@ a.info-card:hover .progress-line__track {
 .progress-line__fill {
   display: block;
   height: 100%;
-  background-color: var(--fill);
+  background: linear-gradient(90deg, var(--bigbang), var(--supernova));
 }
 
 /* ------------------------------------------------------------------ */
@@ -1425,8 +1642,21 @@ a.info-card:hover .progress-line__track {
   justify-content: space-between;
   gap: 0.9rem 2rem;
   padding-top: 1rem;
-  border-top: 2px solid var(--ink);
+  border-top: 2px solid var(--space-900);
+  position: relative;
   margin-bottom: clamp(1.1rem, 2.2vw, 1.6rem);
+}
+[data-theme="dark"] .section-head {
+  border-top-color: var(--ink);
+}
+.section-head::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -2px;
+  width: 5rem;
+  height: 2px;
+  background: var(--beam);
 }
 .section-head__main {
   flex: 1 1 auto;
@@ -1438,14 +1668,14 @@ a.info-card:hover .progress-line__track {
   gap: 0.85rem;
 }
 .section-head__num {
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 1rem;
   letter-spacing: 0.18em;
-  color: var(--amber-ink);
+  color: var(--supernova-ink);
 }
 .section-head__title {
-  font-size: clamp(1.875rem, 3.4vw, 2.625rem);
+  font-size: clamp(1.875rem, 3.4vw, 2.5rem);
 }
 .section-head__desc {
   margin-top: 0.55rem;
@@ -1457,7 +1687,8 @@ a.info-card:hover .progress-line__track {
   flex: none;
 }
 
-/* Titre de section centré et très grand (portail) */
+/* Titre de section centré et très grand (portail) : blanc d'étoile en
+   thème clair, avec un éclat d'étoile du jeu sous le mot. */
 .section-head--center {
   display: block;
   text-align: center;
@@ -1465,35 +1696,101 @@ a.info-card:hover .progress-line__track {
   padding-top: 0;
   margin-bottom: clamp(1.1rem, 2.6vw, 1.75rem);
 }
+.section-head--center::before {
+  content: none;
+}
 .section-head--center .section-head__title {
-  font-size: clamp(3rem, 8vw, 5.5rem);
-  line-height: 0.9;
-  letter-spacing: 0.02em;
+  font-size: clamp(2.75rem, 7.5vw, 5rem);
+  line-height: 0.95;
+  letter-spacing: 0.04em;
 }
 .section-head--center .section-head__title-in {
   position: relative;
   display: inline-block;
-  padding-bottom: 0.26em;
+  padding-bottom: 0.36em;
 }
 .section-head--center .section-head__title-in::after {
   content: "";
   position: absolute;
   left: 50%;
   bottom: 0;
-  width: 2.5rem;
+  width: 7rem;
   height: 4px;
-  background-color: var(--amber);
-  transform: translateX(-50%) skewX(-18deg);
+  transform: translateX(-50%);
+  background: var(--beam);
 }
 .section-head--center .section-head__desc {
   margin-inline: auto;
   margin-top: 0.85rem;
 }
 
+/* Bande des actualités : ciel étoilé du jeu sur bleu spatial */
+/* Bande des actualités : en thème clair, un panneau de menu bleu clair posé sur
+   la page ; en thème sombre, le ciel du jeu. Les cartes restent sombres. */
 .news-section {
+  position: relative;
   padding-block: clamp(2rem, 4.5vw, 3.25rem);
   background-color: var(--paper-sunk);
+  background-image: linear-gradient(rgb(226 232 244 / 0.9), rgb(226 232 244 / 0.9)), url("/assets/galaxy/hex-bigbang-band.webp");
+  background-size: cover, 760px auto;
   border-block: 1px solid var(--line);
+  border-top: 2px solid var(--bigbang);
+}
+[data-theme="dark"] .news-section {
+  background-color: var(--space-900);
+  background-image: linear-gradient(rgb(5 10 38 / 0.7), rgb(5 10 38 / 0.7)), url("/assets/galaxy/starfield.webp");
+  background-size: cover, 900px 900px;
+  color: var(--on-dark);
+  border-block-color: var(--space-700);
+  border-top-color: var(--hud);
+}
+[data-theme="dark"] .news-section .section-head__title {
+  color: var(--on-dark);
+}
+[data-theme="dark"] .news-section .section-head__desc {
+  color: var(--on-dark-soft);
+}
+.carousel-btn {
+  background-color: var(--paper-raised);
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.carousel-btn:hover:not(:disabled) {
+  background-color: var(--space-900);
+  border-color: var(--space-900);
+  color: var(--on-dark);
+}
+[data-theme="dark"] .carousel-btn {
+  background-color: transparent;
+  color: var(--on-dark);
+  border-color: var(--line-on-dark);
+}
+[data-theme="dark"] .carousel-btn:hover:not(:disabled) {
+  background-color: var(--starlight);
+  border-color: var(--starlight);
+  color: var(--space-950);
+}
+.carousel-progress {
+  background-color: var(--line-strong);
+}
+[data-theme="dark"] .carousel-progress {
+  background-color: var(--line-on-dark);
+}
+.news-section__action .btn {
+  --btn-bg: var(--space-900);
+  --btn-line: var(--space-900);
+  --btn-fg: var(--on-dark);
+}
+.news-section__action .btn:hover {
+  --btn-bg: var(--supernova);
+  --btn-line: var(--supernova);
+  --btn-fg: #ffffff;
+  color: #ffffff;
+}
+[data-theme="dark"] .news-section__action .btn {
+  --btn-bg: var(--starlight);
+  --btn-line: var(--starlight);
+  --btn-fg: var(--space-950);
 }
 .news-carousel {
   position: relative;
@@ -1551,16 +1848,16 @@ a.info-card:hover .progress-line__track {
   display: flex;
   flex-direction: column;
   width: 100%;
-  background-color: var(--dark);
+  background-color: var(--space-950);
   color: var(--on-dark);
-  border: 1px solid var(--dark);
+  border: 1px solid var(--line-on-dark);
   text-decoration: none;
   transition: border-color 0.18s ease;
 }
 a.news-card:hover {
   color: var(--on-dark);
   text-decoration: none;
-  border-color: var(--amber);
+  border-color: var(--hud);
 }
 .news-card__media {
   position: relative;
@@ -1591,7 +1888,7 @@ a.news-card:hover .news-card__media img {
   gap: 0.35rem;
   padding: 0.9rem 1rem 1.1rem;
   flex: 1;
-  border-top: 3px solid var(--amber);
+  border-top: 3px solid var(--bigbang-light);
 }
 .news-card__meta {
   display: flex;
@@ -1601,7 +1898,7 @@ a.news-card:hover .news-card__media img {
   gap: 0.25rem 0.75rem;
 }
 .news-card__date {
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 1rem;
   letter-spacing: 0.1em;
@@ -1609,14 +1906,14 @@ a.news-card:hover .news-card__media img {
   line-height: 1;
 }
 .news-card__cat {
-  color: var(--amber-on-dark);
+  color: var(--supernova-light);
 }
 .news-card__title {
   display: grid;
   grid-template-columns: 0.75rem minmax(0, 1fr);
   gap: 0.5rem;
   margin-top: 0.3rem;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.25rem;
   line-height: 1.14;
@@ -1628,7 +1925,7 @@ a.news-card:hover .news-card__media img {
   width: 0.7rem;
   height: 0.7rem;
   margin-top: 0.28rem;
-  color: var(--amber-on-dark);
+  color: var(--bigbang-on-dark);
 }
 .news-card__excerpt {
   margin-top: 0.15rem;
@@ -1657,16 +1954,8 @@ a.news-card:hover .news-card__media img {
   width: 2.75rem;
   height: 2.75rem;
   padding: 0;
-  background-color: var(--ink);
-  color: var(--paper);
-  border: 1px solid var(--ink);
   border-radius: 2px;
   transition: background-color 0.18s ease, color 0.18s ease, opacity 0.18s ease;
-}
-.carousel-btn:hover:not(:disabled) {
-  background-color: var(--fill);
-  border-color: var(--fill);
-  color: #12100e;
 }
 .carousel-btn:disabled {
   opacity: 0.3;
@@ -1675,7 +1964,6 @@ a.news-card:hover .news-card__media img {
 .carousel-progress {
   position: relative;
   height: 4px;
-  background-color: var(--line-strong);
   overflow: hidden;
 }
 .carousel-progress__bar {
@@ -1684,22 +1972,124 @@ a.news-card:hover .news-card__media img {
   left: 0;
   height: 100%;
   width: 40%;
-  background-color: var(--ink);
+  background: var(--beam);
 }
 .news-section__action {
   display: flex;
   justify-content: center;
   margin-top: clamp(1.1rem, 2.6vw, 1.6rem);
 }
-.news-section__action .btn {
-  background-color: var(--fill);
-  border-color: var(--fill);
-  color: #12100e;
+
+/* ------------------------------------------------------------------ */
+/* 5 (bis). Les deux versions : épées de l'écran-titre du jeu, côte à  */
+/* côte. Bleu Big Bang à gauche, violet Supernova à droite.            */
+/* ------------------------------------------------------------------ */
+
+.versions-band {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--space-950);
+  color: var(--on-dark);
+  border-block: 1px solid var(--space-700);
+  overflow: hidden;
 }
-.news-section__action .btn:hover {
-  background-color: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
+.versions-band__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.versions-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to bottom, rgb(5 10 38 / 0.55) 0%, rgb(5 10 38 / 0.2) 40%, rgb(5 10 38 / 0.75) 100%);
+}
+.versions-band__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: clamp(1.75rem, 3.6vw, 2.75rem);
+}
+.versions-band__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+.versions-band__title {
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  color: var(--on-dark);
+  text-shadow: 0 2px 10px rgb(3 6 22 / 0.7);
+}
+.versions-band__sub {
+  color: var(--on-dark-soft);
+  font-size: 0.9375rem;
+  max-width: 46ch;
+  text-shadow: 0 1px 6px rgb(3 6 22 / 0.8);
+}
+.versions-band__pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.8rem;
+}
+.version-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.4rem 1rem;
+  padding: 1rem 1.15rem 1.1rem;
+  background-color: rgb(5 10 38 / 0.78);
+  border: 1px solid var(--line-on-dark);
+  border-left: 4px solid var(--bigbang-light);
+  color: var(--on-dark);
+  text-decoration: none;
+  min-width: 0;
+}
+.version-card--supernova {
+  border-left-color: var(--supernova-light);
+}
+a.version-card:hover {
+  color: var(--on-dark);
+  text-decoration: none;
+  border-color: var(--hud);
+  background-color: rgb(8 16 52 / 0.9);
+}
+.version-card__logo {
+  grid-row: 1 / span 3;
+  width: clamp(4.5rem, 9vw, 6.5rem);
+  height: auto;
+  filter: drop-shadow(0 4px 10px rgb(3 6 22 / 0.7));
+}
+.version-card__kicker {
+  color: var(--bigbang-on-dark);
+}
+.version-card--supernova .version-card__kicker {
+  color: var(--supernova-light);
+}
+.version-card__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--on-dark);
+}
+.version-card__text {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--on-dark-soft);
+}
+@media (min-width: 768px) {
+  .versions-band__pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -1717,9 +2107,9 @@ a.news-card:hover .news-card__media img {
   display: flex;
   align-items: flex-end;
   min-height: clamp(13rem, 19vw, 15.5rem);
-  background-color: var(--dark);
+  background-color: var(--space-900);
   color: var(--on-dark);
-  border: 1px solid var(--dark);
+  border: 1px solid var(--space-700);
   text-decoration: none;
   overflow: hidden;
   transition: border-color 0.18s ease;
@@ -1739,19 +2129,19 @@ a.news-card:hover .news-card__media img {
   object-position: 50% 30%;
 }
 .tile--art .tile__media img {
-  object-position: 50% 22%;
+  object-position: 50% 30%;
 }
 .tile::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(to top, rgb(11 10 9 / 0.5) 0%, rgb(11 10 9 / 0) 45%);
+  background: linear-gradient(to top, rgb(3 6 22 / 0.6) 0%, rgb(3 6 22 / 0) 45%);
 }
 a.tile:hover {
   color: var(--on-dark);
   text-decoration: none;
-  border-color: var(--amber);
+  border-color: var(--hud);
 }
 a.tile:hover .tile__media img {
   transform: scale(1.04);
@@ -1766,11 +2156,14 @@ a.tile:hover .tile__media img {
   padding: clamp(0.8rem, 1.8vw, 1.05rem) clamp(0.9rem, 1.8vw, 1.15rem);
   background-color: var(--dark-panel-solid);
   border: 1px solid var(--line-on-dark);
-  border-left: 4px solid var(--amber);
+  border-left: 4px solid var(--supernova-light);
+}
+.tile--bigbang .tile__body {
+  border-left-color: var(--bigbang-light);
 }
 .tile__kicker {
   display: block;
-  color: var(--amber-on-dark);
+  color: var(--bigbang-on-dark);
   margin-bottom: 0.35rem;
 }
 .tile__title {
@@ -1792,8 +2185,8 @@ a.tile:hover .tile__media img {
   place-items: center;
   width: 2.5rem;
   height: 2.5rem;
-  border: 1px solid rgb(246 242 236 / 0.6);
-  border-radius: 2px;
+  border: 1px solid rgb(214 224 255 / 0.6);
+  clip-path: polygon(0.35rem 0, 100% 0, 100% calc(100% - 0.35rem), calc(100% - 0.35rem) 100%, 0 100%, 0 0.35rem);
   color: var(--on-dark);
   transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
@@ -1802,24 +2195,25 @@ a.tile:hover .tile__media img {
   height: 1.05rem;
 }
 a.tile:hover .tile__go {
-  background-color: var(--fill);
-  border-color: var(--fill);
-  color: #12100e;
+  background-color: var(--starlight);
+  border-color: var(--starlight);
+  color: var(--space-950);
 }
 
 /* ------------------------------------------------------------------ */
 /* 7. Sections immersives                                               */
-/* Visuel en fond, panneau de texte superposé, titre sur pastille      */
-/* claire inclinée (signature des sections « mode » du site de          */
-/* référence, dans la palette papier / encre / ambre).                 */
+/* Décor du jeu en fond (stade spatial, cité spatiale, cristaux),      */
+/* panneau de texte translucide façon menu du jeu, titre sur pastille   */
+/* claire à angle coupé.                                                */
 /* ------------------------------------------------------------------ */
 
 .immersive {
   position: relative;
   isolation: isolate;
-  background-color: var(--dark);
+  background-color: var(--space-950);
   color: var(--on-dark);
   overflow: hidden;
+  border-block: 1px solid var(--space-700);
 }
 .immersive__bg {
   position: absolute;
@@ -1836,13 +2230,13 @@ a.tile:hover .tile__go {
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(to right, rgb(var(--veil) / 0.5) 0%, rgb(var(--veil) / 0.12) 45%, rgb(var(--veil) / 0.04) 100%),
-    linear-gradient(to top, rgb(var(--veil) / 0.5) 0%, rgb(var(--veil) / 0) 55%);
+    linear-gradient(to right, rgb(var(--veil) / 0.72) 0%, rgb(var(--veil) / 0.25) 45%, rgb(var(--veil) / 0.08) 100%),
+    linear-gradient(to top, rgb(var(--veil) / 0.6) 0%, rgb(var(--veil) / 0) 55%);
 }
 .immersive--right::before {
   background:
-    linear-gradient(to left, rgb(var(--veil) / 0.5) 0%, rgb(var(--veil) / 0.12) 45%, rgb(var(--veil) / 0.04) 100%),
-    linear-gradient(to top, rgb(var(--veil) / 0.5) 0%, rgb(var(--veil) / 0) 55%);
+    linear-gradient(to left, rgb(var(--veil) / 0.72) 0%, rgb(var(--veil) / 0.25) 45%, rgb(var(--veil) / 0.08) 100%),
+    linear-gradient(to top, rgb(var(--veil) / 0.6) 0%, rgb(var(--veil) / 0) 55%);
 }
 .immersive__inner {
   position: relative;
@@ -1851,7 +2245,7 @@ a.tile:hover .tile__go {
   align-items: flex-start;
   justify-content: space-between;
   gap: clamp(1.1rem, 2.6vw, 1.9rem);
-  padding-block: clamp(1.25rem, 2.6vw, 2rem);
+  padding-block: clamp(1.5rem, 3.2vw, 2.5rem);
 }
 .immersive--portal .immersive__inner {
   min-height: clamp(23rem, 34vw, 29rem);
@@ -1860,20 +2254,19 @@ a.tile:hover .tile__go {
   align-items: flex-end;
 }
 
-/* Titre posé sur une pastille claire inclinée */
+/* Titre posé sur une pastille claire à angle coupé */
 .immersive__title {
   position: relative;
   display: inline-block;
   margin: 0;
   max-width: 100%;
-  font-size: clamp(1.75rem, 4.2vw, 3.25rem);
-  line-height: 0.95;
-  letter-spacing: 0.02em;
+  font-size: clamp(1.75rem, 4.2vw, 3.125rem);
+  line-height: 0.98;
+  letter-spacing: 0.03em;
   color: var(--plate-ink);
   background-color: var(--plate);
-  transform: skewX(-10deg);
-  padding: 0.28em 0.8em 0.32em 0.65em;
-  border-bottom: 5px solid var(--amber);
+  clip-path: polygon(0 0, calc(100% - 0.75rem) 0, 100% 0.75rem, 100% 100%, 0.75rem 100%, 0 calc(100% - 0.75rem));
+  padding: 0.3em 0.9em 0.34em 0.75em;
   box-shadow: 0 10px 28px rgb(var(--veil) / 0.4);
 }
 .immersive--portal .immersive__title {
@@ -1883,15 +2276,14 @@ a.tile:hover .tile__go {
 .immersive--portal.immersive--right .immersive__title {
   margin-left: 0;
   margin-right: calc(-1 * var(--gutter));
-  padding-left: 0.8em;
+  padding-left: 0.9em;
   padding-right: calc(var(--gutter) + 0.3em);
 }
 .immersive__title-in {
   display: block;
-  transform: skewX(10deg);
 }
 
-/* Panneau de texte superposé */
+/* Panneau de texte superposé : cadre de menu du jeu (bordure cyan) */
 .immersive__panel {
   position: relative;
   display: grid;
@@ -1900,8 +2292,9 @@ a.tile:hover .tile__go {
   gap: 0.75rem;
   width: min(100%, 29rem);
   background-color: var(--dark-panel);
-  border: 1px solid var(--line-on-dark);
-  border-top: 3px solid var(--amber);
+  border: 1px solid rgb(76 201 240 / 0.45);
+  border-top: 3px solid var(--hud);
+  clip-path: polygon(0 0, calc(100% - 0.8rem) 0, 100% 0.8rem, 100% 100%, 0.8rem 100%, 0 calc(100% - 0.8rem));
   padding: clamp(1rem, 2.2vw, 1.4rem);
 }
 .immersive--right .immersive__panel {
@@ -1912,8 +2305,8 @@ a.tile:hover .tile__go {
 }
 .immersive__heading {
   font-size: clamp(1.5rem, 2.6vw, 2rem);
-  line-height: 1;
-  color: var(--amber-on-dark);
+  line-height: 1.02;
+  color: var(--on-dark);
   margin-bottom: 0.65rem;
 }
 .immersive__panel p {
@@ -1928,8 +2321,9 @@ a.tile:hover .tile__go {
 .immersive__cta {
   margin-top: 1.05rem;
 }
-.immersive__spirit {
-  width: clamp(4.25rem, 8vw, 6.5rem);
+/* Élément du jeu posé dans le panneau : emblème d'équipe ou planète */
+.immersive__deco {
+  width: clamp(3.5rem, 7vw, 5.25rem);
   height: auto;
   aspect-ratio: 1;
   object-fit: contain;
@@ -1938,7 +2332,7 @@ a.tile:hover .tile__go {
 .immersive__panel:has(.shot-strip) {
   grid-template-columns: minmax(0, 1fr);
 }
-.immersive__panel:has(.shot-strip) .immersive__spirit {
+.immersive__panel:has(.shot-strip) .immersive__deco {
   display: none;
 }
 
@@ -1973,11 +2367,11 @@ a.tile:hover .tile__go {
   bottom: 0;
   max-width: 100%;
   padding: 0.22rem 0.5rem 0.26rem;
-  background-color: rgb(11 10 9 / 0.94);
+  background-color: rgb(5 10 38 / 0.94);
   color: var(--on-dark);
-  font-family: "Barlow Condensed", sans-serif;
-  font-weight: 700;
-  font-size: 0.75rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.8125rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -1993,178 +2387,187 @@ a.tile:hover .tile__go {
 }
 
 /* ------------------------------------------------------------------ */
-/* 7 (bis). Les Esprits du jeu                                         */
+/* 7 (bis). « La traversée de la galaxie » : les planètes et emblèmes    */
+/* des équipes adverses, tels qu'ils apparaissent dans les fiches de    */
+/* chapitre du jeu.                                                     */
 /* ------------------------------------------------------------------ */
 
-.spirits {
+.galaxy {
+  position: relative;
   padding-block: clamp(2rem, 4.5vw, 3.25rem);
-  background-color: var(--dark);
+  background-color: var(--space-950);
+  background-image: linear-gradient(rgb(5 10 38 / 0.55), rgb(5 10 38 / 0.85)), url("/assets/galaxy/starfield.webp");
+  background-size: cover, 1100px 1100px;
+  background-position: center, center;
   color: var(--on-dark);
-  border-block: 4px solid var(--amber);
+  border-block: 1px solid var(--space-700);
+  border-top: 2px solid var(--supernova);
+  overflow: hidden;
 }
-.spirits .section-head--center .section-head__title {
+.galaxy .section-head--center .section-head__title {
   color: var(--on-dark);
 }
-.spirits .section-head__desc {
+.galaxy .section-head__desc {
   color: var(--on-dark-soft);
 }
-.spirits__grid {
+.galaxy__route {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-  background-color: var(--line-on-dark);
-  border: 1px solid var(--line-on-dark);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.spirits__cell {
-  display: flex;
-  background-color: var(--dark-raised);
-  min-width: 0;
-}
-/* Sur l'accueil : 18 illustrations, une grille pleine à chaque largeur
-   (3 × 6 sur mobile, 6 × 3 dès que la colonne le permet), sans case vide. */
-.spirits__grid--home {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-.spirits__btn {
-  appearance: none;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-}
-.spirits__art {
+/* L'orbite : un simple filet qui relie les planètes, comme la route de la
+   carte du jeu (data/menu/t_route.xa). */
+.galaxy__stop {
+  position: relative;
   display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  padding: 0.6rem;
-  overflow: hidden;
-}
-.spirits__art img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  transition: transform 0.25s ease;
-}
-.spirits__btn:hover .spirits__art img,
-.spirits__btn:focus-visible .spirits__art img {
-  transform: scale(1.08);
-}
-.spirits__index {
-  display: block;
-  padding: 0.25rem 0.25rem 0.4rem;
-  border-top: 1px solid var(--line-on-dark);
-  font-family: "Barlow Condensed", sans-serif;
-  font-weight: 700;
-  font-size: 0.875rem;
-  letter-spacing: 0.18em;
-  color: var(--on-dark-faint);
-}
-.spirits__btn:hover .spirits__index,
-.spirits__btn:focus-visible .spirits__index {
-  color: var(--amber-on-dark);
-}
-.spirits__foot {
-  display: flex;
-  flex-direction: column;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 0.9rem;
+  padding: 0.8rem 1rem;
+  background-color: rgb(6 11 34 / 0.72);
+  border: 1px solid var(--line-on-dark);
+  clip-path: polygon(0 0, calc(100% - 0.7rem) 0, 100% 0.7rem, 100% 100%, 0.7rem 100%, 0 calc(100% - 0.7rem));
+  min-width: 0;
+}
+.galaxy__planet {
+  width: 4rem;
+  height: 5.25rem;
+  object-fit: cover;
+  border: 1px solid var(--line-on-dark);
+}
+.galaxy__body {
+  min-width: 0;
+  display: grid;
+  gap: 0.15rem;
+}
+.galaxy__chapter {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bigbang-on-dark);
+}
+.galaxy__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--on-dark);
+}
+.galaxy__vs {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--on-dark-soft);
+}
+.galaxy__emblem {
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: none;
+  object-fit: contain;
+}
+.galaxy__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem 1.25rem;
   margin-top: clamp(1.1rem, 2.6vw, 1.6rem);
   text-align: center;
 }
-.spirits__note {
+.galaxy__note {
   font-size: 0.8125rem;
   line-height: 1.5;
   color: var(--on-dark-faint);
-  max-width: 66ch;
+  max-width: 70ch;
 }
 
-/* Visionneuse des Esprits */
-.spirit-viewer {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  background-color: rgb(6 6 8 / 0.96);
-  color: var(--on-dark);
-  padding: clamp(0.75rem, 3vw, 1.5rem);
-}
-.spirit-viewer[hidden] {
-  display: none;
-}
-.spirit-viewer__top {
+/* ------------------------------------------------------------------ */
+/* 7 (quater). Les personnages du jeu : visages extraits des archives.   */
+/* Une rangée de portraits, humaine et chaleureuse, posée dans la section */
+/* « En jeu » de l'accueil. Aucun nom n'est donné.                       */
+/* ------------------------------------------------------------------ */
+
+.cast {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  gap: 0.35rem;
+  margin-top: 0.9rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line-on-dark);
 }
-.spirit-viewer__count {
-  font-family: "Barlow Condensed", sans-serif;
-  font-weight: 700;
-  font-size: 1.25rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--amber-on-dark);
-}
-.spirit-viewer__stage {
-  display: grid;
-  place-items: center;
-  min-height: 0;
-  padding: 0.75rem;
-}
-.spirit-viewer__stage img {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  border: 1px solid var(--line-on-dark);
-}
-.spirit-viewer__controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-}
-.viewer-btn {
-  display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  padding: 0;
-  background: transparent;
-  border: 1px solid rgb(246 242 236 / 0.5);
-  border-radius: 2px;
-  color: var(--on-dark);
-}
-.viewer-btn:hover:not(:disabled) {
-  background-color: var(--plate);
-  border-color: var(--plate);
-  color: var(--plate-ink);
-}
-.viewer-btn:disabled {
-  opacity: 0.3;
-  cursor: default;
-}
-.spirit-viewer__caption {
-  min-width: 8rem;
-  text-align: center;
-  font-size: 0.6875rem;
+.cast__label {
+  flex: 1 1 100%;
+  font-family: var(--font-display);
   font-weight: 600;
-  letter-spacing: 0.16em;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--on-dark-faint);
+  margin-bottom: 0.15rem;
+}
+.cast__face {
+  width: 2.5rem;
+  height: 2.5rem;
+  object-fit: cover;
+  background-color: rgb(214 224 255 / 0.12);
+  border: 1px solid var(--line-on-dark);
+}
+
+/* ------------------------------------------------------------------ */
+/* 7 (ter). Un seul Esprit, un seul endroit : encadré « Esprits » de    */
+/* la fiche du projet.                                                  */
+/* ------------------------------------------------------------------ */
+
+.totem-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem 1.25rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--space-900);
+  color: var(--on-dark);
+  border: 1px solid var(--space-700);
+  border-left: 4px solid var(--supernova);
+}
+.totem-card__art {
+  width: clamp(5.5rem, 12vw, 8.5rem);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgb(var(--veil) / 0.6));
+}
+.totem-card__label {
+  color: var(--supernova-light);
+}
+.totem-card__title {
+  font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+  line-height: 1.05;
+  color: var(--on-dark);
+  margin-top: 0.3rem;
+}
+.totem-card__text {
+  margin-top: 0.4rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--on-dark-soft);
+  max-width: 62ch;
 }
 
 /* ------------------------------------------------------------------ */
 /* 8. Liens rapides : boutons rectangulaires à chevron, 3 colonnes     */
+/* Plaques de menu du jeu : filet bleu et angle coupé.                  */
 /* ------------------------------------------------------------------ */
 
 .quick-grid {
@@ -2180,16 +2583,20 @@ a.tile:hover .tile__go {
   padding: 0.6rem 0.9rem;
   background-color: var(--paper-raised);
   border: 1px solid var(--line-strong);
-  border-radius: 2px;
+  border-left: 3px solid var(--bigbang);
   color: var(--ink);
   text-decoration: none;
   transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 .quicklink:hover {
-  background-color: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
+  background-color: var(--space-900);
+  border-color: var(--hud);
+  border-left-color: var(--supernova-light);
+  color: var(--on-dark);
   text-decoration: none;
+}
+[data-theme="dark"] .quicklink:hover {
+  background-color: var(--space-800);
 }
 .quicklink__chev {
   display: grid;
@@ -2197,21 +2604,21 @@ a.tile:hover .tile__go {
   width: 1.25rem;
   height: 1.25rem;
   flex: none;
-  color: var(--amber-ink);
+  color: var(--bigbang-ink);
 }
 .quicklink__chev .ico {
   width: 0.8rem;
   height: 0.8rem;
 }
 .quicklink:hover .quicklink__chev {
-  color: var(--amber-on-dark);
+  color: var(--supernova-light);
 }
 .quicklink__label {
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.125rem;
   line-height: 1.15;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   min-width: 0;
 }
@@ -2238,8 +2645,11 @@ a.tile:hover .tile__go {
   grid-template-columns: minmax(0, 1fr);
   margin: 0;
   border: 1px solid var(--line-strong);
-  border-top: 3px solid var(--ink);
+  border-top: 3px solid var(--space-900);
   background-color: var(--paper-raised);
+}
+[data-theme="dark"] .spec-sheet {
+  border-top-color: var(--hud);
 }
 .spec-sheet__row {
   display: grid;
@@ -2252,8 +2662,8 @@ a.tile:hover .tile__go {
   border-bottom: 0;
 }
 .spec-sheet__label {
-  font-family: "Archivo", sans-serif;
-  font-size: 0.6875rem;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -2262,7 +2672,7 @@ a.tile:hover .tile__go {
 }
 .spec-sheet__value {
   margin: 0;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.25rem;
   line-height: 1.2;
@@ -2274,15 +2684,15 @@ a.tile:hover .tile__go {
 .spec-sheet__value small {
   display: block;
   margin-top: 0.2rem;
-  font-family: "Archivo", sans-serif;
-  font-size: 0.8125rem;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
   font-weight: 400;
   letter-spacing: 0;
   text-transform: none;
   color: var(--ink-soft);
 }
 .spec-sheet__value.is-accent {
-  color: var(--amber-ink);
+  color: var(--supernova-ink);
 }
 .spec-sheet__logos {
   display: flex;
@@ -2295,7 +2705,7 @@ a.tile:hover .tile__go {
   height: 2.6rem;
 }
 .spec-sheet__logos span {
-  font-family: "Archivo", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.875rem;
   font-weight: 400;
   letter-spacing: 0;
@@ -2305,13 +2715,27 @@ a.tile:hover .tile__go {
 
 /* ------------------------------------------------------------------ */
 /* En-tête des pages intérieures                                       */
-/* Titre posé sur une pastille claire inclinée, vignette d'Esprit.     */
+/* Bandeau spatial : ciel étoilé et Terre du jeu à droite, titre sur    */
+/* pastille claire à angle coupé.                                        */
 /* ------------------------------------------------------------------ */
 
 .page-hero__band {
-  background-color: var(--paper-sunk);
-  border-bottom: 1px solid var(--line);
+  position: relative;
+  background-color: var(--space-950);
+  background-image: url("/assets/galaxy/pagehead-galaxy.webp");
+  background-size: cover;
+  background-position: center;
+  color: var(--on-dark);
   overflow: hidden;
+}
+.page-hero__band::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--beam);
 }
 .page-hero__inner {
   position: relative;
@@ -2319,7 +2743,7 @@ a.tile:hover .tile__go {
   flex-direction: column;
   align-items: flex-start;
   gap: 0.85rem;
-  padding-block: clamp(1.1rem, 2.2vw, 1.5rem) clamp(1.25rem, 2.6vw, 1.75rem);
+  padding-block: clamp(1.25rem, 2.6vw, 1.9rem) clamp(1.5rem, 3vw, 2.1rem);
 }
 .page-hero__crumbs {
   display: flex;
@@ -2328,20 +2752,21 @@ a.tile:hover .tile__go {
   gap: 0.5rem;
   position: relative;
   z-index: 1;
+  color: var(--on-dark-faint);
 }
 .page-hero__crumbs a {
   text-decoration: none;
-  color: var(--ink-soft);
+  color: var(--on-dark-soft);
 }
 .page-hero__crumbs a:hover {
-  color: var(--amber-ink);
+  color: var(--supernova-light);
   text-decoration: underline;
 }
 .page-hero__crumbs .sep {
-  color: var(--line-strong);
+  color: var(--on-dark-faint);
 }
 .page-hero__crumbs .here {
-  color: var(--ink);
+  color: var(--on-dark);
 }
 .page-hero__plate {
   position: relative;
@@ -2349,26 +2774,24 @@ a.tile:hover .tile__go {
   max-width: 100%;
   background-color: var(--plate);
   color: var(--plate-ink);
-  transform: skewX(-10deg);
-  padding: 0.2em 0.7em 0.24em 0.6em;
-  border-bottom: 5px solid var(--amber);
-  box-shadow: 0 8px 22px rgb(var(--veil) / 0.16);
+  clip-path: polygon(0 0, calc(100% - 0.7rem) 0, 100% 0.7rem, 100% 100%, 0.7rem 100%, 0 calc(100% - 0.7rem));
+  padding: 0.24em 0.85em 0.28em 0.7em;
 }
 .page-hero__title {
-  font-size: clamp(1.875rem, 5vw, 3.5rem);
-  line-height: 0.98;
-  letter-spacing: 0.02em;
+  font-size: clamp(1.875rem, 5vw, 3.375rem);
+  line-height: 1;
+  letter-spacing: 0.03em;
   color: var(--plate-ink);
-  transform: skewX(10deg);
   overflow-wrap: anywhere;
 }
 .page-hero__desc {
   position: relative;
   z-index: 1;
   max-width: 58ch;
-  color: var(--ink-soft);
+  color: var(--on-dark-soft);
   font-size: clamp(0.9375rem, 1.3vw, 1.0625rem);
   line-height: 1.6;
+  text-shadow: 0 1px 2px rgb(var(--veil) / 0.8);
 }
 .page-hero__meta {
   position: relative;
@@ -2377,32 +2800,32 @@ a.tile:hover .tile__go {
   flex-wrap: wrap;
   gap: 0.4rem;
 }
-.page-hero__spirit {
+.page-hero__meta .chip {
+  background-color: rgb(5 10 38 / 0.6);
+  color: var(--on-dark);
+  border-color: var(--line-on-dark);
+  border-left-color: var(--hud);
+}
+.page-hero__deco {
   position: absolute;
-  right: calc(var(--gutter) * 0.4);
-  bottom: -1.25rem;
-  width: clamp(8.5rem, 20vw, 15rem);
+  right: calc(var(--gutter) + 0.5rem);
+  top: 50%;
+  width: clamp(3.5rem, 7vw, 5.5rem);
   height: auto;
-  aspect-ratio: 1;
-  object-fit: contain;
+  transform: translateY(-50%);
+  z-index: 1;
+  filter: drop-shadow(0 6px 16px rgb(3 6 22 / 0.7));
   pointer-events: none;
 }
 .page-hero__strip {
-  height: 4px;
-  background-color: var(--ink);
-}
-.page-hero__strip span {
-  display: block;
-  width: clamp(4rem, 12vw, 9rem);
-  height: 100%;
-  background-color: var(--amber);
+  display: none;
 }
 
 .backlink {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 1rem;
   letter-spacing: 0.13em;
@@ -2410,14 +2833,18 @@ a.tile:hover .tile__go {
   text-decoration: none;
   color: var(--ink);
   border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--bigbang);
   border-radius: 2px;
   padding: 0.6rem 1rem;
 }
 .backlink:hover {
-  background-color: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
+  background-color: var(--space-900);
+  border-color: var(--hud);
+  color: var(--on-dark);
   text-decoration: none;
+}
+[data-theme="dark"] .backlink:hover {
+  background-color: var(--space-800);
 }
 .backlink .ico {
   width: 0.75rem;
@@ -2454,18 +2881,21 @@ a.tile:hover .tile__go {
 .data-table {
   width: 100%;
   border-collapse: collapse;
-  border-top: 2px solid var(--ink);
+  border-top: 2px solid var(--space-900);
   border-bottom: 1px solid var(--line-strong);
   text-align: left;
 }
+[data-theme="dark"] .data-table {
+  border-top-color: var(--hud);
+}
 .data-table th {
-  background-color: var(--paper-sunk);
-  font-family: "Archivo", sans-serif;
-  font-size: 0.6875rem;
+  background-color: var(--space-900);
+  color: var(--on-dark);
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--ink-soft);
   padding: 0.8rem 0.9rem;
   border-bottom: 1px solid var(--line-strong);
   white-space: nowrap;
@@ -2476,6 +2906,7 @@ a.tile:hover .tile__go {
   vertical-align: top;
   font-size: 0.9375rem;
   color: var(--ink-soft);
+  background-color: var(--paper-raised);
 }
 .data-table th + th,
 .data-table td + td {
@@ -2485,7 +2916,7 @@ a.tile:hover .tile__go {
   border-bottom: 0;
 }
 .data-table .cell-strong {
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.125rem;
   letter-spacing: 0.04em;
@@ -2508,12 +2939,12 @@ a.tile:hover .tile__go {
   background-color: var(--paper-raised);
   color: var(--ink);
   border: 1px solid var(--line-strong);
-  border-top: 3px solid var(--amber);
+  border-top: 3px solid var(--bigbang);
 }
 .news-list a.news-card:hover {
   color: var(--ink);
-  border-color: var(--ink);
-  border-top-color: var(--amber);
+  border-color: var(--space-900);
+  border-top-color: var(--supernova);
 }
 .news-list .news-card__media {
   border-bottom: 1px solid var(--line);
@@ -2526,14 +2957,14 @@ a.tile:hover .tile__go {
   color: var(--ink);
 }
 .news-list .news-card__cat {
-  color: var(--amber-ink);
+  color: var(--supernova-ink);
 }
 .news-list .news-card__title {
   font-size: 1.5rem;
   color: var(--ink);
 }
 .news-list .news-card__chev {
-  color: var(--amber-ink);
+  color: var(--bigbang-ink);
 }
 .news-list .news-card__excerpt {
   color: var(--ink-soft);
@@ -2559,31 +2990,32 @@ a.tile:hover .tile__go {
   align-items: center;
   padding: 0.95rem 1.1rem;
   cursor: pointer;
-  border-left: 4px solid var(--amber);
+  border-left: 4px solid var(--bigbang);
 }
 .faq-item > summary:hover .faq-item__q {
-  color: var(--amber-ink);
+  color: var(--supernova-ink);
 }
 .faq-item > summary::-webkit-details-marker {
   display: none;
 }
 .faq-item[open] > summary {
-  background-color: var(--dark);
+  background-color: var(--space-900);
+  border-left-color: var(--supernova);
 }
 .faq-item[open] .faq-item__q {
   color: var(--on-dark);
 }
 .faq-item[open] .faq-item__sign {
-  color: var(--amber-on-dark);
+  color: var(--supernova-light);
 }
 .faq-item__q {
   display: block;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(1.1875rem, 1.8vw, 1.4375rem);
+  font-size: clamp(1.1875rem, 1.8vw, 1.375rem);
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  line-height: 1.12;
+  line-height: 1.15;
   color: var(--ink);
   transition: color 0.18s ease;
 }
@@ -2621,9 +3053,10 @@ a.tile:hover .tile__go {
 .gallery {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  background-color: var(--line-strong);
-  border: 1px solid var(--line-strong);
+  gap: 4px;
+  background-color: var(--space-950);
+  border: 1px solid var(--space-950);
+  padding: 4px;
 }
 .gallery__item {
   position: relative;
@@ -2631,7 +3064,7 @@ a.tile:hover .tile__go {
   width: 100%;
   padding: 0;
   border: 0;
-  background-color: var(--paper-sunk);
+  background-color: var(--dark-raised);
   overflow: hidden;
 }
 .gallery__item img {
@@ -2652,13 +3085,13 @@ a.tile:hover .tile__go {
   align-items: center;
   justify-content: center;
   padding: clamp(1rem, 4vw, 3rem);
-  background-color: rgb(var(--veil) / 0.94);
+  background-color: rgb(3 6 22 / 0.95);
 }
 .lightbox img {
   max-width: 100%;
   max-height: 86svh;
   object-fit: contain;
-  border: 1px solid rgba(246, 242, 236, 0.2);
+  border: 1px solid rgba(214, 224, 255, 0.25);
 }
 .lightbox__close {
   position: absolute;
@@ -2666,18 +3099,18 @@ a.tile:hover .tile__go {
   right: clamp(0.85rem, 2.5vw, 1.75rem);
   width: 44px;
   height: 44px;
-  border: 1px solid rgba(246, 242, 236, 0.5);
+  border: 1px solid rgba(214, 224, 255, 0.5);
   border-radius: 2px;
   background: transparent;
-  color: #f6f2ec;
+  color: #f3f6ff;
   line-height: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 .lightbox__close:hover {
-  background-color: #f6f2ec;
-  color: #12100e;
+  background-color: #f6f8ff;
+  color: #0b1433;
 }
 
 /* Contenu MDX */
@@ -2689,39 +3122,39 @@ a.tile:hover .tile__go {
 }
 .content-prose h1,
 .content-prose h2 {
-  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
-  letter-spacing: 0.035em;
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+  letter-spacing: 0.03em;
   margin-top: 3rem;
-  padding: 0 0 0.55rem 0.75rem;
+  padding: 0 0 0.55rem 0.8rem;
   border-bottom: 1px solid var(--line);
-  border-left: 4px solid var(--amber);
+  border-left: 4px solid var(--supernova);
 }
 .content-prose h3 {
   font-size: clamp(1.375rem, 2vw, 1.625rem);
-  letter-spacing: 0.045em;
+  letter-spacing: 0.04em;
   margin-top: 2.25rem;
 }
 .content-prose p {
   color: var(--ink-soft);
   font-size: 1.0625rem;
-  line-height: 1.78;
+  line-height: 1.75;
 }
 .content-prose ul,
 .content-prose ol {
   padding-left: 1.35rem;
   color: var(--ink-soft);
   font-size: 1.0625rem;
-  line-height: 1.75;
+  line-height: 1.72;
 }
 .content-prose li {
   margin-top: 0.55rem;
   padding-left: 0.35rem;
 }
 .content-prose li::marker {
-  color: var(--amber-ink);
+  color: var(--bigbang-ink);
 }
 .content-prose blockquote {
-  border-left: 4px solid var(--amber);
+  border-left: 4px solid var(--bigbang);
   background-color: var(--paper-raised);
   padding: 1rem 1.25rem;
   color: var(--ink-soft);
@@ -2736,7 +3169,7 @@ a.tile:hover .tile__go {
   margin-block: 2.75rem;
 }
 .content-prose a {
-  color: var(--amber-ink);
+  color: var(--supernova-ink);
 }
 .content-prose img {
   border: 1px solid var(--line);
@@ -2764,7 +3197,7 @@ a.tile:hover .tile__go {
 .content-prose table {
   width: 100%;
   border-collapse: collapse;
-  border-top: 2px solid var(--ink);
+  border-top: 2px solid var(--space-900);
   border-bottom: 1px solid var(--line-strong);
   font-size: 0.875rem;
 }
@@ -2775,8 +3208,8 @@ a.tile:hover .tile__go {
   border-bottom: 1px solid var(--line);
 }
 .content-prose th {
-  font-family: "Archivo", sans-serif;
-  font-size: 0.625rem;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -2798,24 +3231,22 @@ a.tile:hover .tile__go {
 .article-aside__title {
   display: block;
   padding: 0.55rem 0.9rem 0.6rem;
-  background-color: var(--dark);
+  background-color: var(--space-950);
   color: var(--on-dark);
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.0625rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  border-bottom: 3px solid var(--amber);
+  border-bottom: 3px solid var(--supernova);
 }
 .article-aside .quicklink {
   min-height: 2.75rem;
   padding-block: 0.4rem;
 }
-.article-aside__spirit {
-  width: min(100%, 10rem);
+.article-aside__deco {
+  width: min(100%, 12rem);
   height: auto;
-  aspect-ratio: 1;
-  object-fit: contain;
   justify-self: center;
 }
 .article-aside .quick-grid {
@@ -2834,8 +3265,8 @@ a.tile:hover .tile__go {
 .media-caption {
   border-top: 1px solid var(--line);
   padding: 0.85rem 1.15rem;
-  font-family: "Archivo", sans-serif;
-  font-size: 0.6875rem;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-faint);
@@ -2854,23 +3285,23 @@ a.tile:hover .tile__go {
   background-color: var(--paper-raised);
 }
 .panel__head {
-  border-bottom: 3px solid var(--amber);
+  border-bottom: 3px solid var(--hud);
   padding: 0.8rem 1.15rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  background-color: var(--dark);
+  background-color: var(--space-900);
   color: var(--on-dark);
 }
 .panel__head .kicker {
-  color: var(--amber-on-dark);
+  color: var(--bigbang-on-dark);
 }
 .panel__body {
   padding: 1.1rem 1.2rem 1.2rem;
 }
 .panel__title {
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.375rem;
   letter-spacing: 0.04em;
@@ -2885,7 +3316,16 @@ a.tile:hover .tile__go {
   gap: clamp(1rem, 2.5vw, 1.5rem);
 }
 .version-panel {
-  border-top: 3px solid var(--amber);
+  border-top: 3px solid var(--bigbang);
+}
+.version-panel--supernova {
+  border-top-color: var(--supernova);
+}
+.version-panel--supernova .panel__head {
+  border-bottom-color: var(--supernova);
+}
+.version-panel--bigbang .panel__head {
+  border-bottom-color: var(--bigbang);
 }
 .version-panel__title {
   font-size: 1.625rem;
@@ -2897,14 +3337,14 @@ a.tile:hover .tile__go {
   display: grid;
   place-items: center;
   aspect-ratio: 16 / 7;
-  background-color: var(--dark);
+  background-color: var(--space-950);
   overflow: hidden;
 }
 .version-panel__media::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgb(11 10 9 / 0.55), rgb(11 10 9 / 0.1));
+  background: linear-gradient(to top, rgb(5 10 38 / 0.6), rgb(5 10 38 / 0.1));
 }
 .version-panel__media img {
   position: absolute;
@@ -2953,7 +3393,7 @@ a.tile:hover .tile__go {
   color: inherit;
 }
 .version-panel__platforms .platform-row > span {
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.0625rem;
   letter-spacing: 0.08em;
@@ -2961,7 +3401,7 @@ a.tile:hover .tile__go {
   transition: color 0.15s ease;
 }
 .version-panel__platforms .platform-row > small {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-faint);
@@ -2972,16 +3412,19 @@ a.tile:hover .tile__go {
 }
 .version-panel__platforms a.platform-row:hover > span,
 .version-panel__platforms a.platform-row:focus-visible > span {
-  color: var(--amber-ink);
+  color: var(--supernova-ink);
 }
 
 .changelog {
   list-style: none;
   counter-reset: change;
-  border-top: 2px solid var(--ink);
+  border-top: 2px solid var(--space-900);
   border-bottom: 1px solid var(--line-strong);
   margin: 0;
   padding: 0;
+}
+[data-theme="dark"] .changelog {
+  border-top-color: var(--hud);
 }
 .changelog__item {
   counter-increment: change;
@@ -3005,24 +3448,26 @@ a.tile:hover .tile__go {
   width: 2.25rem;
   height: 2.25rem;
   border: 1px solid var(--line-strong);
-  font-family: "Barlow Condensed", sans-serif;
+  border-left: 3px solid var(--bigbang);
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 1rem;
   letter-spacing: 0.1em;
-  color: var(--amber-ink);
+  color: var(--supernova-ink);
 }
 
 /* Encadrés & étapes */
 .notice {
   border: 1px solid var(--line-strong);
-  border-left: 4px solid var(--amber);
+  border-left: 4px solid var(--bigbang);
   background-color: var(--paper-raised);
   border-radius: 2px;
   padding: 1.05rem 1.25rem;
 }
 .notice--warn {
-  background-color: var(--amber-wash);
-  border-color: var(--amber);
+  background-color: var(--supernova-wash);
+  border-color: var(--supernova);
+  border-left-color: var(--supernova);
 }
 .notice__text {
   margin-top: 0.5rem;
@@ -3033,7 +3478,7 @@ a.tile:hover .tile__go {
 }
 .notice__text strong {
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 700;
 }
 .steps {
   list-style: none;
@@ -3063,12 +3508,13 @@ a.tile:hover .tile__go {
   place-items: center;
   width: 1.6rem;
   height: 1.6rem;
-  background-color: var(--ink);
-  font-family: "Barlow Condensed", sans-serif;
+  background-color: var(--space-900);
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 1rem;
-  color: var(--paper);
+  color: var(--on-dark);
   line-height: 1;
+  clip-path: polygon(0 0, calc(100% - 0.3rem) 0, 100% 0.3rem, 100% 100%, 0 100%);
 }
 .steps__item:first-child::before {
   top: 0.25rem;
@@ -3093,12 +3539,12 @@ a.tile:hover .tile__go {
 .method-block__title {
   margin-top: 0.3rem;
   font-size: 1.5rem;
-  letter-spacing: 0.035em;
+  letter-spacing: 0.04em;
 }
 .method-block .steps {
   margin-top: 0.9rem;
 }
-.panel-spirit {
+.panel-picto {
   width: 4.5rem;
   height: auto;
   aspect-ratio: 1;
@@ -3109,7 +3555,11 @@ a.tile:hover .tile__go {
 
 /* Équipe, histoire, crédits */
 .timeline {
-  border-top: 2px solid var(--ink);
+  border-top: 2px solid var(--space-900);
+  position: relative;
+}
+[data-theme="dark"] .timeline {
+  border-top-color: var(--hud);
 }
 .timeline__row {
   display: grid;
@@ -3117,18 +3567,24 @@ a.tile:hover .tile__go {
   gap: 0.5rem 1.5rem;
   padding-block: 1.1rem;
   border-bottom: 1px solid var(--line);
+  position: relative;
 }
 .timeline__date {
   justify-self: start;
-  font-family: "Barlow Condensed", sans-serif;
+  white-space: nowrap;
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.0625rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #12100e;
-  background-color: var(--fill);
+  color: #ffffff;
+  background-color: var(--bigbang);
   padding: 0.3rem 0.75rem 0.35rem;
-  transform: skewX(-10deg);
+  clip-path: polygon(0 0, calc(100% - 0.4rem) 0, 100% 0.4rem, 100% 100%, 0.4rem 100%, 0 calc(100% - 0.4rem));
+}
+.timeline__row:first-of-type .timeline__date,
+.timeline__row:last-of-type .timeline__date {
+  background-color: var(--supernova);
 }
 .timeline__title {
   font-size: clamp(1.375rem, 2vw, 1.75rem);
@@ -3154,7 +3610,7 @@ a.tile:hover .tile__go {
   padding: 0.95rem 1.15rem;
   background-color: var(--paper-raised);
   border: 1px solid var(--line-strong);
-  border-left: 4px solid var(--amber);
+  border-left: 4px solid var(--bigbang);
 }
 .team-row__avatar {
   grid-row: 1 / span 2;
@@ -3170,7 +3626,8 @@ a.tile:hover .tile__go {
 }
 .team-row__role {
   color: var(--ink-soft);
-  font-size: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -3187,32 +3644,51 @@ a.tile:hover .tile__go {
 .credits-block__title {
   display: block;
   padding: 0.6rem 1.1rem 0.65rem;
-  background-color: var(--dark);
-  color: var(--amber-on-dark);
-  font-family: "Archivo", sans-serif;
+  background-color: var(--space-900);
+  color: var(--bigbang-on-dark);
+  font-family: var(--font-display);
   font-weight: 600;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  border-bottom: 3px solid var(--amber);
+  border-bottom: 3px solid var(--supernova);
 }
 .credits-list {
   padding: 0.3rem 1.1rem 0.55rem;
+}
+.credits-list .stat-line {
+  gap: 0.5rem 1rem;
+}
+.credits-list .stat-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.1rem;
+}
+.credits-list .stat-line b {
+  text-align: left;
+  text-transform: uppercase;
+  hyphens: none;
+  overflow-wrap: normal;
+  word-break: keep-all;
 }
 .credits-list .stat-line:first-child {
   border-top: 0;
 }
 
-/* État vide */
+/* État vide : « signal perdu » — ciel étoilé et planète morcelée du jeu */
 .empty-state {
   position: relative;
   display: grid;
   gap: 1.25rem;
   align-items: center;
-  border: 1px solid var(--line-strong);
-  border-top: 4px solid var(--amber);
+  border: 1px solid var(--space-700);
+  border-left: 4px solid var(--supernova);
   border-radius: 2px;
-  background-color: var(--paper-raised);
+  background-color: var(--space-950);
+  background-image: linear-gradient(to right, rgb(5 10 38 / 0.96) 0%, rgb(5 10 38 / 0.8) 55%, rgb(5 10 38 / 0.5) 100%),
+    url("/assets/galaxy/starfield.webp");
+  background-size: cover, 900px 900px;
+  color: var(--on-dark);
   padding: clamp(1.4rem, 3.5vw, 2.5rem);
   overflow: hidden;
 }
@@ -3221,19 +3697,20 @@ a.tile:hover .tile__go {
 }
 .empty-state__label {
   display: inline-block;
-  border: 1px solid var(--amber);
-  color: var(--amber-ink);
+  border: 1px solid var(--supernova-light);
+  color: var(--supernova-light);
   border-radius: 2px;
   padding: 0.35rem 0.75rem;
   margin-bottom: 0.9rem;
 }
 .empty-state__title {
   font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  color: var(--on-dark);
 }
 .empty-state__text {
   margin-top: 0.85rem;
   max-width: 52ch;
-  color: var(--ink-soft);
+  color: var(--on-dark-soft);
   font-size: 0.9375rem;
   line-height: 1.7;
 }
@@ -3243,22 +3720,33 @@ a.tile:hover .tile__go {
   flex-wrap: wrap;
   gap: 0.75rem;
 }
+.empty-state__actions .btn-outline {
+  --btn-fg: var(--on-dark);
+  --btn-line: rgb(214 224 255 / 0.6);
+}
+.empty-state__actions .btn-outline:hover {
+  --btn-bg: var(--starlight);
+  --btn-line: var(--starlight);
+  --btn-fg: var(--space-950);
+  color: var(--space-950);
+}
 .empty-state__art {
   width: min(100%, 13rem);
   height: auto;
   aspect-ratio: 1;
   object-fit: contain;
   justify-self: center;
+  filter: drop-shadow(0 8px 20px rgb(0 0 0 / 0.6));
 }
 .empty-state__code {
-  font-family: "Barlow Condensed", sans-serif;
-  font-weight: 900;
+  font-family: var(--font-display);
+  font-weight: 700;
   text-transform: uppercase;
   line-height: 0.9;
   letter-spacing: 0.04em;
   font-size: clamp(4.5rem, 13vw, 8rem);
-  color: var(--ink);
-  border-left: 6px solid var(--amber);
+  color: var(--on-dark);
+  border-left: 6px solid var(--supernova);
   padding-left: 1rem;
 }
 
@@ -3307,7 +3795,7 @@ a.tile:hover .tile__go {
   border-top: 1px solid var(--line);
 }
 .stat-line b {
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.125rem;
   letter-spacing: 0.05em;
@@ -3317,57 +3805,107 @@ a.tile:hover .tile__go {
 }
 
 /* ------------------------------------------------------------------ */
-/* Pied de page                                                        */
+/* Pied de page : encre spatiale profonde, ciel du jeu en fond, filet    */
+/* magenta → bleu.                                                       */
 /* ------------------------------------------------------------------ */
 
 .site-footer {
-  background-color: var(--paper-sunk);
-  color: var(--ink-soft);
+  position: relative;
+  background-color: var(--space-950);
+  background-image: linear-gradient(rgb(4 8 28 / 0.82), rgb(4 8 28 / 0.94)), url("/assets/galaxy/space-veil.webp");
+  background-size: cover, 900px 900px;
+  color: var(--on-dark-soft);
   font-size: 0.875rem;
   line-height: 1.6;
 }
+.site-footer a:hover {
+  color: var(--supernova-light);
+}
 .site-footer__strip {
-  background-color: var(--dark);
-  border-top: 4px solid var(--amber);
+  position: relative;
+  background-color: var(--space-900);
+  background-image: linear-gradient(90deg, rgb(5 10 38 / 0.9) 0%, rgb(5 10 38 / 0.55) 100%), url("/assets/galaxy/hex-supernova.webp");
+  background-size: cover, 680px auto;
+  background-position: center, right center;
+  border-top: 2px solid var(--hud);
   overflow: hidden;
+}
+.site-footer__strip::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--beam);
 }
 .site-footer__strip-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
-  padding-block: 0.35rem;
+  gap: 1rem 2rem;
+  padding-block: 0.9rem;
+  color: var(--on-dark);
 }
-.site-footer__strip-inner img {
-  width: clamp(3rem, 6.5vw, 4.75rem);
-  height: auto;
-  aspect-ratio: 1;
-  object-fit: contain;
+.site-footer__strip-label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--on-dark-faint);
+  white-space: nowrap;
+}
+.site-footer__planets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-footer__planets li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--on-dark);
+}
+.site-footer__planets img {
+  width: 1.6rem;
+  height: 2.05rem;
+  object-fit: cover;
+  border: 1px solid var(--line-on-dark);
 }
 .site-footer__quick {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  border: 1px solid var(--line-strong);
-  background-color: var(--paper-raised);
+  border: 1px solid var(--line-on-dark);
+  background-color: rgb(6 11 34 / 0.6);
   margin-top: clamp(1.5rem, 3vw, 2.25rem);
 }
 .site-footer__quick a {
   padding: 0.7rem 0.75rem;
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  font-family: "Barlow Condensed", sans-serif;
+  border-right: 1px solid var(--line-on-dark);
+  border-bottom: 1px solid var(--line-on-dark);
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 1rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   text-align: center;
-  color: var(--ink);
+  color: var(--on-dark);
   text-decoration: none;
   transition: background-color 0.18s ease, color 0.18s ease;
 }
 .site-footer__quick a:hover {
-  background-color: var(--ink);
-  color: var(--paper);
+  background-color: var(--starlight);
+  color: var(--space-950);
   text-decoration: none;
 }
 .site-footer__grid {
@@ -3385,6 +3923,7 @@ a.tile:hover .tile__go {
   width: 100%;
   max-width: 100%;
   height: auto;
+  filter: drop-shadow(0 2px 8px rgb(0 0 0 / 0.5));
 }
 .site-footer__lede {
   margin-top: 1rem;
@@ -3392,13 +3931,13 @@ a.tile:hover .tile__go {
 }
 .site-footer__title {
   display: inline-block;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.0625rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--ink);
-  border-bottom: 3px solid var(--amber);
+  color: var(--on-dark);
+  border-bottom: 3px solid var(--supernova);
   padding-bottom: 0.28rem;
   margin-bottom: 0.8rem;
 }
@@ -3408,7 +3947,7 @@ a.tile:hover .tile__go {
   gap: 0.4rem;
 }
 .site-footer__list a {
-  color: var(--ink-soft);
+  color: var(--on-dark-soft);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -3419,12 +3958,12 @@ a.tile:hover .tile__go {
   width: 5px;
   height: 5px;
   flex: none;
-  border-right: 1.5px solid var(--amber-ink);
-  border-top: 1.5px solid var(--amber-ink);
+  border-right: 1.5px solid var(--bigbang-on-dark);
+  border-top: 1.5px solid var(--bigbang-on-dark);
   transform: rotate(45deg);
 }
 .site-footer__list a:hover {
-  color: var(--amber-ink);
+  color: var(--supernova-light);
   text-decoration: underline;
 }
 .site-footer__note {
@@ -3432,31 +3971,32 @@ a.tile:hover .tile__go {
 }
 .site-footer__versions {
   margin-top: 1rem;
-  font-size: 0.6875rem;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ink-faint);
+  color: var(--on-dark-faint);
 }
 .site-footer__install {
   appearance: none;
   background: none;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--line-on-dark);
   border-radius: 2px;
   padding: 0.5rem 0.8rem;
   margin-top: 0.7rem;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 0.9375rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ink);
+  color: var(--on-dark);
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 .site-footer__install:hover,
 .site-footer__install:focus-visible {
-  background-color: var(--ink);
-  color: var(--paper);
+  background-color: var(--starlight);
+  color: var(--space-950);
 }
 .site-footer__install[hidden] {
   display: none;
@@ -3466,29 +4006,29 @@ a.tile:hover .tile__go {
   max-width: 72ch;
   font-size: 0.75rem;
   line-height: 1.6;
-  color: var(--ink-faint);
+  color: var(--on-dark-faint);
 }
 .site-footer__disclaimer strong {
-  color: var(--ink-soft);
+  color: var(--on-dark-soft);
 }
 .site-footer__legal {
   margin-top: 1rem;
   padding-block: 1rem 1.4rem;
-  border-top: 1px solid var(--line-strong);
+  border-top: 1px solid var(--line-on-dark);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.6rem 2rem;
   font-size: 0.75rem;
   letter-spacing: 0.04em;
-  color: var(--ink-faint);
+  color: var(--on-dark-faint);
 }
 .site-footer__legal a {
-  color: var(--ink-soft);
+  color: var(--on-dark-soft);
   text-decoration: none;
 }
 .site-footer__legal a:hover {
-  color: var(--amber-ink);
+  color: var(--supernova-light);
   text-decoration: underline;
 }
 
@@ -3508,9 +4048,6 @@ a.tile:hover .tile__go {
   }
   .info-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .spirits__grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
   .quick-grid--social {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -3536,6 +4073,9 @@ a.tile:hover .tile__go {
   }
   .shot-strip {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .galaxy__route {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -3569,6 +4109,9 @@ a.tile:hover .tile__go {
   .credits-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  .galaxy__route {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (min-width: 900px) {
@@ -3588,9 +4131,6 @@ a.tile:hover .tile__go {
   .info-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .spirits__grid--home {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
   .banner-grid--thirds {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -3602,6 +4142,19 @@ a.tile:hover .tile__go {
   }
   .article-layout {
     grid-template-columns: minmax(0, 1fr) 18rem;
+  }
+  .galaxy__route {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+  .galaxy__stop {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    align-content: start;
+  }
+  .galaxy__planet {
+    width: 100%;
+    height: 7.5rem;
   }
 }
 
@@ -3622,6 +4175,9 @@ a.tile:hover .tile__go {
     display: inline-flex;
     margin-left: auto;
   }
+  .site-nav__link {
+    padding-inline: 0.8rem;
+  }
   .burger {
     display: none;
   }
@@ -3632,12 +4188,11 @@ a.tile:hover .tile__go {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
   .page-hero__inner {
-    min-height: 10rem;
+    min-height: 11rem;
     justify-content: center;
   }
-  .page-hero__spirit {
-    right: calc(var(--gutter) + 1rem);
-    bottom: -1.5rem;
+  .page-hero__deco {
+    right: calc(var(--gutter) + 2rem);
   }
 }
 
@@ -3645,17 +4200,21 @@ a.tile:hover .tile__go {
   .wordmark__sub {
     display: none;
   }
+  .page-hero__deco {
+    opacity: 0.85;
+  }
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {
-  .mobile-nav__spirit {
+  .mobile-nav__deco {
     display: block;
     position: absolute;
     right: var(--gutter);
     top: 0;
-    width: 8rem;
+    width: 5rem;
     height: auto;
     pointer-events: none;
+    opacity: 0.9;
   }
 }
 
@@ -3669,17 +4228,23 @@ a.tile:hover .tile__go {
   .hero__veil {
     background: linear-gradient(
       to bottom,
-      rgb(var(--veil) / 0.25) 0%,
-      rgb(var(--veil) / 0.5) 22%,
-      rgb(var(--veil) / 0.86) 52%,
-      rgb(var(--veil) / 0.97) 100%
+      rgb(5 10 38 / 0.15) 0%,
+      rgb(5 10 38 / 0.45) 30%,
+      rgb(5 10 38 / 0.9) 62%,
+      rgb(5 10 38 / 1) 100%
     );
   }
   .hero__body {
     min-height: 0;
     justify-content: flex-end;
-    padding-top: 40vw;
+    padding-top: 58vw;
     gap: 0.9rem;
+  }
+  .hero__body::before {
+    display: none;
+  }
+  .hero__coords {
+    display: none;
   }
   .hero__logo {
     width: min(100%, 15rem);
@@ -3701,13 +4266,13 @@ a.tile:hover .tile__go {
   }
 
   .banner {
-    min-height: 6rem;
+    min-height: 6.5rem;
   }
   .banner__media img {
     object-position: 78% center;
   }
   .banner::before {
-    background: linear-gradient(to right, rgb(11 10 9 / 0.95) 0%, rgb(11 10 9 / 0.88) 50%, rgb(11 10 9 / 0.5) 100%);
+    background: linear-gradient(to right, rgb(5 10 38 / 0.96) 0%, rgb(5 10 38 / 0.9) 50%, rgb(5 10 38 / 0.55) 100%);
   }
   .banner__body {
     padding: 0.8rem 2.6rem 0.85rem 0.95rem;
@@ -3727,6 +4292,9 @@ a.tile:hover .tile__go {
   .banner__go .ico {
     width: 0.95rem;
     height: 0.95rem;
+  }
+  .banner__emblem {
+    display: none;
   }
   .banner__badge {
     top: 0.45rem;
@@ -3749,12 +4317,11 @@ a.tile:hover .tile__go {
   }
   .immersive--portal::before,
   .immersive--right::before {
-    background: linear-gradient(to bottom, rgb(var(--veil) / 0.42) 0%, rgb(var(--veil) / 0.55) 45%, rgb(var(--veil) / 0.8) 100%);
+    background: linear-gradient(to bottom, rgb(var(--veil) / 0.45) 0%, rgb(var(--veil) / 0.6) 45%, rgb(var(--veil) / 0.88) 100%);
   }
   .immersive__title {
     font-size: clamp(1.375rem, 8vw, 2.25rem);
-    padding: 0.26em 0.6em 0.3em 0.5em;
-    border-bottom-width: 4px;
+    padding: 0.28em 0.7em 0.32em 0.55em;
     max-width: 100%;
     overflow-wrap: anywhere;
   }
@@ -3764,14 +4331,14 @@ a.tile:hover .tile__go {
   }
   .immersive--portal.immersive--right .immersive__title {
     margin-right: calc(-1 * var(--gutter));
-    padding-left: 0.6em;
-    padding-right: calc(var(--gutter) + 0.45em);
+    padding-left: 0.7em;
+    padding-right: calc(var(--gutter) + 0.35em);
   }
   .immersive__panel {
     grid-template-columns: minmax(0, 1fr);
     width: 100%;
   }
-  .immersive__spirit {
+  .immersive__deco {
     display: none;
   }
   .immersive__panel p {
@@ -3783,21 +4350,18 @@ a.tile:hover .tile__go {
     align-items: flex-start;
   }
   .section-head--center .section-head__title {
-    font-size: clamp(2.5rem, 12.5vw, 3.5rem);
+    font-size: clamp(2.5rem, 12vw, 3.5rem);
   }
   .section-head--center .section-head__title-in::after {
-    width: 2rem;
+    width: 5rem;
     height: 3px;
   }
 
-  .page-hero__spirit {
-    opacity: 0.4;
-    right: -2.25rem;
-    bottom: -1.25rem;
-    width: 7.25rem;
+  .page-hero__deco {
+    display: none;
   }
-  .page-hero__meta {
-    max-width: calc(100% - 6.25rem);
+  .page-hero__band {
+    background-position: 70% center;
   }
 
   .media-grid {
@@ -3818,10 +4382,6 @@ a.tile:hover .tile__go {
   .content-prose {
     max-width: 100%;
   }
-  .spirit-marquee__set li {
-    width: 4.25rem;
-    padding: 0.35rem 0.5rem;
-  }
   .shot-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -3834,6 +4394,10 @@ a.tile:hover .tile__go {
   }
   .site-footer__quick a:nth-last-child(-n + 2) {
     border-bottom: 0;
+  }
+  .site-footer__strip-inner {
+    flex-direction: column;
+    align-items: flex-start;
   }
   .block-label__aside {
     flex: 0 1 auto;
@@ -3852,6 +4416,14 @@ a.tile:hover .tile__go {
   .tile__body {
     margin: 0.7rem;
     width: calc(100% - 1.4rem);
+  }
+  .totem-card {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+  .galaxy__planet {
+    width: 3.25rem;
+    height: 4.25rem;
   }
 }
 
@@ -3882,9 +4454,6 @@ a.tile:hover .tile__go {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .spirit-marquee__track {
-    animation: none;
   }
   *,
   *::before,

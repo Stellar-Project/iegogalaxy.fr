@@ -1,9 +1,11 @@
 /**
  * Visuels dérivés des assets d'origine, préparés pour la mise en page
- * « portail » : logos recadrés, compositions de bannières et de fonds,
- * captures recadrées. Les fichiers d'origine restent en place dans
- * `public/assets/` ; les fichiers dérivés sont produits par
- * `scripts/build-art.mjs` (`node scripts/build-art.mjs`).
+ * « portail » : logos recadrés, captures recadrées sur l'écran supérieur.
+ * Les fichiers d'origine restent en place dans `public/assets/` ; les
+ * fichiers dérivés sont produits par `scripts/build-art.mjs`
+ * (`node scripts/build-art.mjs`). Les assets extraits des archives du jeu
+ * (ciels, planètes, emblèmes, morceaux de menu) sont décrits dans
+ * `src/data/galaxy.ts`.
  */
 
 const ART = '/assets/global/art';
@@ -14,14 +16,13 @@ export const art = {
   logoSupernova: `${ART}/logo-supernova.webp`,
   logoBigBang: `${ART}/logo-bigbang.webp`,
 
-  /** Key art principal : visuel large, et cadrage de la moitié droite pour les écrans étroits. */
+  /** Key art d'origine du jeu (conservés) : utilisés en secours et dans la galerie. */
   hero: `${ART}/hero.webp`,
   heroMobile: `${ART}/hero-mobile.webp`,
 
   /** Autres visuels promotionnels du jeu, assombris, pour les sections immersives. */
   keyArt02: `${ART}/visuel-02.webp`,
   keyArt03: `${ART}/visuel-03.webp`,
-  /** Capture d'un match, recadrée sur l'écran supérieur : visuel de la bannière « En jeu ». */
   /** Fiche d'Arion Sherwind, en français. */
   match: `${ART}/jeu-match.webp`,
   menu: `${ART}/jeu-menu-principal.webp`,
@@ -31,23 +32,6 @@ export const art = {
 
   /** Pictogramme de plateforme : console Nintendo 3DS détourée. */
   console3ds: `${ART}/nintendo-3ds.webp`,
-} as const;
-
-/**
- * Visuels composés des bannières du portail : un fond tiré du jeu (capture ou
- * key art) et une illustration d'Esprit posée par-dessus. Dans les fichiers
- * `bandeau-*.webp`, le nom rappelle la provenance du fond ; l'Esprit reste
- * une vignette, sans nom.
- */
-export const bannerArt = {
-  download: `${ART}/bandeau-telechargement.webp`,
-  tutorial: `${ART}/bandeau-tutoriel.webp`,
-  spirits: `${ART}/bandeau-esprits.webp`,
-  wiki: `${ART}/bandeau-wiki.webp`,
-  faq: `${ART}/bandeau-faq.webp`,
-  news: `${ART}/bandeau-actualites.webp`,
-  team: `${ART}/bandeau-equipe.webp`,
-  games: `${ART}/bandeau-jeux.webp`,
 } as const;
 
 export const screenshotsArt = {
@@ -70,10 +54,13 @@ export const screenshotsArt = {
   objective: `${ART}/jeu-objectif.webp`,
 } as const;
 
-/** Vignettes des cartes d'actualités, de la plus récente à la plus ancienne. */
+/**
+ * Vignettes des cartes d'actualités : de vrais écrans du jeu traduit,
+ * et des captures de chapitres extraites des archives.
+ */
 export const newsThumbs: string[] = [
   screenshotsArt.mainMenu,
-  screenshotsArt.techniques,
+  screenshotsArt.pitch,
   screenshotsArt.titleSupernova,
 ];
 

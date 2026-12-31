@@ -3,7 +3,7 @@ import Layout from '@/layouts/Layout.astro';
 import PageHead from '@/components/site/PageHead.astro';
 import Icon from '@/components/site/Icon.astro';
 import QuickLink from '@/components/site/QuickLink.astro';
-import { pageSpirits, spiritUrl } from '@/data/spirits';
+import { sectionEmblems } from '@/data/galaxy';
 
 const sections = [
   {
@@ -83,7 +83,7 @@ const sections = [
       crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Plan du site' }]}
       title="Plan du site"
       desc="Toutes les pages du site Stellar Project, regroupées par catégorie."
-      spirit={spiritUrl(pageSpirits.plan)}
+      emblem={sectionEmblems.sitemap}
     />
 
     <div class="portal">

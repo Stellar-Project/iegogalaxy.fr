@@ -7,8 +7,9 @@ import NewsCarousel from '@/components/site/NewsCarousel.astro';
 import QuickLink from '@/components/site/QuickLink.astro';
 
 import { getLatestPatch } from '@/data/patches';
-import { art, bannerArt, gameLogoAlt, screenshotsArt } from '@/data/media';
-import { bannerSpirits, featuredSpirits, homeSpirits, spiritAlt, spiritTotal, spiritUrl } from '@/data/spirits';
+import { art, gameLogoAlt, screenshotsArt } from '@/data/media';
+import { galaxy, galaxyRoute, sectionEmblems } from '@/data/galaxy';
+import { spiritTotal } from '@/data/spirits';
 import { getPublishedPosts, getPostThumb } from '@/data/actualites';
 import { getPublishedScreenshots } from '@/data/screenshots';
 import { siteConfig } from '@/data/site-config';
@@ -50,8 +51,8 @@ const patchIsRecent = Number.isFinite(patchTimestamp) && Date.now() - patchTimes
 const newBadge = patchIsRecent ? 'Nouveau' : undefined;
 
 const versions = [
-  { name: 'Supernova', image: art.versionSupernova },
-  { name: 'Big Bang', image: art.versionBigBang },
+  { name: 'Supernova', image: art.versionSupernova, cls: 'version-tile--supernova' },
+  { name: 'Big Bang', image: art.versionBigBang, cls: 'version-tile--bigbang' },
 ];
 
 const screenshotCount = getPublishedScreenshots().length;
@@ -61,6 +62,9 @@ const shots = [
   { image: screenshotsArt.pitch, label: 'Conditions de victoire' },
   { image: screenshotsArt.goal, label: 'But !' },
 ];
+
+// Visages de personnages extraits des archives du jeu : aucun nom n'est attribué.
+const castFaces = [galaxy.faces.a, galaxy.faces.b, galaxy.faces.c, galaxy.faces.d, galaxy.faces.e, galaxy.faces.f, galaxy.faces.g, galaxy.faces.h];
 
 const quickRow = [
   { label: 'Télécharger le patch', href: '/telechargement' },
@@ -79,19 +83,17 @@ const socialLinks = [
   { label: 'Twitter / X', href: siteConfig.social.twitter },
   { label: 'YouTube', href: siteConfig.social.youtube },
 ].filter((item): item is { label: string; href: string } => Boolean(item.href));
-
-const footerStrip = featuredSpirits.slice(0, 10);
 ---
 
 <Layout>
   <main id="contenu" class="flex-1">
-    <!-- 2. Héros pleine largeur -->
+    <!-- 2. Héros pleine largeur : ciel étoilé et planète du jeu -->
     <section class="hero" aria-label="Inazuma Eleven GO Galaxy en français">
       <div class="hero__media hero__media--wide" aria-hidden="true">
-        <img src={art.hero} alt="" fetchpriority="high" decoding="async" />
+        <img src={galaxy.hero} alt="" fetchpriority="high" decoding="async" />
       </div>
       <div class="hero__media hero__media--narrow" aria-hidden="true">
-        <img src={art.heroMobile} alt="" fetchpriority="high" decoding="async" />
+        <img src={galaxy.heroMobile} alt="" fetchpriority="high" decoding="async" />
       </div>
       <div class="hero__veil"></div>
 
@@ -113,9 +115,12 @@ const footerStrip = featuredSpirits.slice(0, 10);
           </a>
           <a class="btn btn-onart" href="/tutoriel">Tutoriel d'installation</a>
         </div>
+        <p class="hero__coords" aria-hidden="true">
+          <b>Supernova</b> · <b>Big Bang</b> — aventure spatiale sur Nintendo 3DS
+        </p>
       </div>
 
-      <!-- Bandeau d'accroche sombre, en bas du héros -->
+      <!-- Bandeau d'accroche spatial, en bas du héros -->
       <div class="hero__strap">
         <div class="shell shell--wide hero__strap-inner">
           <div class="hero__strap-text">
@@ -139,47 +144,41 @@ const footerStrip = featuredSpirits.slice(0, 10);
       </div>
     </section>
 
-    <!-- Frise d'Esprits -->
-    <div class="spirit-marquee" aria-hidden="true">
-      <div class="spirit-marquee__track">
-        <ul class="spirit-marquee__set">
-          {featuredSpirits.map((n) => <li><img src={spiritUrl(n)} alt="" width="76" height="76" decoding="async" /></li>)}
-        </ul>
-        <ul class="spirit-marquee__set">
-          {featuredSpirits.map((n) => <li><img src={spiritUrl(n)} alt="" width="76" height="76" decoding="async" /></li>)}
-        </ul>
-      </div>
-    </div>
-
     <!-- 3. Bannières empilées, puis 4. cartes d'information -->
     <section class="portal" aria-label="Accès principaux">
       <div class="shell shell--portal">
         <div class="portal-block">
           <div class="banner-stack">
             <Banner
-              image={bannerArt.download}
-              alt="Écran de présentation du patch français, illustré d'un esprit guerrier d'Inazuma Eleven GO Galaxy"
+              image={galaxy.epDuelShot}
+              alt="Vignette de chapitre du jeu : duel de tirs, telle qu'affichée dans le mode Histoire"
               kicker={`Patch v${patchVersion} · ${patchSize}`}
               title="Télécharger le patch"
               text="Supernova et Big Bang : la traduction française complète, en une archive .zip."
               href="/telechargement"
               badge={newBadge}
+              tone="supernova"
+              emblem={galaxy.ui.logoSupernovaIngame}
+              emblemAlt="Logo Supernova tel qu’affiché par le jeu"
             />
             <Banner
-              image={bannerArt.tutorial}
-              alt="Écran-titre du jeu, illustré d'un esprit guerrier d'Inazuma Eleven GO Galaxy"
+              image={galaxy.epStadiumShot}
+              alt="Vignette de chapitre du jeu : match vu depuis la touche, telle qu'affichée dans le mode Histoire"
               kicker="Pas à pas"
               title="Tutoriel d'installation"
               text="Nintendo 3DS sous Luma3DS ou émulateur : toutes les étapes, de la préparation de la console au lancement du jeu."
               href="/tutoriel"
+              emblem={sectionEmblems.tutorial}
             />
             <Banner
-              image={bannerArt.spirits}
-              alt={spiritAlt}
-              kicker={`${spiritTotal} illustrations du jeu`}
-              title="Découvrir les Esprits du jeu"
-              text="Les esprits guerriers d'Inazuma Eleven GO Galaxy, en illustrations d'origine."
-              href="#esprits"
+              image={galaxy.crystalStage}
+              alt="Décor du jeu : autel de cristaux violets, fin de chapitre"
+              kicker="Planètes & équipes adverses"
+              title="La traversée de la galaxie"
+              text="Du Onze terrestre à Falam Medius : les chapitres du jeu, planète après planète."
+              href="#galaxie"
+              emblem={galaxy.planets.naiadi}
+              emblemAlt="Planète à anneau turquoise, vignette du mode Histoire"
             />
           </div>
         </div>
@@ -210,7 +209,7 @@ const footerStrip = featuredSpirits.slice(0, 10);
               <span class="info-card__logos">
                 {
                   versions.map((version) => (
-                    <span class="version-tile">
+                    <span class:list={['version-tile', version.cls]}>
                       <img src={version.image} alt="" width="260" height="216" loading="lazy" decoding="async" />
                       <span>{version.name}</span>
                     </span>
@@ -265,6 +264,33 @@ const footerStrip = featuredSpirits.slice(0, 10);
       </div>
     </section>
 
+    <!-- 5 (bis). Les deux versions : épées de l'écran-titre du jeu -->
+    <section class="versions-band" aria-labelledby="titre-versions">
+      <img class="versions-band__bg" src={galaxy.swordsSnBb} alt="Épées de l’écran-titre des deux versions du jeu : bleu Big Bang à gauche, violet Supernova à droite" loading="lazy" decoding="async" />
+      <div class="shell shell--portal versions-band__inner">
+        <div class="versions-band__head">
+          <h2 class="versions-band__title" id="titre-versions">Deux versions, une traduction</h2>
+          <p class="versions-band__sub">
+            Le patch existe pour Supernova et pour Big Bang. Le contenu traduit est identique : choisissez votre version du jeu.
+          </p>
+        </div>
+        <div class="versions-band__pair">
+          <a class="version-card" href="/telechargement#versions">
+            <img class="version-card__logo" src={galaxy.ui.logoBigbangIngame} alt="Logo Inazuma Eleven GO Galaxy Big Bang, tel qu’affiché par le jeu" width="420" height="160" loading="lazy" decoding="async" />
+            <span class="version-card__kicker kicker">Blanc &amp; bleu éclatant</span>
+            <span class="version-card__name">Big Bang</span>
+            <span class="version-card__text">Archive .zip du patch français pour la version Big Bang.</span>
+          </a>
+          <a class="version-card version-card--supernova" href="/telechargement#versions">
+            <img class="version-card__logo" src={galaxy.ui.logoSupernovaIngame} alt="Logo Inazuma Eleven GO Galaxy Supernova, tel qu’affiché par le jeu" width="420" height="160" loading="lazy" decoding="async" />
+            <span class="version-card__kicker kicker">Magenta lumineux</span>
+            <span class="version-card__name">Supernova</span>
+            <span class="version-card__text">Archive .zip du patch français pour la version Supernova.</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- 6. Grille de bannières sur 2 colonnes -->
     <section class="portal portal--tight" aria-label="Explorer le site">
       <div class="shell shell--portal">
@@ -273,7 +299,7 @@ const footerStrip = featuredSpirits.slice(0, 10);
             <span class="block-label__title">Explorer</span>
           </h2>
           <div class="banner-grid banner-grid--halves">
-            <a class="tile tile--shot" href="#en-jeu">
+            <a class="tile tile--shot tile--bigbang" href="#en-jeu">
               <span class="tile__media" aria-hidden="true">
                 <img src={art.menu} alt="" loading="lazy" decoding="async" />
               </span>
@@ -289,7 +315,7 @@ const footerStrip = featuredSpirits.slice(0, 10);
 
             <a class="tile tile--art" href="/apropos">
               <span class="tile__media" aria-hidden="true">
-                <img src={art.keyArt03} alt="" loading="lazy" decoding="async" />
+                <img src={galaxy.spaceCity} alt="" loading="lazy" decoding="async" />
               </span>
               <span class="tile__body">
                 <span>
@@ -305,21 +331,24 @@ const footerStrip = featuredSpirits.slice(0, 10);
           <div class="banner-grid banner-grid--halves" style="margin-top: 0.7rem;">
             <Banner
               size="half"
-              image={bannerArt.wiki}
-              alt="Fiche d'un joueur en français, illustrée d'un esprit guerrier d'Inazuma Eleven GO Galaxy"
+              image={galaxy.epCutinShot}
+              alt="Vignette de chapitre du jeu : incrustations de personnages"
               kicker="Documentation"
               title="Wiki & outils"
               text="Joueurs, techniques, esprits guerriers et objets."
               href="/wiki"
+              emblem={sectionEmblems.wiki}
             />
             <Banner
               size="half"
-              image={bannerArt.faq}
-              alt="Conditions de victoire d'un match, illustré d'un esprit guerrier d'Inazuma Eleven GO Galaxy"
+              image={galaxy.lunarStage}
+              alt="Décor du jeu : stade souterrain obscur"
               kicker="Centre d'aide"
               title="Foire aux questions"
               text="Installation, compatibilité, sauvegardes."
               href="/faq"
+              tone="supernova"
+              emblem={sectionEmblems.faq}
             />
           </div>
         </div>
@@ -329,7 +358,8 @@ const footerStrip = featuredSpirits.slice(0, 10);
     <!-- 7. Sections immersives -->
     <Immersive
       title="Le projet"
-      image={art.keyArt02}
+      image={galaxy.earthSpace}
+      alt="Planète bleue vue de l'espace, décor des fiches de chapitre du jeu"
       heading="Un jeu jamais sorti en Europe"
       paragraphs={[
         "Level-5 a officiellement sorti Inazuma Eleven GO Galaxy (Supernova & Big Bang) sur Nintendo 3DS au Japon le 5 décembre 2013.",
@@ -338,46 +368,50 @@ const footerStrip = featuredSpirits.slice(0, 10);
       href="/apropos"
       cta="L'histoire du projet"
       side="left"
-      spirit={spiritUrl(bannerSpirits.about)}
-      spiritAlt={spiritAlt}
+      deco={sectionEmblems.about}
     />
 
-    <!-- Les Esprits du jeu -->
-    <section class="spirits" id="esprits" aria-labelledby="titre-esprits">
+    <!-- La traversée de la galaxie : planètes et emblèmes du jeu -->
+    <section class="galaxy" id="galaxie" aria-labelledby="titre-galaxie">
       <div class="shell shell--portal">
         <div class="section-head section-head--center">
-          <h2 class="section-head__title" id="titre-esprits"><span class="section-head__title-in">Les Esprits du jeu</span></h2>
+          <h2 class="section-head__title" id="titre-galaxie"><span class="section-head__title-in">La traversée de la galaxie</span></h2>
           <p class="section-head__desc">
-            Les esprits guerriers d'Inazuma Eleven GO Galaxy, en illustrations d'origine : {spiritTotal} visuels extraits des archives du jeu.
+            Dans le mode Histoire, le Onze terrestre quitte la Terre et affronte une équipe par planète.
+            Voici ces étapes, telles que le jeu les présente.
           </p>
         </div>
 
-        <ul class="spirits__grid spirits__grid--home">
+        <ol class="galaxy__route">
           {
-            homeSpirits.map((n) => (
-              <li class="spirits__cell">
-                <button
-                  type="button"
-                  class="spirits__btn"
-                  data-spirit-index={n}
-                  aria-label={`Agrandir l'illustration d'Esprit n° ${n}`}
-                >
-                  <span class="spirits__art">
-                    <img src={spiritUrl(n)} alt={spiritAlt} width="512" height="512" loading="lazy" decoding="async" />
+            galaxyRoute.map((stop) => (
+              <li class="galaxy__stop">
+                <img
+                  class="galaxy__planet"
+                  src={stop.planet}
+                  alt={stop.planetAlt}
+                  width="208"
+                  height="272"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="galaxy__body">
+                  <span class="galaxy__chapter">{stop.chapter}</span>
+                  <span class="galaxy__title">{stop.title}</span>
+                  <span class="galaxy__vs">
+                    <img class="galaxy__emblem" src={stop.emblem} alt={stop.emblemAlt} width="28" height="28" loading="lazy" decoding="async" />
+                    <span>VS {stop.opponent}</span>
                   </span>
-                  <span class="spirits__index num" aria-hidden="true">
-                    N° {String(n).padStart(2, '0')}
-                  </span>
-                </button>
+                </span>
               </li>
             ))
           }
-        </ul>
+        </ol>
 
-        <div class="spirits__foot">
-          <p class="spirits__note">
-            Illustrations issues des archives du jeu Inazuma Eleven GO Galaxy, propriété de Level-5 Inc.
-            Aucun nom n'est attribué à ces visuels : les fichiers d'origine n'en portent pas.
+        <div class="galaxy__foot">
+          <p class="galaxy__note">
+            Noms de chapitres, d’équipes et de planètes : tels qu’affichés par la traduction du jeu.
+            Vignettes de planètes et emblèmes extraits des archives du jeu, propriété de Level-5 Inc.
           </p>
           <a class="btn btn-onart btn-small" href="/wiki">
             Consulter le wiki
@@ -391,8 +425,8 @@ const footerStrip = featuredSpirits.slice(0, 10);
     <div id="en-jeu">
       <Immersive
         title="En jeu"
-        image={art.keyArt03}
-        alt="Illustration promotionnelle d'Inazuma Eleven GO Galaxy"
+        image={galaxy.epGalaxyShot}
+        alt="Vignette de chapitre du jeu : un tir de Galaxie dans un stade"
         heading="La traduction en action"
         side="right"
       >
@@ -407,6 +441,14 @@ const footerStrip = featuredSpirits.slice(0, 10);
                 <img src={shot.image} alt={`Capture d'écran du jeu en français : ${shot.label}`} loading="lazy" decoding="async" />
                 <span class="shot-strip__tag">{shot.label}</span>
               </a>
+            ))
+          }
+        </div>
+        <div class="cast">
+          <span class="cast__label">Les personnages du jeu</span>
+          {
+            castFaces.map((face) => (
+              <img class="cast__face" src={face} alt="" width="40" height="40" loading="lazy" decoding="async" />
             ))
           }
         </div>
@@ -481,99 +523,31 @@ const footerStrip = featuredSpirits.slice(0, 10);
               </dd>
             </div>
           </dl>
+
+          <!-- Un seul Esprit sur tout le site, ici, à sa place : ce que le jeu appelle
+               Totem / Esprit guerrier, et que le wiki documentera. -->
+          <aside class="totem-card" style="margin-top: clamp(1.1rem, 2.2vw, 1.5rem);" aria-label="Les Esprits du jeu">
+            <img
+              class="totem-card__art"
+              src={galaxy.spiritTotem}
+              alt="Illustration d’un esprit guerrier d’Inazuma Eleven GO Galaxy"
+              width="420"
+              height="420"
+              loading="lazy"
+              decoding="async"
+            />
+            <div>
+              <span class="totem-card__label kicker">Dans le jeu · {spiritTotal} illustrations d’origine</span>
+              <h3 class="totem-card__title">Les Esprits guerriers</h3>
+              <p class="totem-card__text">
+                Le wiki documentera les esprits guerriers d’Inazuma Eleven GO Galaxy : {spiritTotal} visuels
+                extraits des archives du jeu. Les fichiers d’origine ne portent pas de nom : aucun n’est
+                attribué ici.
+              </p>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
   </main>
-
-  <!-- Visionneuse des Esprits -->
-  <div class="spirit-viewer" id="spirit-viewer" role="dialog" aria-modal="true" aria-label="Illustration d'Esprit agrandie" hidden>
-    <div class="spirit-viewer__top">
-      <span class="spirit-viewer__count num" data-viewer-count></span>
-      <button type="button" class="viewer-btn" data-viewer-close aria-label="Fermer">
-        <Icon name="close" />
-      </button>
-    </div>
-    <div class="spirit-viewer__stage">
-      <img data-viewer-image src={spiritUrl(homeSpirits[0])} alt={spiritAlt} />
-    </div>
-    <div class="spirit-viewer__controls">
-      <button type="button" class="viewer-btn" data-viewer-prev aria-label="Illustration précédente">
-        <Icon name="prev" />
-      </button>
-      <span class="spirit-viewer__caption">Esprit guerrier du jeu</span>
-      <button type="button" class="viewer-btn" data-viewer-next aria-label="Illustration suivante">
-        <Icon name="next" />
-      </button>
-    </div>
-  </div>
 </Layout>
-
-<script is:inline define:vars={{ total: spiritTotal }}>
-  (function () {
-    var viewer = document.getElementById('spirit-viewer');
-    if (!viewer) return;
-    var image = viewer.querySelector('[data-viewer-image]');
-    var count = viewer.querySelector('[data-viewer-count]');
-    var closeBtn = viewer.querySelector('[data-viewer-close]');
-    var prevBtn = viewer.querySelector('[data-viewer-prev]');
-    var nextBtn = viewer.querySelector('[data-viewer-next]');
-    var grid = document.querySelector('.spirits__grid');
-    if (!grid || !image || !count) return;
-
-    var current = 0;
-    var lastFocus = null;
-
-    function pad(n) {
-      return String(n).padStart(2, '0');
-    }
-    function show(index) {
-      current = ((index % total) + total) % total;
-      image.setAttribute('src', '/assets/spirits/spirit-' + pad(current + 1) + '.webp');
-      count.textContent = 'N° ' + pad(current + 1) + ' / ' + total;
-    }
-    function open(index, trigger) {
-      lastFocus = trigger || null;
-      show(index);
-      viewer.hidden = false;
-      document.body.style.overflow = 'hidden';
-      closeBtn.focus();
-    }
-    function close() {
-      viewer.hidden = true;
-      document.body.style.overflow = '';
-      if (lastFocus) lastFocus.focus();
-    }
-
-    grid.addEventListener('click', function (event) {
-      var button = event.target.closest('[data-spirit-index]');
-      if (!button) return;
-      open(parseInt(button.getAttribute('data-spirit-index'), 10) - 1, button);
-    });
-    closeBtn.addEventListener('click', close);
-    prevBtn.addEventListener('click', function () { show(current - 1); });
-    nextBtn.addEventListener('click', function () { show(current + 1); });
-    viewer.addEventListener('click', function (event) {
-      if (event.target === viewer || event.target.classList.contains('spirit-viewer__stage')) close();
-    });
-    document.addEventListener('keydown', function (event) {
-      if (viewer.hidden) return;
-      if (event.key === 'Escape') close();
-      else if (event.key === 'ArrowLeft') show(current - 1);
-      else if (event.key === 'ArrowRight') show(current + 1);
-      else if (event.key === 'Tab') {
-        // Le focus reste dans la visionneuse tant qu'elle est ouverte.
-        var focusables = viewer.querySelectorAll('button');
-        var first = focusables[0];
-        var last = focusables[focusables.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
-        }
-      }
-    });
-  })();
-</script>

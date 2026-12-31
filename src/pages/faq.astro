@@ -6,7 +6,7 @@ import EmptyState from '@/components/site/EmptyState.astro';
 import QuickLinks from '@/components/site/QuickLinks.astro';
 import ClosingBanners from '@/components/site/ClosingBanners.astro';
 import { getFaqByCategory, getPublishedFaq } from '@/data/faq';
-import { pageSpirits, spiritUrl } from '@/data/spirits';
+import { sectionEmblems } from '@/data/galaxy';
 
 const grouped = getFaqByCategory();
 const categories = Object.keys(grouped);
@@ -29,7 +29,7 @@ const quickLinks = [
       title="Foire aux questions"
       desc="Trouvez rapidement des réponses aux interrogations les plus fréquentes concernant l'installation, les compatibilités et l'avancement du patch."
       meta={[`${items.length} questions`]}
-      spirit={spiritUrl(pageSpirits.faq)}
+      emblem={sectionEmblems.faq}
     />
 
     <div class="portal">
@@ -39,8 +39,7 @@ const quickLinks = [
             <EmptyState
               label="En préparation"
               title="Aucune question pour le moment"
-              text="La foire aux questions est en cours de rédaction. En attendant, rejoignez le Discord du projet pour poser vos questions à l'équipe."
-              spirit={pageSpirits.faq}
+              text="La foire aux questions est en cours de rédaction. En attendant, rejoignez le Discord du projet pour poser vos questions à l'équipe." 
             />
           ) : (
             categories.map((category) => (

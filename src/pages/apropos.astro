@@ -10,8 +10,7 @@ import { teamMembers, getDiscordAvatarUrl } from '@/data/team';
 import { getTimeline } from '@/data/timeline';
 import { getCreditsByCategory } from '@/data/credits';
 import { getLatestPatch } from '@/data/patches';
-import { art } from '@/data/media';
-import { bannerSpirits, pageSpirits, spiritAlt, spiritUrl } from '@/data/spirits';
+import { galaxy, sectionEmblems } from '@/data/galaxy';
 
 const timelineEvents = getTimeline();
 const creditsByCategory = getCreditsByCategory();
@@ -39,7 +38,7 @@ const quickLinks = [
       crumbs={[{ label: 'Accueil', href: '/' }, { label: 'À propos' }]}
       title="Stellar Project"
       desc="Une équipe de passionnés réunis autour d'un but commun : rendre l'expérience Inazuma Eleven GO Galaxy accessible à l'ensemble de la communauté francophone."
-      spirit={spiritUrl(pageSpirits.apropos)}
+      emblem={sectionEmblems.about}
     />
 
     <div class="portal">
@@ -62,7 +61,8 @@ const quickLinks = [
     <!-- Histoire du jeu : section immersive, reprise du portail -->
     <Immersive
       title="Le jeu"
-      image={art.keyArt02}
+      image={galaxy.earthSpace}
+      alt="Planète bleue vue de l’espace, décor des fiches de chapitre du jeu"
       heading="Un jeu jamais sorti en Europe"
       paragraphs={[
         "Level-5 a officiellement sorti Inazuma Eleven GO Galaxy (Supernova & Big Bang) sur Nintendo 3DS au Japon le 5 décembre 2013.",
@@ -71,8 +71,8 @@ const quickLinks = [
       href="https://inazuma-eleven.fandom.com/fr/wiki/Inazuma_Eleven_GO_Galaxy_(Jeu)"
       cta="Fiche historique complète"
       side="left"
-      spirit={spiritUrl(bannerSpirits.about)}
-      spiritAlt={spiritAlt}
+      deco={galaxy.planets.falam}
+      decoAlt="Planète à anneau violet, vignette du mode Histoire"
       external
     />
 

@@ -3,7 +3,7 @@ import Icon from './Icon.astro';
 
 interface Props {
   title: string;
-  /** Visuel de fond, pleine largeur. */
+  /** Visuel de fond, pleine largeur (décor du jeu). */
   image: string;
   alt?: string;
   /** Titre du panneau superposé. */
@@ -15,9 +15,9 @@ interface Props {
   external?: boolean;
   /** Côté du panneau de texte. */
   side?: 'left' | 'right';
-  /** Vignette d'Esprit posée dans le panneau. */
-  spirit?: string;
-  spiritAlt?: string;
+  /** Élément du jeu posé dans le panneau : emblème d'équipe ou planète. */
+  deco?: string;
+  decoAlt?: string;
   /** Mise en page : bloc posé dans la colonne du portail (seule variante utilisée). */
   variant?: 'portal';
 }
@@ -32,8 +32,8 @@ const {
   cta,
   external = false,
   side = 'left',
-  spirit,
-  spiritAlt = '',
+  deco,
+  decoAlt = '',
   variant = 'portal',
 } = Astro.props;
 
@@ -67,7 +67,7 @@ const innerClass = 'immersive__inner shell shell--portal';
           )
         }
       </div>
-      {spirit && <img class="immersive__spirit" src={spirit} alt={spiritAlt} loading="lazy" decoding="async" />}
+      {deco && <img class="immersive__deco" src={deco} alt={decoAlt} width="84" height="84" loading="lazy" decoding="async" />}
     </div>
   </div>
 </section>

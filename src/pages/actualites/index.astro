@@ -5,7 +5,7 @@ import Icon from '@/components/site/Icon.astro';
 import EmptyState from '@/components/site/EmptyState.astro';
 import ClosingBanners from '@/components/site/ClosingBanners.astro';
 import { formatNewsDate, getPublishedPosts, getPostThumb } from '@/data/actualites';
-import { pageSpirits, spiritUrl } from '@/data/spirits';
+import { sectionEmblems } from '@/data/galaxy';
 
 const posts = await getPublishedPosts();
 const newestIsRecent = posts[0] ? Date.now() - posts[0].data.date.valueOf() < 45 * 24 * 60 * 60 * 1000 : false;
@@ -20,7 +20,7 @@ const newestIsRecent = posts[0] ? Date.now() - posts[0].data.date.valueOf() < 45
       crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Actualités' }]}
       title="Actualités"
       desc="Suivez l'avancement des patchs, événements et sorties de la team Stellar Project."
-      spirit={spiritUrl(pageSpirits.actualites)}
+      emblem={sectionEmblems.news}
     />
 
     <section class="portal">
@@ -30,8 +30,7 @@ const newestIsRecent = posts[0] ? Date.now() - posts[0].data.date.valueOf() < 45
             <EmptyState
               label="En préparation"
               title="Aucune actualité publiée pour le moment"
-              text="Les prochaines nouvelles du projet apparaîtront ici. Suivez également le Discord et le flux RSS pour ne rien manquer."
-              spirit={pageSpirits.actualites}
+              text="Les prochaines nouvelles du projet apparaîtront ici. Suivez également le Discord et le flux RSS pour ne rien manquer." 
             />
           ) : (
             <>

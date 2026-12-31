@@ -7,7 +7,7 @@ import EmptyState from '@/components/site/EmptyState.astro';
 import QuickLinks from '@/components/site/QuickLinks.astro';
 import ClosingBanners from '@/components/site/ClosingBanners.astro';
 import { getCollection } from 'astro:content';
-import { pageSpirits, spiritUrl } from '@/data/spirits';
+import { sectionEmblems } from '@/data/galaxy';
 
 const games = (await getCollection('games', ({ data }) => data.published)).sort(
   (a, b) => a.data.sortOrder - b.data.sortOrder
@@ -29,7 +29,7 @@ const quickLinks = [
       crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Jeux & mods' }]}
       title="Jeux & mods"
       desc="Découvrir les autres projets et modifications disponibles."
-      spirit={spiritUrl(pageSpirits.jeux)}
+      emblem={sectionEmblems.games}
     />
 
     <div class="portal">
@@ -40,8 +40,7 @@ const quickLinks = [
               <EmptyState
                 label="Section en préparation"
                 title="Aucun projet publié pour le moment"
-                text="Cette section présentera les autres projets et modifications disponibles. Le contenu arrive prochainement — merci de votre patience."
-                spirit={pageSpirits.jeux}
+                text="Cette section présentera les autres projets et modifications disponibles. Le contenu arrive prochainement — merci de votre patience." 
               >
                 <a class="btn btn-primary btn-small" href="/telechargement">Télécharger le patch</a>
                 <a class="btn btn-outline btn-small" href="/actualites">Voir les actualités</a>

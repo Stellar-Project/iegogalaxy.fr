@@ -1,5 +1,5 @@
 // Contrôles automatiques d'une page : console, débordement, images, polices,
-// thème, carrousel, visionneuse d'Esprits, menu mobile, analytics.
+// thème, carrousel, ancres, menu mobile, analytics.
 //
 //   node scripts/check-site.mjs --base http://localhost:4321
 import { createRequire } from 'node:module';
@@ -121,7 +121,7 @@ console.log('\n─── En-tête, SEO, polices, analytics ───');
   console.log(JSON.stringify(head, null, 1));
   if (head.analytics !== 1) fail(`script analytics présent ${head.analytics} fois`);
   if (!head.canonical || !head.description || head.og < 4 || head.twitter < 3) fail('balises SEO incomplètes');
-  if (!head.fonts.some((f) => f.startsWith('Barlow Condensed')) || !head.fonts.some((f) => f.startsWith('Archivo'))) fail('polices non chargées');
+  if (!head.fonts.some((f) => f.startsWith('Chakra Petch')) || !head.fonts.some((f) => f.startsWith('Exo 2'))) fail('polices non chargées');
   if (head.emoji || head.emojiTitle) fail('emoji détecté');
   if (head.lang !== 'fr') fail('langue du document');
   await context.close();
@@ -145,16 +145,17 @@ console.log('\n─── Interactions (accueil) ───');
   await page.click('.topbar [data-theme-set="light"]');
   const theme3 = await page.evaluate(() => ({ theme: document.documentElement.getAttribute('data-theme'), bg: getComputedStyle(document.body).backgroundColor, meta: document.querySelector('meta[name="theme-color"]').content }));
   console.log(`  retour clair : ${theme3.theme} (fond ${theme3.bg}, theme-color ${theme3.meta})`);
-  // Visionneuse
-  await page.click('.spirits__btn');
-  const v0 = await page.evaluate(() => ({ hidden: document.getElementById('spirit-viewer').hidden, count: document.querySelector('[data-viewer-count]').textContent, src: document.querySelector('[data-viewer-image]').getAttribute('src') }));
-  await page.click('[data-viewer-next]');
-  await page.keyboard.press('ArrowRight');
-  const v1 = await page.evaluate(() => ({ count: document.querySelector('[data-viewer-count]').textContent, src: document.querySelector('[data-viewer-image]').getAttribute('src') }));
-  await page.keyboard.press('Escape');
-  const v2 = await page.evaluate(() => ({ hidden: document.getElementById('spirit-viewer').hidden, overflow: document.body.style.overflow }));
-  console.log(`  visionneuse : ${JSON.stringify(v0)} → ${JSON.stringify(v1)} → fermée ${v2.hidden}`);
-  if (v0.hidden || v1.count === v0.count || !v2.hidden) fail('visionneuse des Esprits');
+  // Esprits : un seul affichage sur tout le site, dans l'encadré de la fiche du projet
+  const spirits = await page.evaluate(() => ({
+    count: document.querySelectorAll('img[src*="/assets/spirits/"], img[src*="spirit-totem"]').length,
+    otherPages: 0,
+  }));
+  console.log('  Esprits affichés sur l’accueil :', spirits.count);
+  if (spirits.count !== 1) fail(`Esprits affichés : ${spirits.count} (un seul attendu)`);
+  // Galaxie : planètes et emblèmes du jeu
+  const route = await page.evaluate(() => ({ stops: document.querySelectorAll('.galaxy__stop').length, planets: document.querySelectorAll('.galaxy__planet').length, emblems: document.querySelectorAll('.galaxy__emblem').length }));
+  console.log('  traversée de la galaxie :', JSON.stringify(route));
+  if (route.stops < 5 || route.planets !== route.stops || route.emblems !== route.stops) fail('traversée de la galaxie incomplète');
   // Carrousel
   const c0 = await page.evaluate(() => { const t = document.querySelector('[data-carousel-track]'); const n = document.querySelector('[data-carousel-next]'); const p = document.querySelector('[data-carousel-prev]'); return { left: t.scrollLeft, nextDisabled: n.disabled, prevDisabled: p.disabled, controls: getComputedStyle(document.querySelector('.news-carousel__controls')).display }; });
   if (c0.nextDisabled) fail('carrousel d’actualités : rien à faire défiler en 1440 px (les commandes sont masquées)');

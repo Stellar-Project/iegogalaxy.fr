@@ -8,8 +8,8 @@ import QuickLinks from '@/components/site/QuickLinks.astro';
 import ClosingBanners from '@/components/site/ClosingBanners.astro';
 
 import { getLatestPatch } from '@/data/patches';
-import { art, bannerArt } from '@/data/media';
-import { pageSpirits, spiritUrl } from '@/data/spirits';
+import { art } from '@/data/media';
+import { galaxy, sectionEmblems } from '@/data/galaxy';
 
 const latest = getLatestPatch();
 const patchVersion = latest?.version ?? '?';
@@ -31,7 +31,7 @@ const quickLinks = [
       title="Guide d'installation"
       desc="Suivez attentivement les étapes ci-dessous pour installer le patch français sur console Nintendo 3DS (Luma3DS) ou sur émulateurs (Citra, Azahar)."
       meta={['Prérequis', 'Nettoyage', 'Installation']}
-      spirit={spiritUrl(pageSpirits.tutoriel)}
+      emblem={sectionEmblems.tutorial}
     />
 
     <div class="portal">
@@ -85,7 +85,7 @@ const quickLinks = [
                 <span class="kicker">Console</span>
               </div>
               <div class="panel__body">
-                <img class="panel-spirit" src={art.console3ds} alt="" width="131" height="160" loading="lazy" decoding="async" />
+                <img class="panel-picto" src={art.console3ds} alt="" width="131" height="160" loading="lazy" decoding="async" />
                 <p class="notice__text" style="margin-top: 0;">
                   Indispensable sur 2DS / 3DS. Votre console doit être équipée de Luma3DS pour
                   activer le patch sans altérer vos cartouches d'origine.
@@ -107,7 +107,7 @@ const quickLinks = [
                 <span class="kicker">Émulateur</span>
               </div>
               <div class="panel__body">
-                <img class="panel-spirit" src="/assets/pages/tutorial/azahar-logo.svg" alt="" width="72" height="72" loading="lazy" decoding="async" />
+                <img class="panel-picto" src="/assets/pages/tutorial/azahar-logo.svg" alt="" width="72" height="72" loading="lazy" decoding="async" />
                 <p class="notice__text" style="margin-top: 0;">
                   Logiciels recommandés pour faire tourner le jeu sur votre ordinateur ou smartphone
                   avec de meilleurs graphismes.
@@ -307,12 +307,15 @@ const quickLinks = [
 
         <div class="portal-block">
           <Banner
-            image={bannerArt.download}
+            image={galaxy.epDuelShot}
             alt=""
             kicker={`Patch v${patchVersion}`}
             title="Télécharger le patch"
             text="L'archive .zip utilisée dans ce guide, pour Supernova et Big Bang."
             href="/telechargement"
+            tone="supernova"
+            emblem={galaxy.ui.logoSupernovaIngame}
+            emblemAlt="Logo Supernova tel qu’affiché par le jeu"
           />
         </div>
 

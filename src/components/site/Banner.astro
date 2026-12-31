@@ -1,12 +1,14 @@
 ---
 /**
- * Bannière du portail : visuel composée en fond, texte à gauche sur voile
- * d'encre, chevron à droite. Elle porte vers une page du site ou une ancre.
+ * Bannière du portail : un visuel du jeu en fond (capture de chapitre, ciel
+ * de planète, matière hexagonale), le texte à gauche sur un voile d'encre
+ * spatiale, un emblème ou une planète du jeu à droite, un chevron. Elle porte
+ * vers une page du site, une ancre ou un téléchargement.
  */
 import Icon from './Icon.astro';
 
 interface Props {
-  /** Visuel de fond (bannière composée). */
+  /** Visuel de fond (asset du jeu ou capture). */
   image: string;
   alt?: string;
   /** Petit libellé au-dessus du titre. */
@@ -18,12 +20,37 @@ interface Props {
   badge?: string;
   /** Largeur : pleine (bannière empilée), moitié ou tiers (grilles du portail). */
   size?: 'full' | 'half' | 'third';
+  /** Ton de la bannière : bleu Big Bang (par défaut) ou magenta Supernova. */
+  tone?: 'bigbang' | 'supernova';
+  /** Emblème ou planète du jeu posé à droite du texte. */
+  emblem?: string;
+  emblemAlt?: string;
+  /** Lien externe : ouverture dans un nouvel onglet. */
+  external?: boolean;
 }
 
-const { image, alt = '', kicker, title, text, href, badge, size = 'full' } = Astro.props;
+const {
+  image,
+  alt = '',
+  kicker,
+  title,
+  text,
+  href,
+  badge,
+  size = 'full',
+  tone = 'bigbang',
+  emblem,
+  emblemAlt = '',
+  external = false,
+} = Astro.props;
 ---
 
-<a class:list={['banner', `banner--${size}`]} href={href}>
+<a
+  class:list={['banner', `banner--${size}`, tone === 'supernova' && 'banner--supernova']}
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+>
   <span class="banner__media">
     <img src={image} alt={alt} loading="lazy" decoding="async" />
   </span>
@@ -32,9 +59,10 @@ const { image, alt = '', kicker, title, text, href, badge, size = 'full' } = Ast
     <span class="banner__title display">{title}</span>
     {text && <span class="banner__text">{text}</span>}
   </span>
+  {emblem && <img class="banner__emblem" src={emblem} alt={emblemAlt} width="68" height="68" loading="lazy" decoding="async" />}
   {badge && <span class="banner__badge badge">{badge}</span>}
   <span class="banner__go" aria-hidden="true">
-    <Icon name="chevron" />
+    <Icon name={external ? 'external' : 'chevron'} />
     <span class="sr-only">{title}</span>
   </span>
 </a>

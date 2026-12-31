@@ -1,17 +1,20 @@
 ---
-import { spiritUrl, spiritAlt } from '@/data/spirits';
+import { galaxy } from '@/data/galaxy';
 
-/** État vide des sections encore sans contenu : encadré et illustration d'Esprit. */
+/**
+ * État vide : « signal perdu ». Ciel étoilé et planète morcelée de la Galaxie
+ * perdue (décors du jeu), encadré sombre, texte clair, actions. Plus
+ * d'illustration d'Esprit ici : l'espace du jeu porte la scène.
+ */
 interface Props {
   label: string;
   title: string;
   text: string;
-  spirit: number;
   /** Variante « erreur » : le titre porte un grand code. */
   code?: string;
 }
 
-const { label, title, text, spirit, code } = Astro.props;
+const { label, title, text, code } = Astro.props;
 ---
 
 <div class="empty-state">
@@ -24,5 +27,13 @@ const { label, title, text, spirit, code } = Astro.props;
       <slot />
     </div>
   </div>
-  <img class="empty-state__art" src={spiritUrl(spirit)} alt={spiritAlt} width="512" height="512" loading="lazy" decoding="async" />
+  <img
+    class="empty-state__art"
+    src={galaxy.lostPlanet}
+    alt="Planète morcelée de la Galaxie perdue, décor du jeu"
+    width="640"
+    height="640"
+    loading="lazy"
+    decoding="async"
+  />
 </div>
