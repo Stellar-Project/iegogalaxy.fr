@@ -44,15 +44,15 @@ export interface EtatTraduction {
 
 export const avancement: EtatTraduction = {
   mesureeLe: '31 décembre 2026',
-  pourcentage: 10.1,
-  traduites: 2251,
-  aTraduire: 22359,
+  pourcentage: 11.0,
+  traduites: 2616,
+  aTraduire: 23711,
   exclues: 215,
   domaines: [
-    { nom: 'Histoire — cinématiques', traduites: 185, aTraduire: 339 },
-    { nom: 'Menus et textes système', traduites: 575, aTraduire: 4235 },
-    { nom: 'Dialogues des personnages', traduites: 1362, aTraduire: 16110 },
-    { nom: 'Histoire — scénarios', traduites: 129, aTraduire: 1675 },
+    { nom: 'Histoire — cinématiques', traduites: 191, aTraduire: 362 },
+    { nom: 'Menus et textes système', traduites: 868, aTraduire: 4947 },
+    { nom: 'Dialogues des personnages', traduites: 1401, aTraduire: 16567 },
+    { nom: 'Histoire — scénarios', traduites: 156, aTraduire: 1835 },
   ],
   images: {
     total: 9989,
