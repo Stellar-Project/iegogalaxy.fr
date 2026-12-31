@@ -1,42 +1,35 @@
 /**
- * Avancement réel de la traduction, mesuré sur les fichiers du jeu.
+ * Avancement de la traduction française, mesuré sur les fichiers du jeu.
  *
- * Méthode : le patch français est construit à partir du patch anglais, qui est
- * lui-même une traduction complète du jeu. On extrait les chaînes de texte des
- * deux patchs, on les classe par langue (française, anglaise, japonaise), et on
- * rapporte le travail fait en français à ce que l'anglais a traduit.
+ * Méthode : les archives du patch sont ouvertes, toutes les chaînes de texte en
+ * sont extraites et classées par langue. Le pourcentage rapporte ce qui est
+ * traduit en français à l'ensemble du texte à traduire.
  *
- * Ces chiffres sont mesurés, pas estimés. Le script qui les produit est
- * `avancement-reel.py` dans l'espace d'outillage du patch.
+ * Sont exclus du calcul les textes qui ne doivent pas être traduits : textes
+ * provisoires laissés par les développeurs, descriptions internes des équipes.
  *
- * Dernière mesure : 31 décembre 2026, sur la ROM patchée en anglais (Big Bang,
- * 22 novembre 2020) et le patch français courant.
+ * Ces chiffres sont mesurés, pas estimés. Dernière mesure : 31 décembre 2026.
  */
 
 export interface DomaineAvancement {
   /** Nom du domaine, tel qu'affiché. */
   nom: string;
-  /** Phrases traduites par le patch anglais (référence). */
-  anglais: number;
   /** Phrases traduites en français. */
-  francais: number;
+  traduites: number;
+  /** Phrases à traduire dans ce domaine. */
+  aTraduire: number;
 }
 
 export interface EtatTraduction {
   /** Date de la mesure, affichée telle quelle. */
   mesureeLe: string;
-  /** Part du travail de l'anglais accomplie en français, en pourcentage. */
-  partAnglais: number;
-  /** Répartition des phrases du patch français, en pourcentages. */
-  repartition: { francaises: number; anglaises: number; japonaises: number };
+  /** Part du texte du jeu traduite en français, en pourcentage. */
+  pourcentage: number;
   /** Totaux bruts. */
-  totaux: {
-    phrasesFrancaises: number;
-    phrasesAnglaises: number;
-    phrasesJaponaises: number;
-    totalPhrases: number;
-    traduitesParAnglais: number;
-  };
+  traduites: number;
+  aTraduire: number;
+  /** Phrases écartées du calcul car elles ne doivent pas être traduites. */
+  exclues: number;
   /** Détail par domaine. */
   domaines: DomaineAvancement[];
   /** Images à texte incrusté. */
@@ -51,20 +44,15 @@ export interface EtatTraduction {
 
 export const avancement: EtatTraduction = {
   mesureeLe: '31 décembre 2026',
-  partAnglais: 31.1,
-  repartition: { francaises: 10.0, anglaises: 27.9, japonaises: 62.2 },
-  totaux: {
-    phrasesFrancaises: 2251,
-    phrasesAnglaises: 6291,
-    phrasesJaponaises: 14032,
-    totalPhrases: 22574,
-    traduitesParAnglais: 7248,
-  },
+  pourcentage: 10.1,
+  traduites: 2251,
+  aTraduire: 22359,
+  exclues: 215,
   domaines: [
-    { nom: 'Histoire — cinématiques', anglais: 306, francais: 185 },
-    { nom: 'Dialogues des personnages', anglais: 2851, francais: 1362 },
-    { nom: 'Menus et textes système', anglais: 3084, francais: 575 },
-    { nom: 'Histoire — scénarios', anglais: 1007, francais: 129 },
+    { nom: 'Histoire — cinématiques', traduites: 185, aTraduire: 339 },
+    { nom: 'Menus et textes système', traduites: 575, aTraduire: 4235 },
+    { nom: 'Dialogues des personnages', traduites: 1362, aTraduire: 16110 },
+    { nom: 'Histoire — scénarios', traduites: 129, aTraduire: 1675 },
   ],
   images: {
     total: 9989,
@@ -72,5 +60,5 @@ export const avancement: EtatTraduction = {
     traduites: 707,
   },
   methode:
-    'Les chiffres sont mesurés sur les fichiers du jeu : les chaînes de texte du patch français et du patch anglais sont extraites puis classées par langue. Le pourcentage rapporte ce que le français a traduit à ce que l’anglais a traduit.',
+    'Les archives du patch sont ouvertes et toutes leurs chaînes de texte sont extraites puis classées par langue. Sont écartés du calcul les textes qui ne doivent pas être traduits : textes provisoires laissés par les développeurs et descriptions internes des équipes.',
 };
