@@ -1,11 +1,9 @@
 /**
  * Visuels dérivés des assets d'origine, préparés pour la mise en page
  * « portail » : logos recadrés, captures recadrées sur l'écran supérieur.
- * Les fichiers d'origine restent en place dans `public/assets/` ; les
- * fichiers dérivés sont produits par `scripts/build-art.mjs`
- * (`node scripts/build-art.mjs`). Les assets extraits des archives du jeu
- * (ciels, planètes, emblèmes, morceaux de menu) sont décrits dans
- * `src/data/galaxy.ts`.
+ * Les fichiers d'origine restent en place dans `public/assets/`. Les assets
+ * extraits des archives du jeu (ciels, planètes, emblèmes, morceaux de menu)
+ * sont décrits dans `src/data/galaxy.ts`.
  */
 
 const ART = '/assets/global/art';

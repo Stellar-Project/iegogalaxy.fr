@@ -75,27 +75,15 @@ Ils sont lus automatiquement : la version du site vient de `package.json`, et la
 
 ## Publier
 
-Deux scripts dans `scripts/` font le travail de bout en bout. Tous deux lisent leur cible dans la variable d'environnement `IEGO_SSH`, ou dans un fichier `.env` à la racine du projet (non versionné).
-
-**Sortir une nouvelle version du patch**
+Le site se construit et se publie avec les commandes npm habituelles :
 
 ```sh
-node scripts/release-patch.mjs 2.0 patch_supernova.zip patch_bigbang.zip \
-  --notes "Chapitre 1 retraduit et 99 % des images terminées."
+npm run build      # génère le site statique dans dist/
+npm run preview    # sert dist/ pour vérifier le résultat
 ```
 
-Calcule les empreintes SHA256, téléverse les archives dans le dossier de la version, génère `manifest.json` et `sha256sums.txt`, fait pointer `latest/` sur la nouvelle version par liens durs, met à jour `versions.json` lu par les patchers — en conservant l'historique et des URLs propres à chaque version — puis ajoute l'entrée correspondante dans `src/data/patches.ts`.
-
-Options : `--date "28 Juin 2024"`, `--dry-run` (affiche les manifestes qui seraient publiés, sans rien modifier), `--skip-site`.
-
-**Mettre le site en ligne**
-
-```sh
-scripts/deploy-site.sh            # build + déploiement + vérifications
-scripts/deploy-site.sh --dry-run  # simulation
-```
-
-Les fichiers sont remplacés un par un, puis les fichiers devenus inutiles sont supprimés — le site n'est jamais mis à plat. Un garde-fou abandonne l'opération si la comparaison annonce trop de suppressions.
+La publication du patch et la mise en ligne du site passent par des outils
+internes, conservés hors de ce dépôt.
 
 ## Liens utiles
 

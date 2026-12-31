@@ -8,7 +8,7 @@
  * (`data/img/event`) et fonds de planètes (`data/menu/story_*_d.xa`).
  *
  * Les fichiers d'origine restent en place ; les dérivés sont écrits dans
- * `public/assets/galaxy/` par `scripts/build-galaxy-art.sh`.
+ * `public/assets/galaxy/`.
  *
  * Règle : aucun nom n'est inventé. Un emblème est nommé d'après le texte
  * français que le jeu affiche à côté de lui (fiches de chapitre traduites) ;
