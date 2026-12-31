@@ -109,10 +109,10 @@ const quickLinks = [
             {
               teamMembers.map((member) => (
                 <article class="team-card">
-                  {member.discordId && (
+                  {(member.avatarUrl || member.discordId) && (
                     <img
                       class="team-row__avatar"
-                      src={getDiscordAvatarUrl(member.discordId)}
+                      src={member.avatarUrl ?? getDiscordAvatarUrl(member.discordId!)}
                       alt=""
                       loading="lazy"
                       decoding="async"

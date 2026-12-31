@@ -15,6 +15,7 @@ export const teamMembers: TeamMember[] = [
     role: "Chef de Projet",
     category: "lead",
     discordId: "590070698140237826",
+    avatarUrl: "/assets/team/rinzler.png",
     sortOrder: 0,
   },
   {
@@ -23,6 +24,7 @@ export const teamMembers: TeamMember[] = [
     role: "Traduction & Correction",
     category: "trans",
     discordId: "1245424439420780633",
+    avatarUrl: "/assets/team/gwen9p1.png",
     sortOrder: 1,
   },
   {
@@ -35,8 +37,13 @@ export const teamMembers: TeamMember[] = [
   },
 ];
 
+/**
+ * Avatar d'un membre. Les vrais avatars Discord sont hébergés localement dans
+ * `public/assets/team/` ; à défaut on retombe sur l'avatar par défaut de Discord,
+ * choisi de façon stable à partir de l'identifiant.
+ */
 export function getDiscordAvatarUrl(discordId: string): string {
-  return `https://cdn.discordapp.com/embed/avatars/${parseInt(discordId) % 5}.png`;
+  return `/assets/team/default-${parseInt(discordId) % 5}.png`;
 }
 
 export function getTeamByCategory() {
