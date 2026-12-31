@@ -1,0 +1,103 @@
+---
+/**
+ * État d'avancement de la traduction.
+ *
+ * Tous les chiffres viennent de `src/data/avancement.ts`, où ils sont mesurés
+ * sur les fichiers du jeu — aucune valeur saisie à la main n'est inventée.
+ * Le graphisme reprend la « fiche technique » du site : pas de jauge décorative,
+ * des nombres et des lignes.
+ */
+import { avancement } from '@/data/avancement';
+
+const pct = (n: number) => `${n.toFixed(1).replace('.', ',')} %`;
+const nombre = (n: number) => n.toLocaleString('fr-FR');
+---
+
+<section class="portal-block" aria-label="Avancement de la traduction">
+  <h2 class="block-label">
+    <span class="block-label__title">Avancement de la traduction</span>
+    <span class="block-label__aside num">Mesuré le {avancement.mesureeLe}</span>
+  </h2>
+
+  <div class="avancement">
+    <div class="avancement__headline">
+      <p class="avancement__chiffre display">{pct(avancement.partAnglais)}</p>
+      <p class="avancement__legende">
+        du travail accompli par la traduction anglaise est fait en français
+      </p>
+    </div>
+
+    <dl class="spec-sheet avancement__repartition">
+      <div class="spec-sheet__row">
+        <dt class="spec-sheet__label">Traduit en français</dt>
+        <dd class="spec-sheet__value">
+          {pct(avancement.repartition.francaises)}
+          <small>{nombre(avancement.totaux.phrasesFrancaises)} phrases</small>
+        </dd>
+      </div>
+      <div class="spec-sheet__row">
+        <dt class="spec-sheet__label">Encore en anglais</dt>
+        <dd class="spec-sheet__value">
+          {pct(avancement.repartition.anglaises)}
+          <small>{nombre(avancement.totaux.phrasesAnglaises)} phrases</small>
+        </dd>
+      </div>
+      <div class="spec-sheet__row">
+        <dt class="spec-sheet__label">Encore en japonais</dt>
+        <dd class="spec-sheet__value">
+          {pct(avancement.repartition.japonaises)}
+          <small>{nombre(avancement.totaux.phrasesJaponaises)} phrases</small>
+        </dd>
+      </div>
+    </dl>
+
+    <h3 class="avancement__sous-titre">Par domaine, face à la traduction anglaise</h3>
+    <dl class="spec-sheet">
+      {
+        avancement.domaines.map((d) => (
+          <div class="spec-sheet__row">
+            <dt class="spec-sheet__label">{d.nom}</dt>
+            <dd class="spec-sheet__value">
+              {pct(d.anglais ? (100 * d.francais) / d.anglais : 0)}
+              <small>
+                {nombre(d.francais)} phrases traduites sur {nombre(d.anglais)}
+              </small>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <h3 class="avancement__sous-titre">Images du jeu</h3>
+    <dl class="spec-sheet">
+      <div class="spec-sheet__row">
+        <dt class="spec-sheet__label">Images au total</dt>
+        <dd class="spec-sheet__value">
+          {nombre(avancement.images.total)}
+          <small>dans les archives du jeu</small>
+        </dd>
+      </div>
+      <div class="spec-sheet__row">
+        <dt class="spec-sheet__label">Images avec du texte</dt>
+        <dd class="spec-sheet__value">
+          {nombre(avancement.images.avecTexte)}
+          <small>noms de techniques, d’avatars et de personnages</small>
+        </dd>
+      </div>
+      <div class="spec-sheet__row">
+        <dt class="spec-sheet__label">Traduites en français</dt>
+        <dd class="spec-sheet__value">
+          {nombre(avancement.images.traduites)}
+          <small>
+            soit {pct((100 * avancement.images.traduites) / avancement.images.avecTexte)}
+          </small>
+        </dd>
+      </div>
+    </dl>
+
+    <p class="avancement__note">
+      {avancement.methode} Le patch français contient {nombre(avancement.totaux.totalPhrases)} phrases,
+      dont {nombre(avancement.totaux.traduitesParAnglais)} ont été traduites par l’anglais.
+    </p>
+  </div>
+</section>

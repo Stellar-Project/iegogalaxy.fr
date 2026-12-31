@@ -8,16 +8,21 @@ import { teamMembers, getDiscordAvatarUrl } from '@/data/team';
 import { getTimeline } from '@/data/timeline';
 import { getCreditsByCategory } from '@/data/credits';
 import { getLatestPatch } from '@/data/patches';
+import { avancement } from '@/data/avancement';
+import AvancementTraduction from '@/components/site/AvancementTraduction.astro';
 import { galaxy, sectionEmblems } from '@/data/galaxy';
 
 const timelineEvents = getTimeline();
 const creditsByCategory = getCreditsByCategory();
 const latestPatch = getLatestPatch();
 
+const avancementGlobal = avancement.partAnglais.toFixed(1).replace('.', ',');
+const avancementImages = Math.round((100 * avancement.images.traduites) / avancement.images.avecTexte);
+
 const stats = [
-  { label: 'Années de travail', value: '2+' },
-  { label: 'Bénévole & fan-made', value: '100%' },
-  { label: 'Images traduites (version 2.0)', value: '99 %' },
+  { label: 'Du travail anglais fait en français', value: `${avancementGlobal} %` },
+  { label: 'Images à texte traduites', value: `${avancementImages} %` },
+  { label: 'Bénévole & fan-made', value: '100 %' },
 ];
 
 ---
@@ -94,9 +99,11 @@ const stats = [
           </div>
         </section>
 
+        <AvancementTraduction />
+
         <!-- 02 — L'équipe -->
         <section class="portal-block" aria-label="L'équipe active">
-          <SectionHead num="02" title="L'équipe active" desc="Les membres qui font vivre le projet au quotidien." />
+          <SectionHead num="03" title="L'équipe active" desc="Les membres qui font vivre le projet au quotidien." />
 
           <div class="team-grid">
             {
@@ -121,7 +128,7 @@ const stats = [
 
         <!-- 03 — Crédits -->
         <section class="portal-block" aria-label="Crédits et remerciements">
-          <SectionHead num="03" title="Crédits & remerciements" desc="Ceux qui ont contribué, de près ou de loin, à rendre ce projet possible." />
+          <SectionHead num="04" title="Crédits & remerciements" desc="Ceux qui ont contribué, de près ou de loin, à rendre ce projet possible." />
 
           <div class="credits-grid">
             {
