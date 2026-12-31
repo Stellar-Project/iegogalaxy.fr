@@ -2,7 +2,6 @@
 import Layout from '@/layouts/Layout.astro';
 import PageHead from '@/components/site/PageHead.astro';
 import Icon from '@/components/site/Icon.astro';
-import QuickLinks from '@/components/site/QuickLinks.astro';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { sectionEmblems } from '@/data/galaxy';
 
@@ -23,11 +22,6 @@ const { game } = Astro.props;
 const { Content } = await render(game);
 const hasDownload = Boolean(game.data.downloadUrl);
 
-const quickLinks = [
-  { label: 'Jeux & mods', href: '/jeux' },
-  { label: 'Télécharger le patch', href: '/telechargement' },
-  { label: 'Toutes les actualités', href: '/actualites' },
-];
 ---
 
 <Layout title={`${game.data.name} - Jeux & mods Stellar Project`} description={game.data.description}>
@@ -73,7 +67,6 @@ const quickLinks = [
           <a class="backlink" href="/jeux">Retour aux jeux & mods</a>
         </div>
 
-        <QuickLinks links={quickLinks} />
       </div>
     </div>
   </main>

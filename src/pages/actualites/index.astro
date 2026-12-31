@@ -3,7 +3,6 @@ import Layout from '@/layouts/Layout.astro';
 import PageHead from '@/components/site/PageHead.astro';
 import Icon from '@/components/site/Icon.astro';
 import EmptyState from '@/components/site/EmptyState.astro';
-import ClosingBanners from '@/components/site/ClosingBanners.astro';
 import { formatNewsDate, getPublishedPosts, getPostThumb } from '@/data/actualites';
 import { sectionEmblems } from '@/data/galaxy';
 
@@ -79,6 +78,5 @@ const newestIsRecent = posts[0] ? Date.now() - posts[0].data.date.valueOf() < 45
       </div>
     </section>
 
-    <ClosingBanners />
   </main>
 </Layout>

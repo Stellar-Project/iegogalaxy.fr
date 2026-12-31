@@ -1,0 +1,45 @@
+---
+/**
+ * Liens vers les réseaux du projet, en logos SVG monochromes.
+ *
+ * Le libellé reste dans le DOM (masqué visuellement) : l'icône seule ne parle
+ * pas à un lecteur d'écran, et l'infobulle native `title` donne le nom au survol.
+ */
+import Icon from './Icon.astro';
+import { siteConfig } from '@/data/site-config';
+
+interface Props {
+  /** Variante compacte pour l'en-tête. */
+  compact?: boolean;
+  class?: string;
+}
+
+const { compact = false, class: className } = Astro.props;
+
+const reseaux = [
+  { nom: 'Discord', icone: 'discord', href: siteConfig.social.discord },
+  { nom: 'X (Twitter)', icone: 'x', href: siteConfig.social.twitter },
+  { nom: 'YouTube', icone: 'youtube', href: siteConfig.social.youtube },
+  { nom: 'Flux RSS', icone: 'rss', href: siteConfig.social.rss },
+].filter((r) => Boolean(r.href));
+---
+
+<ul class:list={['social-links', compact && 'social-links--compact', className]}>
+  {
+    reseaux.map((reseau) => (
+      <li>
+        <a
+          class="social-links__link"
+          href={reseau.href}
+          target={reseau.href?.startsWith('http') ? '_blank' : undefined}
+          rel={reseau.href?.startsWith('http') ? 'noopener noreferrer' : undefined}
+          title={reseau.nom}
+          aria-label={reseau.nom}
+        >
+          <Icon name={reseau.icone as 'discord' | 'x' | 'youtube' | 'rss'} />
+          <span class="sr-only">{reseau.nom}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

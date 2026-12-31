@@ -2,14 +2,8 @@
 import Layout from '@/layouts/Layout.astro';
 import PageHead from '@/components/site/PageHead.astro';
 import EmptyState from '@/components/site/EmptyState.astro';
-import QuickLinks from '@/components/site/QuickLinks.astro';
 import { sectionEmblems } from '@/data/galaxy';
 
-const quickLinks = [
-  { label: 'Télécharger le patch', href: '/telechargement' },
-  { label: "Tutoriel d'installation", href: '/tutoriel' },
-  { label: 'Plan du site', href: '/plan-du-site' },
-];
 ---
 
 <Layout title="Page introuvable - Stellar Project" description="La page demandée est introuvable.">
@@ -17,7 +11,7 @@ const quickLinks = [
     <PageHead
       crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Erreur 404' }]}
       title="Page introuvable"
-      desc="La page que tu recherches semble s'être égarée sur le terrain. L'URL est peut-être incorrecte ou la page a été déplacée."
+      desc="L'URL est peut-être incorrecte, ou la page a été déplacée ou supprimée."
       emblem={sectionEmblems.zigzag}
     />
 
@@ -33,7 +27,6 @@ const quickLinks = [
           <a class="btn btn-outline" href="/">Retour à l'accueil</a>
         </EmptyState>
 
-        <QuickLinks links={quickLinks} />
       </div>
     </div>
   </main>

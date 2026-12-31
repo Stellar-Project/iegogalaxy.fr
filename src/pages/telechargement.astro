@@ -2,7 +2,6 @@
 import Layout from '@/layouts/Layout.astro';
 import PageHead from '@/components/site/PageHead.astro';
 import SectionHead from '@/components/site/SectionHead.astro';
-import ClosingBanners from '@/components/site/ClosingBanners.astro';
 
 import { getLatestPatch, getAllPatches } from '@/data/patches';
 import { art } from '@/data/media';
@@ -55,7 +54,7 @@ const platforms = [
     <PageHead
       crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Téléchargement' }]}
       title="Téléchargement"
-      desc="Redécouvrez Inazuma Eleven GO Galaxy en français. Choisissez votre version : Supernova ou Big Bang."
+      desc="Téléchargez le patch de traduction française : Supernova ou Big Bang, au format .zip."
       meta={[`Version actuelle v${version}`, `Publié le ${releaseDate}`, `Taille ${patchSize}`]}
       emblem={sectionEmblems.download}
     />
@@ -191,7 +190,6 @@ const platforms = [
       </div>
     </div>
 
-    <ClosingBanners />
   </main>
 </Layout>
 

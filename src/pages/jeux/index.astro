@@ -4,8 +4,6 @@ import PageHead from '@/components/site/PageHead.astro';
 import SectionHead from '@/components/site/SectionHead.astro';
 import Icon from '@/components/site/Icon.astro';
 import EmptyState from '@/components/site/EmptyState.astro';
-import QuickLinks from '@/components/site/QuickLinks.astro';
-import ClosingBanners from '@/components/site/ClosingBanners.astro';
 import { getCollection } from 'astro:content';
 import { sectionEmblems } from '@/data/galaxy';
 
@@ -13,11 +11,6 @@ const games = (await getCollection('games', ({ data }) => data.published)).sort(
   (a, b) => a.data.sortOrder - b.data.sortOrder
 );
 
-const quickLinks = [
-  { label: 'Télécharger le patch', href: '/telechargement' },
-  { label: 'Toutes les actualités', href: '/actualites' },
-  { label: 'Wiki & outils', href: '/wiki' },
-];
 ---
 
 <Layout
@@ -63,10 +56,8 @@ const quickLinks = [
           )
         }
 
-        <QuickLinks links={quickLinks} />
       </div>
     </div>
 
-    <ClosingBanners />
   </main>
 </Layout>

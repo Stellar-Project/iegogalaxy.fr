@@ -2,14 +2,8 @@
 import Layout from '@/layouts/Layout.astro';
 import PageHead from '@/components/site/PageHead.astro';
 import SectionHead from '@/components/site/SectionHead.astro';
-import QuickLinks from '@/components/site/QuickLinks.astro';
 import { sectionEmblems } from '@/data/galaxy';
 
-const quickLinks = [
-  { label: 'Accueil', href: '/' },
-  { label: 'Plan du site', href: '/plan-du-site' },
-  { label: 'À propos', href: '/apropos' },
-];
 ---
 
 <Layout
@@ -177,7 +171,6 @@ const quickLinks = [
           </div>
         </section>
 
-        <QuickLinks links={quickLinks} />
       </div>
     </div>
   </main>

@@ -1,7 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import PageHead from '../../components/site/PageHead.astro';
-import QuickLink from '../../components/site/QuickLink.astro';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { formatLongDate, formatNewsDate, getPostThumb, getPublishedPosts } from '../../data/actualites';
 import { galaxy } from '../../data/galaxy';
@@ -89,16 +88,6 @@ const thumb = getPostThumb(post);
               </div>
             )
           }
-
-          <div>
-            <h2 class="article-aside__title">Liens rapides</h2>
-            <div class="quick-grid">
-              <QuickLink label="Télécharger le patch" href="/telechargement" />
-              <QuickLink label="Tutoriel d'installation" href="/tutoriel" />
-              <QuickLink label="Foire aux questions" href="/faq" />
-              <QuickLink label="Flux RSS" href="/rss.xml" />
-            </div>
-          </div>
 
           <img
             class="article-aside__deco"

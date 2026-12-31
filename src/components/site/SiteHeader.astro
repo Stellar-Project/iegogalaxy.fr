@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import SocialLinks from './SocialLinks.astro';
 import { siteConfig } from '@/data/site-config';
 import { galaxy } from '@/data/galaxy';
 
@@ -24,13 +25,6 @@ function isActive(href: string): boolean {
   if (href === '/') return currentPath === '/';
   return currentPath === href || currentPath.startsWith(`${href}/`);
 }
-
-const social = [
-  { label: 'Discord', href: siteConfig.social.discord },
-  { label: 'X', href: siteConfig.social.twitter },
-  { label: 'YouTube', href: siteConfig.social.youtube },
-  { label: 'Flux RSS', href: siteConfig.social.rss },
-].filter((item): item is { label: string; href: string } => Boolean(item.href));
 ---
 
 <!-- 1. Bandeau d'en-tête : logo à gauche, liens secondaires à droite -->
@@ -43,18 +37,7 @@ const social = [
     </a>
 
     <nav class="topbar__links" aria-label="Liens du projet">
-      {
-        social.map((item) => (
-          <a
-            class="topbar__link"
-            href={item.href}
-            target={item.href.startsWith('http') ? '_blank' : undefined}
-            rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-          >
-            {item.label}
-          </a>
-        ))
-      }
+      <SocialLinks compact />
     </nav>
 
     <div class="theme-switch" role="group" aria-label="Thème du site">
@@ -126,17 +109,7 @@ const social = [
 
       <div class="mobile-nav__social">
         <nav aria-label="Liens du projet">
-          {
-            social.map((item) => (
-              <a
-                href={item.href}
-                target={item.href.startsWith('http') ? '_blank' : undefined}
-                rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-              >
-                {item.label}
-              </a>
-            ))
-          }
+          <SocialLinks />
         </nav>
         <div class="theme-switch" role="group" aria-label="Thème du site">
           <button type="button" class="theme-switch__btn" data-theme-set="light" aria-pressed="true" aria-label="Thème clair" title="Thème clair">

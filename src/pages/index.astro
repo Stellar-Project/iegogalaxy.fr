@@ -4,7 +4,6 @@ import Icon from '@/components/site/Icon.astro';
 import Banner from '@/components/site/Banner.astro';
 import Immersive from '@/components/site/Immersive.astro';
 import NewsCarousel from '@/components/site/NewsCarousel.astro';
-import QuickLink from '@/components/site/QuickLink.astro';
 
 import { getLatestPatch } from '@/data/patches';
 import { art, gameLogoAlt, screenshotsArt } from '@/data/media';
@@ -65,21 +64,6 @@ const shots = [
 
 // Visages de personnages extraits des archives du jeu : aucun nom n'est attribué.
 const castFaces = [galaxy.faces.a, galaxy.faces.b, galaxy.faces.c, galaxy.faces.d, galaxy.faces.e, galaxy.faces.f, galaxy.faces.g, galaxy.faces.h];
-
-const quickRow = [
-  { label: "Tutoriel d'installation", href: '/tutoriel' },
-  { label: 'Toutes les actualités', href: '/actualites' },
-  { label: 'Foire aux questions', href: '/faq' },
-  { label: "L'équipe du projet", href: '/apropos' },
-  { label: 'Plan du site', href: '/plan-du-site' },
-  { label: 'Mentions légales', href: '/mentions-legales' },
-];
-
-const socialLinks = [
-  { label: 'Discord', href: siteConfig.social.discord },
-  { label: 'Twitter / X', href: siteConfig.social.twitter },
-  { label: 'YouTube', href: siteConfig.social.youtube },
-].filter((item): item is { label: string; href: string } => Boolean(item.href));
 ---
 
 <Layout>
@@ -104,7 +88,7 @@ const socialLinks = [
           <span aria-hidden="true">·</span>
           Traduction française non officielle
         </p>
-        <p class="hero__hook">Redécouvrez Inazuma Eleven GO Galaxy <em>en&nbsp;français.</em></p>
+        <p class="hero__hook">Supernova et Big Bang, <em>traduits en français.</em></p>
         <div class="hero__actions">
           <a class="btn btn-primary" href="/telechargement">
             Télécharger le patch v{patchVersion}
@@ -121,9 +105,9 @@ const socialLinks = [
       <div class="hero__strap">
         <div class="shell shell--wide hero__strap-inner">
           <div class="hero__strap-text">
-            <p class="hero__strap-title">L'aventure spatiale, enfin sans barrière de langue</p>
+            <p class="hero__strap-title">Patch de traduction française</p>
             <p class="hero__strap-sub">
-              Patch v{patchVersion} — {patchDate} — {patchSize}. Traduit par une équipe de passionnés.
+              Version v{patchVersion} — {patchDate} — {patchSize}. Traduit par une équipe de passionnés.
             </p>
           </div>
           <ul class="platforms" aria-label="Plateformes compatibles">
@@ -438,21 +422,9 @@ const socialLinks = [
       </Immersive>
     </div>
 
-    <!-- 8. Liens rapides, puis 9. tableau d'informations -->
-    <section class="portal" aria-label="Liens rapides et informations">
+    <!-- 8. Fiche d'informations -->
+    <section class="portal" aria-label="Informations sur le projet">
       <div class="shell shell--portal">
-        <div class="portal-block">
-          <h2 class="block-label">
-            <span class="block-label__title">Liens rapides</span>
-          </h2>
-          <div class="quick-grid">
-            {quickRow.map((link) => <QuickLink label={link.label} href={link.href} external={link.external} />)}
-          </div>
-          <div class="quick-grid quick-grid--social">
-            {socialLinks.map((link) => <QuickLink label={link.label} href={link.href} external layout="compact" />)}
-          </div>
-        </div>
-
         <div class="portal-block">
           <h2 class="block-label">
             <span class="block-label__title">Informations sur le projet</span>

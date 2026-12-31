@@ -2,7 +2,6 @@
 import Layout from '@/layouts/Layout.astro';
 import PageHead from '@/components/site/PageHead.astro';
 import Icon from '@/components/site/Icon.astro';
-import QuickLink from '@/components/site/QuickLink.astro';
 import { sectionEmblems } from '@/data/galaxy';
 
 const sections = [
@@ -98,17 +97,6 @@ const sections = [
             </section>
           ))
         }
-
-        <div class="portal-block">
-          <h2 class="block-label">
-            <span class="block-label__title">Accès rapides</span>
-          </h2>
-          <div class="quick-grid">
-            <QuickLink label="Accueil" href="/" />
-            <QuickLink label="Télécharger le patch" href="/telechargement" />
-            <QuickLink label="Toutes les actualités" href="/actualites" />
-          </div>
-        </div>
       </div>
     </div>
   </main>

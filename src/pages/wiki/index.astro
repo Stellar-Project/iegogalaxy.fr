@@ -5,8 +5,6 @@ import SectionHead from '@/components/site/SectionHead.astro';
 import Icon from '@/components/site/Icon.astro';
 import Banner from '@/components/site/Banner.astro';
 import EmptyState from '@/components/site/EmptyState.astro';
-import QuickLinks from '@/components/site/QuickLinks.astro';
-import ClosingBanners from '@/components/site/ClosingBanners.astro';
 import { getCollection } from 'astro:content';
 import { getAllTools } from '@/data/wiki-tools';
 import { galaxy, sectionEmblems } from '@/data/galaxy';
@@ -15,11 +13,6 @@ const tools = getAllTools();
 const wikiPages = await getCollection('wiki', ({ data }) => data.published);
 const isEmpty = tools.length === 0 && wikiPages.length === 0;
 
-const quickLinks = [
-  { label: 'Foire aux questions', href: '/faq' },
-  { label: 'Tutoriel d’installation', href: '/tutoriel' },
-  { label: 'Jeux & mods', href: '/jeux' },
-];
 ---
 
 <Layout
@@ -96,10 +89,8 @@ const quickLinks = [
           />
         </div>
 
-        <QuickLinks links={quickLinks} />
       </div>
     </div>
 
-    <ClosingBanners />
   </main>
 </Layout>

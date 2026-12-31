@@ -3,8 +3,6 @@ import Layout from '@/layouts/Layout.astro';
 import PageHead from '@/components/site/PageHead.astro';
 import Icon from '@/components/site/Icon.astro';
 import EmptyState from '@/components/site/EmptyState.astro';
-import QuickLinks from '@/components/site/QuickLinks.astro';
-import ClosingBanners from '@/components/site/ClosingBanners.astro';
 import { getFaqByCategory, getPublishedFaq } from '@/data/faq';
 import { sectionEmblems } from '@/data/galaxy';
 
@@ -12,11 +10,6 @@ const grouped = getFaqByCategory();
 const categories = Object.keys(grouped);
 const items = getPublishedFaq();
 
-const quickLinks = [
-  { label: 'Tutoriel d’installation', href: '/tutoriel' },
-  { label: 'Télécharger le patch', href: '/telechargement' },
-  { label: 'Toutes les actualités', href: '/actualites' },
-];
 ---
 
 <Layout
@@ -27,7 +20,7 @@ const quickLinks = [
     <PageHead
       crumbs={[{ label: 'Accueil', href: '/' }, { label: 'FAQ' }]}
       title="Foire aux questions"
-      desc="Trouvez rapidement des réponses aux interrogations les plus fréquentes concernant l'installation, les compatibilités et l'avancement du patch."
+      desc="Réponses aux questions fréquentes sur l'installation, la compatibilité et l'avancement du patch."
       meta={[`${items.length} questions`]}
       emblem={sectionEmblems.faq}
     />
@@ -77,10 +70,8 @@ const quickLinks = [
           </p>
         </div>
 
-        <QuickLinks links={quickLinks} />
       </div>
     </div>
 
-    <ClosingBanners />
   </main>
 </Layout>

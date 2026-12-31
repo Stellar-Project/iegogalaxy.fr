@@ -1,5 +1,6 @@
 ---
 import packageJson from '../../../package.json';
+import SocialLinks from './SocialLinks.astro';
 import { siteConfig } from '@/data/site-config';
 import { art } from '@/data/media';
 import { namedPlanets } from '@/data/galaxy';
@@ -19,19 +20,6 @@ const navigation = [
   { label: 'Actualités', href: '/actualites' },
   { label: 'À propos', href: '/apropos' },
   { label: 'FAQ', href: '/faq' },
-];
-
-const social = [
-  { label: 'Discord', href: siteConfig.social.discord },
-  { label: 'Twitter / X', href: siteConfig.social.twitter },
-  { label: 'GitHub', href: siteConfig.social.github },
-  { label: 'YouTube', href: siteConfig.social.youtube },
-  { label: 'Flux RSS', href: siteConfig.social.rss },
-].filter((item) => Boolean(item.href));
-
-const informations = [
-  { label: 'Mentions légales', href: '/mentions-legales' },
-  { label: 'Plan du site', href: '/plan-du-site' },
 ];
 ---
 
@@ -55,22 +43,14 @@ const informations = [
   </div>
 
   <div class="shell shell--wide">
-    <nav class="site-footer__quick" aria-label="Accès rapides">
-      {
-        navigation.map((item) => (
-          <a href={item.href}>{item.label}</a>
-        ))
-      }
-    </nav>
-
     <div class="site-footer__grid">
       <div class="site-footer__brand">
         <a href="/" class="site-footer__logo" aria-label="Inazuma Eleven GO Galaxy — accueil">
           <img src={art.logoGame} alt="Inazuma Eleven GO Galaxy — Supernova & Big Bang" loading="lazy" decoding="async" />
         </a>
         <p class="site-footer__lede">
-          Le patch de traduction française pour Inazuma Eleven GO Galaxy. Redécouvrez
-          l'aventure spatiale sur Nintendo 3DS sans barrière de langue.
+          Traduction française non officielle d’Inazuma Eleven GO Galaxy, sur Nintendo 3DS.
+          Projet bénévole et à but non lucratif.
         </p>
       </div>
 
@@ -84,28 +64,13 @@ const informations = [
       <div>
         <h2 class="site-footer__title">Suivre le projet</h2>
         <p class="site-footer__note">
-          Suivez les actualités et les mises à jour du projet sur nos plateformes :
+          Actualités et mises à jour du projet.
         </p>
-        <div class="site-footer__list">
-          {
-            social.map((item) => (
-              <a
-                href={item.href}
-                target={item.href?.startsWith('http') ? '_blank' : undefined}
-                rel={item.href?.startsWith('http') ? 'noopener noreferrer' : undefined}
-              >
-                {item.label}
-              </a>
-            ))
-          }
-        </div>
+        <SocialLinks />
       </div>
 
       <div>
         <h2 class="site-footer__title">Informations</h2>
-        <div class="site-footer__list">
-          {informations.map((item) => <a href={item.href}>{item.label}</a>)}
-        </div>
         <p class="site-footer__versions num">
           Site {websiteVersion} — Patch v{patchVersion}
         </p>
