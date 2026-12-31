@@ -3,11 +3,12 @@
  *
  * Stratégie :
  *  - navigations : réseau d'abord, cache en secours (contenu toujours à jour)
- *  - assets immuables (/_astro/, /assets/) : cache d'abord (fichiers fingerprintés)
+ *  - /_astro/ : cache d'abord (noms avec empreinte)
+ *  - /assets/ : cache servi, puis rafraîchi en arrière-plan
  *  - reste : réseau d'abord, cache en secours
  */
 
-const CACHE = "stellar-v3";
+const CACHE = "stellar-v4";
 
 const PRECACHE = [
   "/",
@@ -74,17 +75,21 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Assets statiques : cache d'abord (fichiers fingerprintés, jamais modifiés).
-  const isImmutable =
-    url.pathname.startsWith("/_astro/") || url.pathname.startsWith("/assets/");
-
-  if (isImmutable) {
+  // Fichiers avec empreinte dans le nom : cache d'abord.
+  if (url.pathname.startsWith("/_astro/")) {
     event.respondWith(
-      caches.match(request).then((cached) => {
-        if (cached) return cached;
-        return fetch(request).then((response) => putInCache(request, response));
-      })
+      caches.match(request).then(
+        (cached) => cached || fetch(request).then((response) => putInCache(request, response))
+      )
     );
+    return;
+  }
+
+  // Images et vidéos au nom fixe : on sert le cache et on le rafraîchit.
+  if (url.pathname.startsWith("/assets/")) {
+    const fresh = fetch(request).then((response) => putInCache(request, response));
+    event.waitUntil(fresh.catch(() => {}));
+    event.respondWith(caches.match(request).then((cached) => cached || fresh));
     return;
   }
 

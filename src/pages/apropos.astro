@@ -3,7 +3,6 @@ import Layout from '@/layouts/Layout.astro';
 import PageHead from '@/components/site/PageHead.astro';
 import SectionHead from '@/components/site/SectionHead.astro';
 import Immersive from '@/components/site/Immersive.astro';
-import QuickLinks from '@/components/site/QuickLinks.astro';
 import ClosingBanners from '@/components/site/ClosingBanners.astro';
 
 import { teamMembers, getDiscordAvatarUrl } from '@/data/team';
@@ -19,14 +18,9 @@ const latestPatch = getLatestPatch();
 const stats = [
   { label: 'Années de travail', value: '2+' },
   { label: 'Bénévole & fan-made', value: '100%' },
-  { label: 'Lignes de texte traduites', value: '15k+' },
+  { label: 'Images traduites (version 2.0)', value: '99 %' },
 ];
 
-const quickLinks = [
-  { label: 'Télécharger le patch', href: '/telechargement' },
-  { label: 'Toutes les actualités', href: '/actualites' },
-  { label: 'Foire aux questions', href: '/faq' },
-];
 ---
 
 <Layout
@@ -154,7 +148,6 @@ const quickLinks = [
           </p>
         </section>
 
-        <QuickLinks links={quickLinks} />
       </div>
     </div>
 

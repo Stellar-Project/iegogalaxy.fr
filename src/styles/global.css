@@ -257,16 +257,13 @@ body {
   overflow-x: clip;
 }
 
-/* Ciel du jeu (data/menu/galaxy_00u.xa) en papier peint : lavé d'étoile en
-   thème clair, tel quel en thème sombre. Le corps des pages reste lisible :
-   le motif n'est qu'à peine perceptible sous le contenu. */
+/* Fond uni en thème clair pour la lisibilité ; ciel du jeu
+   (data/menu/galaxy_00u.xa) en thème sombre. */
 body {
-  background-image: url("/assets/galaxy/starfield-light.webp"),
-    radial-gradient(1200px 700px at 85% -10%, rgb(205 216 245 / 0.5), transparent 70%),
+  background-image: radial-gradient(1200px 700px at 85% -10%, rgb(205 216 245 / 0.5), transparent 70%),
     radial-gradient(900px 600px at -10% 30%, rgb(236 214 238 / 0.3), transparent 70%);
-  background-size: 440px 440px, auto, auto;
-  background-repeat: repeat, no-repeat, no-repeat;
-  background-attachment: scroll, fixed, fixed;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 [data-theme="dark"] body {
   background-image: linear-gradient(rgb(5 10 32 / 0.62), rgb(5 10 32 / 0.62)),
@@ -4460,4 +4457,26 @@ a.tile:hover .tile__go {
   *::after {
     transition-duration: 0.01ms !important;
   }
+}
+
+/* En dessous du menu complet, la barre du haut doublait le nom du site et la
+   bascule de thème, et la grille du pied de page doublait la navigation. */
+@media not all and (min-width: 1024px) {
+  .topbar,
+  .site-footer__quick {
+    display: none;
+  }
+}
+
+/* La Terre passe derrière le texte sur écran étroit : on l'assombrit. */
+@media (max-width: 47.99rem) {
+  .page-hero__band {
+    background-image: linear-gradient(rgb(5 10 38 / 0.78), rgb(5 10 38 / 0.78)),
+      url("/assets/galaxy/pagehead-galaxy.webp");
+  }
+}
+
+.stat-line b {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }

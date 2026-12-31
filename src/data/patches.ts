@@ -19,7 +19,7 @@ export const patches: PatchVersion[] = [
   {
     id: "1.0",
     version: "1.0",
-    date: "28 Juin 2024",
+    date: "28 juin 2024",
     size: "1,08 Go",
     supernovaLink: "https://download.iegogalaxy.fr/latest/patch/patch_supernova_fr.zip",
     bigbangLink: "https://download.iegogalaxy.fr/latest/patch/patch_bigbang_fr.zip",

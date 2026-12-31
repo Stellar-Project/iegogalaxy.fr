@@ -4,7 +4,6 @@ import PageHead from '@/components/site/PageHead.astro';
 import SectionHead from '@/components/site/SectionHead.astro';
 import Banner from '@/components/site/Banner.astro';
 import Icon from '@/components/site/Icon.astro';
-import QuickLinks from '@/components/site/QuickLinks.astro';
 import ClosingBanners from '@/components/site/ClosingBanners.astro';
 
 import { getLatestPatch } from '@/data/patches';
@@ -14,11 +13,6 @@ import { galaxy, sectionEmblems } from '@/data/galaxy';
 const latest = getLatestPatch();
 const patchVersion = latest?.version ?? '?';
 
-const quickLinks = [
-  { label: 'Télécharger le patch', href: '/telechargement' },
-  { label: 'Foire aux questions', href: '/faq' },
-  { label: 'Toutes les actualités', href: '/actualites' },
-];
 ---
 
 <Layout
@@ -319,7 +313,6 @@ const quickLinks = [
           />
         </div>
 
-        <QuickLinks links={quickLinks} />
       </div>
     </div>
 
