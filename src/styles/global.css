@@ -2747,6 +2747,14 @@ a.tile:hover .tile__go {
   margin: 0;
   color: var(--ink-soft);
 }
+.avancement__secondaire {
+  max-width: 56ch;
+  margin: 0 0 clamp(1.25rem, 2.5vw, 2rem);
+  color: var(--ink-soft);
+}
+.avancement__secondaire b {
+  color: var(--supernova-ink);
+}
 .avancement__sous-titre {
   margin: clamp(1.5rem, 3vw, 2.25rem) 0 0.75rem;
   font-family: var(--font-display);
@@ -3526,6 +3534,36 @@ a.tile:hover .tile__go {
   font-size: 1rem;
   letter-spacing: 0.1em;
   color: var(--supernova-ink);
+}
+
+/* Historique des versions : en-tête de version, pastille, bloc de changements. */
+.version-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.5rem;
+  margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+.version-head__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.badge--new {
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--supernova-ink);
+  border-radius: 2px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--supernova-ink);
+}
+.changelog-block {
+  margin-top: 0.5rem;
 }
 
 /* Encadrés & étapes */

@@ -2,13 +2,19 @@
  * Avancement de la traduction française, mesuré sur les fichiers du jeu.
  *
  * Méthode : les archives du patch sont ouvertes, toutes les chaînes de texte en
- * sont extraites et classées par langue. Le pourcentage rapporte ce qui est
- * traduit en français à l'ensemble du texte à traduire.
+ * sont extraites et classées par langue. Deux lectures sont données, parce
+ * qu'elles répondent à deux questions différentes — et qu'elles sont vraies
+ * toutes les deux :
+ *
+ *  1. La part du texte du jeu qui est en français.
+ *  2. La part du travail accompli par la traduction anglaise qui est faite en
+ *     français — deux équipes de traduction comparées l'une à l'autre.
  *
  * Sont exclus du calcul les textes qui ne doivent pas être traduits : textes
  * provisoires laissés par les développeurs, descriptions internes des équipes.
  *
- * Ces chiffres sont mesurés, pas estimés. Dernière mesure : 31 décembre 2026.
+ * Ces chiffres sont mesurés, pas estimés. Dernière mesure : 31 décembre 2026,
+ * sur le patch français courant et la traduction anglaise du Level-10 Team.
  */
 
 export interface DomaineAvancement {
@@ -25,6 +31,8 @@ export interface EtatTraduction {
   mesureeLe: string;
   /** Part du texte du jeu traduite en français, en pourcentage. */
   pourcentage: number;
+  /** Part du travail de la traduction anglaise accomplie en français. */
+  partAnglais: number;
   /** Totaux bruts. */
   traduites: number;
   aTraduire: number;
@@ -45,6 +53,7 @@ export interface EtatTraduction {
 export const avancement: EtatTraduction = {
   mesureeLe: '31 décembre 2026',
   pourcentage: 11.0,
+  partAnglais: 30.6,
   traduites: 2616,
   aTraduire: 23711,
   exclues: 215,

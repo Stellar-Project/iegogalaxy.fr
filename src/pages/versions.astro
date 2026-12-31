@@ -1,0 +1,120 @@
+---
+/**
+ * Historique des versions du patch de traduction.
+ *
+ * Chaque version est déclarée dans `src/data/patches.ts` : son numéro, sa date,
+ * sa taille, ses liens de téléchargement et sa liste de changements. Cette page
+ * les présente toutes, de la plus récente à la plus ancienne, avec leur journal
+ * de modifications complet.
+ */
+import Layout from '@/layouts/Layout.astro';
+import PageHead from '@/components/site/PageHead.astro';
+import SectionHead from '@/components/site/SectionHead.astro';
+import Icon from '@/components/site/Icon.astro';
+
+import { getAllPatches } from '@/data/patches';
+import { sectionEmblems } from '@/data/galaxy';
+
+const patches = getAllPatches();
+const latest = patches.find((p) => p.isLatest);
+---
+
+<Layout
+  title="Historique des versions - Stellar Project"
+  description="Toutes les versions du patch de traduction française d'Inazuma Eleven GO Galaxy, avec le détail des changements de chacune."
+>
+  <main id="contenu" class="flex-1">
+    <PageHead
+      crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Historique des versions' }]}
+      title="Historique des versions"
+      desc="Toutes les versions publiées du patch de traduction, de la plus récente à la plus ancienne, avec le détail de ce que chacune apporte."
+      meta={[`${patches.length} version${patches.length > 1 ? 's' : ''} publiée${patches.length > 1 ? 's' : ''}`]}
+      emblem={sectionEmblems.download}
+    />
+
+    <div class="portal">
+      <div class="shell shell--portal">
+
+        <!-- Résumé -->
+        <section class="portal-block" aria-label="Résumé">
+          <div class="info-grid">
+            <div class="info-card">
+              <span class="info-card__label kicker">Version actuelle</span>
+              <span class="info-card__title display num info-card__title--xl">v{latest?.version ?? '?'}</span>
+            </div>
+            <div class="info-card">
+              <span class="info-card__label kicker">Publiée le</span>
+              <span class="info-card__title display num">{latest?.date ?? '?'}</span>
+            </div>
+            <div class="info-card info-card--accent">
+              <span class="info-card__label kicker">Taille de l’archive</span>
+              <span class="info-card__title display num info-card__title--xl">{latest?.size ?? '?'}</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Liste des versions -->
+        {
+          patches.map((patch, index) => (
+            <section class="portal-block" aria-label={`Version ${patch.version}`}>
+              <SectionHead
+                num={String(index + 1).padStart(2, '0')}
+                title={`Version ${patch.version}`}
+                desc={`${patch.date} — ${patch.size}`}
+              />
+
+              <div class="version-head">
+                {
+                  patch.isLatest && (
+                    <span class="badge badge--new">Version actuelle</span>
+                  )
+                }
+                <div class="version-head__links">
+                  {
+                    patch.supernovaLink && (
+                      <a class="btn btn-primary btn-small" href={patch.supernovaLink} target="_blank" rel="noopener noreferrer">
+                        Télécharger Supernova
+                        <Icon name="external" />
+                      </a>
+                    )
+                  }
+                  {
+                    patch.bigbangLink && (
+                      <a class="btn btn-primary btn-small" href={patch.bigbangLink} target="_blank" rel="noopener noreferrer">
+                        Télécharger Big Bang
+                        <Icon name="external" />
+                      </a>
+                    )
+                  }
+                </div>
+              </div>
+
+              {
+                patch.changelog.length > 0 && (
+                  <div class="changelog-block">
+                    <h3 class="avancement__sous-titre">Changements de la version {patch.version}</h3>
+                    <ol class="changelog">
+                      {patch.changelog.map((ligne) => (
+                        <li class="changelog__item">{ligne}</li>
+                      ))}
+                    </ol>
+                  </div>
+                )
+              }
+            </section>
+          ))
+        }
+
+        <!-- Note -->
+        <section class="portal-block" aria-label="À propos des archives">
+          <p class="legal-note" style="margin-top: 0; padding-top: 0; border-top: 0;">
+            Les archives des versions précédentes restent téléchargeables afin de pouvoir
+            revenir en arrière en cas de problème. Le patch est distribué en deux versions,
+            Supernova et Big Bang, dont le contenu traduit est identique.
+          </p>
+        </section>
+
+      </div>
+    </div>
+  </main>
+</Layout>
