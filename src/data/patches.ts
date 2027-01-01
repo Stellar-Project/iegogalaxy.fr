@@ -29,7 +29,7 @@ export const patches: PatchVersion[] = [
     changelog: [
       "Traduction très largement augmentée : 4 153 phrases en français, contre 959 dans la version 1.0.",
       "2 037 fichiers de l'archive principale mis à jour, dont 284 images.",
-      "Polices et animations de techniques revues.",
+      "Polices du jeu, incrustations de noms de techniques et écran de chargement revus.",
       "Installation inchangée.",
     ],
     isLatest: true,
