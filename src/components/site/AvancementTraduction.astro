@@ -6,11 +6,16 @@
  * sur les fichiers du jeu — aucune valeur saisie à la main n'est inventée.
  * Le graphisme reprend la « fiche technique » du site : pas de jauge décorative,
  * des nombres et des lignes.
+ *
+ * Trois lectures sont données, parce qu'elles répondent à trois questions
+ * différentes. La troisième — le texte réellement affiché en jeu — est celle
+ * qui décrit ce que voit le joueur.
  */
 import { avancement } from '@/data/avancement';
 
 const pct = (n: number) => `${n.toFixed(1).replace('.', ',')} %`;
 const nombre = (n: number) => n.toLocaleString('fr-FR');
+const jeu = avancement.texteEnJeu;
 ---
 
 <section class="portal-block" aria-label="Avancement de la traduction">
@@ -21,15 +26,19 @@ const nombre = (n: number) => n.toLocaleString('fr-FR');
 
   <div class="avancement">
     <div class="avancement__headline">
-      <p class="avancement__chiffre display">{pct(avancement.pourcentage)}</p>
+      <p class="avancement__chiffre display">{pct(jeu.pourcentage)}</p>
       <p class="avancement__legende">
-        du texte du jeu est traduit en français
+        du texte affiché en jeu est traduit en français
       </p>
     </div>
 
     <p class="avancement__secondaire">
-      Soit <b>{pct(avancement.partAnglais)}</b> du travail accompli par la traduction
-      anglaise, qui sert de point de comparaison entre équipes de traduction.
+      Les archives du jeu contiennent aussi du texte qui n'est jamais montré au joueur —
+      des répliques prévues pour des chapitres où la carte n'est pas visitée, par exemple.
+      En ne comptant que les fichiers qui en contiennent,
+      <b>{pct(avancement.pourcentage)}</b> du texte des archives est en français, soit
+      <b>{pct(avancement.partAnglais)}</b> du travail accompli par la traduction anglaise,
+      qui sert de point de comparaison entre équipes de traduction.
     </p>
 
     <dl class="spec-sheet avancement__repartition">
@@ -37,7 +46,7 @@ const nombre = (n: number) => n.toLocaleString('fr-FR');
         <dt class="spec-sheet__label">Phrases traduites</dt>
         <dd class="spec-sheet__value">
           {nombre(avancement.traduites)}
-          <small>sur {nombre(avancement.aTraduire)} à traduire</small>
+          <small>sur {nombre(avancement.aTraduire)} présentes dans les archives</small>
         </dd>
       </div>
       <div class="spec-sheet__row">
@@ -52,6 +61,26 @@ const nombre = (n: number) => n.toLocaleString('fr-FR');
         <dd class="spec-sheet__value">
           {nombre(avancement.exclues)}
           <small>textes provisoires laissés par les développeurs</small>
+        </dd>
+      </div>
+    </dl>
+
+    <h3 class="avancement__sous-titre">Le texte affiché en jeu</h3>
+    <dl class="spec-sheet">
+      <div class="spec-sheet__row">
+        <dt class="spec-sheet__label">Part traduite en français</dt>
+        <dd class="spec-sheet__value">
+          {pct(jeu.pourcentage)}
+          <small>
+            {nombre(jeu.traduites)} phrases traduites sur {nombre(jeu.aTraduire)}
+          </small>
+        </dd>
+      </div>
+      <div class="spec-sheet__row">
+        <dt class="spec-sheet__label">Fichiers retenus</dt>
+        <dd class="spec-sheet__value">
+          {nombre(jeu.fichiersRetenus)}
+          <small>sur {nombre(jeu.fichiersTotal)} fichiers de texte des archives</small>
         </dd>
       </div>
     </dl>

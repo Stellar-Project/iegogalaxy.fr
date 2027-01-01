@@ -16,12 +16,12 @@ const timelineEvents = getTimeline();
 const creditsByCategory = getCreditsByCategory();
 const latestPatch = getLatestPatch();
 
-const avancementGlobal = avancement.pourcentage.toFixed(1).replace('.', ',');
+const avancementGlobal = avancement.texteEnJeu.pourcentage.toFixed(1).replace('.', ',');
 const avancementPartAnglais = avancement.partAnglais.toFixed(1).replace('.', ',');
 const avancementImages = Math.round((100 * avancement.images.traduites) / avancement.images.avecTexte);
 
 const stats = [
-  { label: 'Texte du jeu traduit en français', value: `${avancementGlobal} %` },
+  { label: 'Texte affiché en jeu traduit en français', value: `${avancementGlobal} %` },
   { label: 'Face à la traduction anglaise', value: `${avancementPartAnglais} %` },
   { label: 'Images à texte traduites', value: `${avancementImages} %` },
 ];
