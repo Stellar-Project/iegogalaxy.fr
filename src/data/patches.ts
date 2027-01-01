@@ -5,30 +5,42 @@ export interface PatchVersion {
   size: string;
   supernovaLink?: string;
   bigbangLink?: string;
+  /** Lien vers le patcher Windows, s'il existe. */
   patcherWindowsLink?: string;
+  /** Lien vers le patcher Nintendo 3DS, s'il existe. */
   patcher3DSLink?: string;
-  supernovaRomLink?: string;
-  bigbangRomLink?: string;
-  supernovaRomSize?: string;
-  bigbangRomSize?: string;
+  /** Lien vers le patcher Linux, s'il existe. */
+  patcherLinuxLink?: string;
   changelog: string[];
   isLatest: boolean;
 }
 
 export const patches: PatchVersion[] = [
   {
+    id: "2.0",
+    version: "2.0",
+    date: "1er janvier 2027",
+    size: "1,40 Go",
+    supernovaLink: "https://download.iegogalaxy.fr/v2.0/patch/patch_supernova_fr.zip",
+    bigbangLink: "https://download.iegogalaxy.fr/v2.0/patch/patch_bigbang_fr.zip",
+    // Les patchers Windows, Nintendo 3DS et Linux ne sont pas encore disponibles :
+    // renseigne patcherWindowsLink / patcher3DSLink / patcherLinuxLink quand ils
+    // le seront, la page de téléchargement les affichera automatiquement.
+    changelog: [
+      "Traduction très largement augmentée : 4 153 phrases en français, contre 959 dans la version 1.0.",
+      "2 037 fichiers de l'archive principale mis à jour, dont 284 images.",
+      "Polices et animations de techniques revues.",
+      "Installation inchangée.",
+    ],
+    isLatest: true,
+  },
+  {
     id: "1.0",
     version: "1.0",
-    date: "28 Juin 2024",
+    date: "28 juin 2024",
     size: "1,08 Go",
-    supernovaLink: "https://download.iegogalaxy.fr/latest/patch/patch_supernova_fr.zip",
-    bigbangLink: "https://download.iegogalaxy.fr/latest/patch/patch_bigbang_fr.zip",
-    patcherWindowsLink: "https://github.com/Stellar-Project/IEGOGALAXY_PATCHER_FR",
-    patcher3DSLink: "https://github.com/Stellar-Project/IEGOGALAXY_PATCHER_3DS_FR",
-    supernovaRomLink: "#",
-    bigbangRomLink: "#",
-    supernovaRomSize: "?",
-    bigbangRomSize: "?",
+    supernovaLink: "https://download.iegogalaxy.fr/v1.0/patch/patch_supernova_fr.zip",
+    bigbangLink: "https://download.iegogalaxy.fr/v1.0/patch/patch_bigbang_fr.zip",
     changelog: [
       "Correction du bug de la Gare d'Inazuma où il était impossible de prendre le train.",
       "Correction d'un bug : lorsque vous parlez à Sky sur le terrain, le jeu se fige avec les joueurs animés.",
@@ -37,7 +49,7 @@ export const patches: PatchVersion[] = [
       "Traduction des textes des différents menus du jeu, des bonus, du Multi, et plus.",
       "Traduction des icônes sur les menus du jeu.",
     ],
-    isLatest: true,
+    isLatest: false,
   },
 ];
 

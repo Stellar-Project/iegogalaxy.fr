@@ -1,67 +1,96 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { Navbar } from '@/components/Navbar';
-import { Footer } from '@/components/Footer';
+import PageHead from '@/components/site/PageHead.astro';
+import SectionHead from '@/components/site/SectionHead.astro';
+import Icon from '@/components/site/Icon.astro';
+import Banner from '@/components/site/Banner.astro';
+import EmptyState from '@/components/site/EmptyState.astro';
 import { getCollection } from 'astro:content';
 import { getAllTools } from '@/data/wiki-tools';
-import { WikiClientView, type WikiToolItem } from '@/components/WikiClientView';
-import { ChevronRight } from 'lucide-react';
-
-const currentPath = Astro.url.pathname;
-
-const wikiPages = await getCollection('wiki', ({ data }) => data.published);
+import { galaxy, sectionEmblems } from '@/data/galaxy';
 
 const tools = getAllTools();
-const toolsWithPages: WikiToolItem[] = tools.map(tool => {
-  const pages = wikiPages.filter(p => {
-    const pageTool = p.data.tool || 'Général';
-    return pageTool.toLowerCase() === tool.name.toLowerCase() || tool.id === p.id;
-  });
+const wikiPages = await getCollection('wiki', ({ data }) => data.published);
+const isEmpty = tools.length === 0 && wikiPages.length === 0;
 
-  const firstSlug = pages[0]?.id || tool.link;
-
-  return {
-    id: tool.id,
-    name: tool.name,
-    description: tool.description,
-    imagePath: tool.imagePath,
-    tags: tool.tags || [],
-    firstPageSlug: firstSlug ? (firstSlug.startsWith('http') ? firstSlug : `/wiki/${firstSlug}`) : undefined,
-    pagesCount: pages.length > 0 ? pages.length : (tool.link ? 1 : 0)
-  };
-});
 ---
 
-<Layout title="Wiki & Outils - Stellar Project">
-  <Navbar currentPath={currentPath} client:load />
-  
-  <main class="flex-1">
-    <div class="relative min-h-screen text-foreground bg-background px-4 py-16 sm:py-24">
-      <div class="relative z-10 max-w-6xl mx-auto w-full space-y-8 sm:space-y-10">
-        
-        <div class="text-center space-y-4">
-          <div class="flex items-center justify-center gap-2 text-muted-foreground text-xs sm:text-sm">
-            <a href="/" class="hover:text-primary transition-colors">
-              Accueil
-            </a>
-            <ChevronRight size={14} />
-            <span class="text-primary font-medium">Wiki</span>
-          </div>
+<Layout
+  title="Wiki & outils - Stellar Project"
+  description="Documentation technique et outils utilisés pour la traduction française d'Inazuma Eleven GO Galaxy."
+>
+  <main id="contenu" class="flex-1">
+    <PageHead
+      crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Wiki' }]}
+      title="Wiki & outils"
+      desc="Ressources, guides détaillés et documentation pour le projet de traduction française d'Inazuma Eleven GO Galaxy."
+      emblem={sectionEmblems.wiki}
+    />
 
-          <h1 class="text-4xl sm:text-5xl md:text-6xl font-black text-foreground tracking-tight">
-            Wiki <span class="text-accent">Stellar Project</span>
-          </h1>
-          <p class="text-muted-foreground max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
-            Ressources, guides détaillés et documentation pour le projet de
-            traduction française d'Inazuma Eleven GO Galaxy.
-          </p>
+    <div class="portal">
+      <div class="shell shell--portal">
+        {
+          isEmpty ? (
+            <div class="portal-block">
+              <EmptyState
+                label="Section en préparation"
+                title="Le wiki est en cours de rédaction"
+                text="Cette section regroupera la documentation technique et les outils utilisés pour la traduction du jeu. Le contenu arrive prochainement — merci de votre patience." 
+              >
+                <a class="btn btn-primary btn-small" href="/telechargement">Télécharger le patch</a>
+                <a class="btn btn-outline btn-small" href="/faq">Consulter la FAQ</a>
+              </EmptyState>
+            </div>
+          ) : (
+            <>
+              <section class="portal-block" aria-label="Outils">
+                <SectionHead num="01" title="Outils" desc="Les outils référencés par la documentation du projet." />
+                <div class="info-grid">
+                  {tools.map((tool) => (
+                    <a class="info-card" href={tool.link ?? '#'}>
+                      <span class="info-card__label kicker">Outil</span>
+                      <span class="info-card__title display">{tool.name}</span>
+                      <span class="info-card__text">{tool.description}</span>
+                      <span class="info-card__more">Consulter <Icon name="chevron" /></span>
+                    </a>
+                  ))}
+                </div>
+              </section>
+
+              {wikiPages.length > 0 && (
+                <section class="portal-block" aria-label="Documentation">
+                  <SectionHead num="02" title="Documentation" desc="Les pages détaillées du wiki." />
+                  <div class="info-grid">
+                    {wikiPages.map((page) => (
+                      <a class="info-card" href={`/wiki/${page.id}`}>
+                        <span class="info-card__label kicker">Page du wiki</span>
+                        <span class="info-card__title display">{page.data.title}</span>
+                        {page.data.tool && <span class="info-card__text">{page.data.tool}</span>}
+                        <span class="info-card__more">Ouvrir <Icon name="chevron" /></span>
+                      </a>
+                    ))}
+                  </div>
+                </section>
+              )}
+            </>
+          )
+        }
+
+        <div class="portal-block">
+          <Banner
+            image={galaxy.skyFaram}
+            alt=""
+            kicker="Planètes & équipes adverses"
+            title="La traversée de la galaxie"
+            text="Les chapitres du jeu, de la Terre à Falam Medius, tels que le jeu les présente."
+            href="/#galaxie"
+            emblem={galaxy.planets.fertilia}
+            emblemAlt="Planète verte, vignette du mode Histoire"
+          />
         </div>
-
-        <WikiClientView tools={toolsWithPages} client:load />
 
       </div>
     </div>
-  </main>
 
-  <Footer />
+  </main>
 </Layout>

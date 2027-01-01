@@ -1,18 +1,108 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { Navbar } from '@/components/Navbar';
-import { Footer } from '@/components/Footer';
-import { SiteNavigationClientView } from '@/components/SiteNavigationClientView';
+import PageHead from '@/components/site/PageHead.astro';
+import Icon from '@/components/site/Icon.astro';
+import { sectionEmblems } from '@/data/galaxy';
 
-const currentPath = Astro.url.pathname;
+const sections = [
+  {
+    title: 'Le site',
+    links: [
+      {
+        label: 'Accueil',
+        href: '/',
+        description: 'Présentation du projet, dernières actualités et accès rapide au patch.',
+      },
+      {
+        label: 'À propos',
+        href: '/apropos',
+        description: "L'histoire du projet, l'équipe et les remerciements.",
+      },
+      {
+        label: 'FAQ',
+        href: '/faq',
+        description: 'Réponses aux questions les plus fréquentes sur le patch et son installation.',
+      },
+    ],
+  },
+  {
+    title: 'Traduction & téléchargement',
+    links: [
+      {
+        label: 'Téléchargement',
+        href: '/telechargement',
+        description: 'Récupérer la dernière version du patch de traduction française.',
+      },
+      {
+        label: "Tutoriel d'installation",
+        href: '/tutoriel',
+        description: 'Guide pas à pas pour installer le patch sur Azahar ou une 3DS.',
+      },
+      {
+        label: 'Historique des versions',
+        href: '/versions',
+        description: 'Toutes les versions publiées du patch, avec le détail des changements.',
+      },
+    ],
+  },
+  {
+    title: 'Ressources & communauté',
+    links: [
+      {
+        label: 'Flux RSS',
+        href: '/rss.xml',
+        description: 'Suivre les actualités du projet directement depuis votre lecteur de flux.',
+      },
+    ],
+  },
+  {
+    title: 'Informations légales',
+    links: [
+      {
+        label: 'Mentions légales',
+        href: '/mentions-legales',
+        description: "Droits d'auteur, propriété intellectuelle, hébergement et confidentialité.",
+      },
+    ],
+  },
+];
 ---
 
-<Layout title="Plan du site - Stellar Project">
-  <Navbar currentPath={currentPath} client:load />
-  
-  <main class="flex-1">
-    <SiteNavigationClientView client:load />
-  </main>
+<Layout
+  title="Plan du site - Stellar Project"
+  description="Toutes les pages du site Stellar Project, regroupées par catégorie."
+>
+  <main id="contenu" class="flex-1">
+    <PageHead
+      crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Plan du site' }]}
+      title="Plan du site"
+      desc="Toutes les pages du site Stellar Project, regroupées par catégorie."
+      emblem={sectionEmblems.sitemap}
+    />
 
-  <Footer />
+    <div class="portal">
+      <div class="shell shell--portal">
+        {
+          sections.map((section, index) => (
+            <section class="portal-block sitemap-group" aria-label={section.title}>
+              <h2 class="block-label">
+                <span class="block-label__title">{section.title}</span>
+                <span class="block-label__aside num">{String(index + 1).padStart(2, '0')}</span>
+              </h2>
+              <div class="info-grid">
+                {section.links.map((link) => (
+                  <a class="info-card" href={link.href}>
+                    <span class="info-card__label kicker">Page</span>
+                    <span class="info-card__title display">{link.label}</span>
+                    <span class="info-card__text">{link.description}</span>
+                    <span class="info-card__more">Ouvrir <Icon name="chevron" /></span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </main>
 </Layout>

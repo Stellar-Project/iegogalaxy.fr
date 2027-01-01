@@ -1,28 +1,162 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { Navbar } from '@/components/Navbar';
-import { Footer } from '@/components/Footer';
-import { AboutClientView } from '@/components/AboutClientView';
+import PageHead from '@/components/site/PageHead.astro';
+import SectionHead from '@/components/site/SectionHead.astro';
+import Immersive from '@/components/site/Immersive.astro';
 
-import { teamMembers } from '@/data/team';
+import { teamMembers, getDiscordAvatarUrl } from '@/data/team';
 import { getTimeline } from '@/data/timeline';
-import { credits } from '@/data/credits';
+import { getCreditsByCategory } from '@/data/credits';
+import { getLatestPatch } from '@/data/patches';
+import { avancement } from '@/data/avancement';
+import AvancementTraduction from '@/components/site/AvancementTraduction.astro';
+import { galaxy, sectionEmblems } from '@/data/galaxy';
 
-const currentPath = Astro.url.pathname;
 const timelineEvents = getTimeline();
+const creditsByCategory = getCreditsByCategory();
+const latestPatch = getLatestPatch();
+
+const avancementGlobal = avancement.texteEnJeu.pourcentage.toFixed(1).replace('.', ',');
+const avancementPartAnglais = avancement.partAnglais.toFixed(1).replace('.', ',');
+const avancementImages = Math.round((100 * avancement.images.traduites) / avancement.images.avecTexte);
+
+const stats = [
+  { label: 'Texte affiché en jeu traduit en français', value: `${avancementGlobal} %` },
+  { label: 'Face à la traduction anglaise', value: `${avancementPartAnglais} %` },
+  { label: 'Images à texte traduites', value: `${avancementImages} %` },
+];
+
 ---
 
-<Layout title="À propos - Stellar Project">
-  <Navbar currentPath={currentPath} client:load />
-  
-  <main class="flex-1">
-    <AboutClientView 
-      members={teamMembers} 
-      timelineEvents={timelineEvents} 
-      credits={credits} 
-      client:load 
+<Layout
+  title="À propos - Stellar Project"
+  description="L'histoire du projet de traduction française d'Inazuma Eleven GO Galaxy, son équipe bénévole et ses remerciements."
+>
+  <main id="contenu" class="flex-1">
+    <PageHead
+      crumbs={[{ label: 'Accueil', href: '/' }, { label: 'À propos' }]}
+      title="Stellar Project"
+      desc="Une équipe de passionnés réunis autour d'un but commun : rendre l'expérience Inazuma Eleven GO Galaxy accessible à l'ensemble de la communauté francophone."
+      emblem={sectionEmblems.about}
     />
-  </main>
 
-  <Footer />
+    <div class="portal">
+      <div class="shell shell--portal">
+        <div class="portal-block">
+          <div class="info-grid">
+            {
+              stats.map((stat, index) => (
+                <div class:list={['info-card', index === 1 && 'info-card--accent']}>
+                  <span class="info-card__label kicker">{stat.label}</span>
+                  <span class="info-card__title display num info-card__title--xl">{stat.value}</span>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Histoire du jeu : section immersive, reprise du portail -->
+    <Immersive
+      title="Le jeu"
+      image={galaxy.earthSpace}
+      alt="Planète bleue vue de l’espace, décor des fiches de chapitre du jeu"
+      heading="Un jeu jamais sorti en Europe"
+      paragraphs={[
+        "Level-5 a officiellement sorti Inazuma Eleven GO Galaxy (Supernova & Big Bang) sur Nintendo 3DS au Japon le 5 décembre 2013.",
+        "Alors que la localisation européenne était très attendue par les fans, la sortie a été bloquée suite à un conflit juridique lié à la marque déposée « Galaxy » avec l'entreprise MSC Technologies, aboutissant à l'abandon officiel en 2018.",
+      ]}
+      href="https://inazuma-eleven.fandom.com/fr/wiki/Inazuma_Eleven_GO_Galaxy_(Jeu)"
+      cta="Fiche historique complète"
+      side="left"
+      deco={galaxy.planets.falam}
+      decoAlt="Planète à anneau violet, vignette du mode Histoire"
+      external
+    />
+
+    <div class="portal">
+      <div class="shell shell--portal">
+        <!-- 01 — Notre histoire -->
+        <section class="portal-block" aria-label="Notre histoire">
+          <SectionHead
+            num="01"
+            title="Notre histoire"
+            desc="Les étapes marquantes du projet, de l'analyse des fichiers du jeu à la reprise de la traduction."
+          />
+
+          <div class="timeline">
+            {
+              timelineEvents.map((event) => (
+                <article class="timeline__row">
+                  <span class="timeline__date num">{event.date}</span>
+                  <div>
+                    <h3 class="timeline__title">{event.title}</h3>
+                    <p class="timeline__desc">{event.description}</p>
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </section>
+
+        <AvancementTraduction />
+
+        <!-- 02 — L'équipe -->
+        <section class="portal-block" aria-label="L'équipe active">
+          <SectionHead num="03" title="L'équipe active" desc="Les membres qui font vivre le projet au quotidien." />
+
+          <div class="team-grid">
+            {
+              teamMembers.map((member) => (
+                <article class="team-card">
+                  {(member.avatarUrl || member.discordId) && (
+                    <img
+                      class="team-row__avatar"
+                      src={member.avatarUrl ?? getDiscordAvatarUrl(member.discordId!)}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
+                  <h3 class="team-row__name">{member.name}</h3>
+                  <span class="team-row__role">{member.role}</span>
+                </article>
+              ))
+            }
+          </div>
+        </section>
+
+        <!-- 03 — Crédits -->
+        <section class="portal-block" aria-label="Crédits et remerciements">
+          <SectionHead num="04" title="Crédits & remerciements" desc="Ceux qui ont contribué, de près ou de loin, à rendre ce projet possible." />
+
+          <div class="credits-grid">
+            {
+              Object.entries(creditsByCategory).map(([category, items]) => (
+                <div class="credits-block">
+                  <h3 class="credits-block__title">{category}</h3>
+                  <div class="credits-list">
+                    {items.map((item) => (
+                      <div class="stat-line">
+                        <span>{item.task}</span>
+                        <b>{item.personName}</b>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+
+          <p class="legal-note">
+            Un projet bénévole réalisé par et pour les fans de la franchise.
+            {latestPatch && <span class="num"> Dernier patch publié : v{latestPatch.version}.</span>}
+          </p>
+        </section>
+
+      </div>
+    </div>
+
+  </main>
 </Layout>

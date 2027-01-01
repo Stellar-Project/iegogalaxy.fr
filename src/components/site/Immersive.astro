@@ -1,0 +1,73 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  title: string;
+  /** Visuel de fond, pleine largeur (décor du jeu). */
+  image: string;
+  alt?: string;
+  /** Titre du panneau superposé. */
+  heading: string;
+  paragraphs?: string[];
+  href?: string;
+  cta?: string;
+  /** Lien externe : ouverture dans un nouvel onglet. */
+  external?: boolean;
+  /** Côté du panneau de texte. */
+  side?: 'left' | 'right';
+  /** Élément du jeu posé dans le panneau : emblème d'équipe ou planète. */
+  deco?: string;
+  decoAlt?: string;
+  /** Mise en page : bloc posé dans la colonne du portail (seule variante utilisée). */
+  variant?: 'portal';
+}
+
+const {
+  title,
+  image,
+  alt = '',
+  heading,
+  paragraphs = [],
+  href,
+  cta,
+  external = false,
+  side = 'left',
+  deco,
+  decoAlt = '',
+  variant = 'portal',
+} = Astro.props;
+
+// Le bloc suit la largeur de la colonne du portail, comme les bannières.
+const innerClass = 'immersive__inner shell shell--portal';
+---
+
+<section class:list={['immersive', `immersive--${side}`, `immersive--${variant}`]} aria-label={title}>
+  <img class="immersive__bg" src={image} alt={alt} loading="lazy" decoding="async" />
+  <div class={innerClass}>
+    <h2 class="immersive__title">
+      <span class="immersive__title-in">{title}</span>
+    </h2>
+
+    <div class="immersive__panel">
+      <div class="immersive__panel-body">
+        <h3 class="immersive__heading display">{heading}</h3>
+        {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        <slot />
+        {
+          href && cta && (
+            <a
+              class="btn btn-primary btn-small immersive__cta"
+              href={href}
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noopener noreferrer' : undefined}
+            >
+              {cta}
+              <Icon name="chevron" />
+            </a>
+          )
+        }
+      </div>
+      {deco && <img class="immersive__deco" src={deco} alt={decoAlt} width="84" height="84" loading="lazy" decoding="async" />}
+    </div>
+  </div>
+</section>

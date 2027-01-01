@@ -1,34 +1,82 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { Navbar } from '@/components/Navbar';
-import { Footer } from '@/components/Footer';
-import { BlogClientView, type BlogPostItem } from '@/components/BlogClientView';
-import { getCollection } from 'astro:content';
+import PageHead from '@/components/site/PageHead.astro';
+import Icon from '@/components/site/Icon.astro';
+import EmptyState from '@/components/site/EmptyState.astro';
+import { formatNewsDate, getPublishedPosts, getPostThumb } from '@/data/actualites';
+import { sectionEmblems } from '@/data/galaxy';
 
-const currentPath = Astro.url.pathname;
-
-const rawPosts = (await getCollection('actualites', ({ data }) => data.published))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-
-const posts: BlogPostItem[] = rawPosts.map(post => ({
-  id: post.id,
-  title: post.data.title,
-  category: post.data.category,
-  excerpt: post.data.excerpt,
-  date: new Intl.DateTimeFormat('fr-FR', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric'
-  }).format(post.data.date)
-}));
+const posts = await getPublishedPosts();
+const newestIsRecent = posts[0] ? Date.now() - posts[0].data.date.valueOf() < 45 * 24 * 60 * 60 * 1000 : false;
 ---
 
-<Layout title="Actualités - Stellar Project">
-  <Navbar currentPath={currentPath} client:load />
-  
-  <main class="flex-1">
-    <BlogClientView posts={posts} client:load />
-  </main>
+<Layout
+  title="Actualités - Stellar Project"
+  description="Suivez l'avancement de la traduction française d'Inazuma Eleven GO Galaxy : patchs, traductions et sorties."
+>
+  <main id="contenu" class="flex-1">
+    <PageHead
+      crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Actualités' }]}
+      title="Actualités"
+      desc="Suivez l'avancement des patchs, événements et sorties de la team Stellar Project."
+      emblem={sectionEmblems.news}
+    />
 
-  <Footer />
+    <section class="portal">
+      <div class="shell shell--portal">
+        {
+          posts.length === 0 ? (
+            <EmptyState
+              label="En préparation"
+              title="Aucune actualité publiée pour le moment"
+              text="Les prochaines nouvelles du projet apparaîtront ici. Suivez également le Discord et le flux RSS pour ne rien manquer." 
+            />
+          ) : (
+            <>
+              <div class="portal-block">
+                <h2 class="block-label">
+                  <span class="block-label__title">Toutes les actualités</span>
+                  <span class="block-label__aside num">{posts.length} publications</span>
+                </h2>
+
+                <ul class="news-list">
+                  {posts.map((post, index) => (
+                    <li class="news-list__item">
+                      <a class="news-card" href={`/actualites/${post.id}`}>
+                        <span class="news-card__media">
+                          <img src={getPostThumb(post)} alt="" loading="lazy" decoding="async" />
+                          {index === 0 && newestIsRecent && <span class="news-card__badge badge">Nouveau</span>}
+                        </span>
+                        <span class="news-card__body">
+                          <span class="news-card__meta">
+                            <time class="news-card__date num" datetime={post.data.date.toISOString()}>
+                              {formatNewsDate(post.data.date)}
+                            </time>
+                            <span class="news-card__cat kicker">{post.data.category}</span>
+                          </span>
+                          <span class="news-card__title">
+                            <Icon name="chevron" class="news-card__chev" />
+                            <span>{post.data.title}</span>
+                          </span>
+                          {post.data.excerpt && <span class="news-card__excerpt">{post.data.excerpt}</span>}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="portal-block portal-block--center">
+                <a class="btn" href="/rss.xml">
+                  Suivre le flux RSS
+                  <Icon name="chevron" />
+                </a>
+              </div>
+            </>
+          )
+        }
+      </div>
+    </section>
+
+  </main>
 </Layout>

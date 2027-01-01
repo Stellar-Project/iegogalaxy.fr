@@ -3,6 +3,9 @@ dist/
 # generated types
 .astro/
 
+# design review screenshots
+_design-review/
+
 # dependencies
 node_modules/
 
@@ -22,3 +25,5 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+__pycache__/
+*.pyc

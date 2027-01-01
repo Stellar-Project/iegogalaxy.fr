@@ -1,0 +1,40 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  num?: string;
+  title: string;
+  desc?: string;
+  action?: { label: string; href: string };
+  /** Alignement du titre : à gauche (sections d'une page) ou centré et très grand (portail). */
+  align?: 'left' | 'center';
+}
+
+const { num, title, desc, action, align = 'left' } = Astro.props;
+---
+
+<div class:list={['section-head', `section-head--${align}`]}>
+  <div class="section-head__main">
+    {
+      align === 'center' ? (
+        <h2 class="section-head__title">
+          <span class="section-head__title-in">{title}</span>
+        </h2>
+      ) : (
+        <div class="section-head__left">
+          {num && <span class="section-head__num num">{num}</span>}
+          <h2 class="section-head__title">{title}</h2>
+        </div>
+      )
+    }
+    {desc && <p class="section-head__desc">{desc}</p>}
+  </div>
+  {
+    action && (
+      <a class="btn btn-outline btn-small section-head__action" href={action.href}>
+        {action.label}
+        <Icon name="chevron" />
+      </a>
+    )
+  }
+</div>

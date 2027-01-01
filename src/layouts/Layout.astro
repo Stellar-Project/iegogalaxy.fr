@@ -1,62 +1,113 @@
 ---
 import '../styles/global.css';
+import SiteHeader from '@/components/site/SiteHeader.astro';
+import SiteFooter from '@/components/site/SiteFooter.astro';
 import { siteConfig } from '@/data/site-config';
+import { getLatestPatch } from '@/data/patches';
 
 interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
+  /** Conservé pour compatibilité : l'accueil n'est plus un héros sous un en-tête transparent. */
+  heroMode?: boolean;
 }
 
-const { 
-  title = siteConfig.siteName, 
+const {
+  title = siteConfig.siteName,
   description = siteConfig.siteDescription,
-  ogImage = siteConfig.ogImage 
+  ogImage = siteConfig.ogImage,
 } = Astro.props;
 
 const fullTitle = title === siteConfig.siteName ? title : `${title} | ${siteConfig.siteName}`;
 const canonicalURL = new URL(Astro.url.pathname, siteConfig.siteUrl);
+const patchVersion = getLatestPatch()?.version ?? '?';
 ---
 
 <!doctype html>
-<html lang="fr">
-  <script defer src="https://stats.iegogalaxy.fr/stellar.js" data-website-id="2b22b2ef-0061-423b-ab64-e094c1b81041"></script>
-  <script defer src="https://stats.iegogalaxy.fr/stellar.js" data-website-id="2b22b2ef-0061-423b-ab64-e094c1b81041"></script>
+<html lang="fr" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
-    
-    <!-- PWA Manifest & Theme -->
+
+    <!-- Thème : appliqué avant tout rendu pour éviter tout flash -->
+    <script is:inline>
+      (function () {
+        try {
+          var theme = localStorage.getItem('stellar-theme');
+          if (theme !== 'dark' && theme !== 'light') theme = 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+
+    <!-- Analytics -->
+    <script defer src="https://stats.iegogalaxy.fr/stellar.js" data-website-id="2b22b2ef-0061-423b-ab64-e094c1b81041"></script>
+
+    <!-- PWA Manifest -->
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#020617" />
-    
+    <meta name="theme-color" content="#EEF1F8" />
+
     <!-- SEO -->
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
-    
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     {ogImage && <meta property="og:image" content={new URL(ogImage, siteConfig.siteUrl)} />}
-    
+
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content={canonicalURL} />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     {ogImage && <meta name="twitter:image" content={new URL(ogImage, siteConfig.siteUrl)} />}
-    
-    <!-- Preload fonts -->
-    <link rel="preconnect" href="https://fonts.bunny.net" />
+
+    <!-- Polices auto-hébergées : préchargement des graisses principales -->
+    <link
+      rel="preload"
+      href="/fonts/chakra-petch-700-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/exo2-var-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
   </head>
-  <body class="bg-background text-foreground antialiased selection:bg-primary/30 selection:text-foreground">
-    <div class="min-h-screen flex flex-col relative">
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <SiteHeader currentPath={Astro.url.pathname} />
+
+    <div class="min-h-screen flex flex-col">
       <slot />
     </div>
+
+    <SiteFooter patchVersion={patchVersion} />
+
+    <script>
+      // Service worker : installable hors ligne. Uniquement en production,
+      // pour ne pas perturber le rechargement à chaud en développement.
+      if ("serviceWorker" in navigator && import.meta.env.PROD) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("/sw.js").catch(() => {
+            // Silencieux : la PWA est un confort, jamais un prérequis.
+          });
+        });
+      }
+    </script>
   </body>
 </html>

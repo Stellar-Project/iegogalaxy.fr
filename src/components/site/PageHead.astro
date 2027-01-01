@@ -1,0 +1,64 @@
+---
+/**
+ * En-tête des pages intérieures : bandeau spatial (ciel étoilé et planète
+ * du jeu), fil d'Ariane, titre sur une pastille claire à angle coupé,
+ * description, puces, et un emblème d'équipe du jeu posé à droite.
+ */
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  title: string;
+  desc?: string;
+  crumbs?: Crumb[];
+  meta?: string[];
+  /** Emblème d'équipe du jeu, posé à droite du titre (URL complète). */
+  emblem?: string;
+  emblemAlt?: string;
+}
+
+const { title, desc, crumbs = [], meta = [], emblem, emblemAlt = '' } = Astro.props;
+---
+
+<header class="page-hero">
+  <div class="page-hero__band">
+    <div class="shell shell--wide page-hero__inner">
+      {
+        crumbs.length > 0 && (
+          <nav class="page-hero__crumbs kicker" aria-label="Fil d'Ariane">
+            {crumbs.map((crumb, index) => (
+              <>
+                {index > 0 && (
+                  <span class="sep" aria-hidden="true">
+                    ›
+                  </span>
+                )}
+                {crumb.href ? <a href={crumb.href}>{crumb.label}</a> : <span class="here">{crumb.label}</span>}
+              </>
+            ))}
+          </nav>
+        )
+      }
+      <div class="page-hero__plate">
+        <h1 class="page-hero__title display">{title}</h1>
+      </div>
+      {desc && <p class="page-hero__desc">{desc}</p>}
+      {
+        meta.length > 0 && (
+          <div class="page-hero__meta">
+            {meta.map((item) => (
+              <span class="chip num">{item}</span>
+            ))}
+          </div>
+        )
+      }
+      {
+        emblem && (
+          <img class="page-hero__deco" src={emblem} alt={emblemAlt} width="88" height="88" loading="eager" decoding="async" />
+        )
+      }
+    </div>
+  </div>
+</header>

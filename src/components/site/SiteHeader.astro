@@ -1,0 +1,183 @@
+---
+import Icon from './Icon.astro';
+import SocialLinks from './SocialLinks.astro';
+import { siteConfig } from '@/data/site-config';
+import { galaxy } from '@/data/galaxy';
+
+interface Props {
+  currentPath?: string;
+  /** Conservé pour compatibilité : l'en-tête n'est plus superposé au héros. */
+  overlay?: boolean;
+}
+
+const { currentPath = '/' } = Astro.props;
+
+const navItems = [
+  { label: 'Accueil', href: '/', index: '01' },
+  { label: 'Téléchargement', href: '/telechargement', index: '02' },
+  { label: 'Tutoriel', href: '/tutoriel', index: '03' },
+  { label: 'Actualités', href: '/actualites', index: '04' },
+  { label: 'À propos', href: '/apropos', index: '05' },
+  { label: 'FAQ', href: '/faq', index: '06' },
+];
+
+function isActive(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath === href || currentPath.startsWith(`${href}/`);
+}
+---
+
+<!-- 1. Bandeau d'en-tête : logo à gauche, liens secondaires à droite -->
+<div class="topbar">
+  <div class="shell shell--wide topbar__inner">
+    <a href="/" class="wordmark" aria-label="Stellar Project — accueil">
+      <img class="wordmark__emblem" src={galaxy.ui.sparkle} alt="" width="24" height="32" decoding="async" />
+      <span class="wordmark__name">Stellar Project</span>
+      <span class="wordmark__sub">Traduction française · Inazuma Eleven GO Galaxy</span>
+    </a>
+
+    <nav class="topbar__links" aria-label="Liens du projet">
+      <SocialLinks compact />
+    </nav>
+
+    <div class="theme-switch" role="group" aria-label="Thème du site">
+      <button type="button" class="theme-switch__btn" data-theme-set="light" aria-pressed="true" aria-label="Thème clair" title="Thème clair">
+        <Icon name="sun" class="theme-switch__icon" />
+      </button>
+      <button type="button" class="theme-switch__btn" data-theme-set="dark" aria-pressed="false" aria-label="Thème sombre" title="Thème sombre">
+        <Icon name="moon" class="theme-switch__icon" />
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Navigation principale : texte, fond encre -->
+<header class="site-header" id="site-header">
+  <div class="shell shell--wide site-header__inner">
+    <a href="/" class="site-header__brand" aria-label="Stellar Project — accueil">Stellar Project</a>
+
+    <nav class="site-nav" aria-label="Navigation principale">
+      {
+        navItems.map((item) => (
+          <a
+            href={item.href}
+            class="site-nav__link"
+            aria-current={isActive(item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <a class="site-header__cta" href="/telechargement">
+      Télécharger
+      <Icon name="chevron" />
+    </a>
+
+    <button
+      type="button"
+      class="burger"
+      id="nav-toggle"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+      aria-label="Ouvrir le menu"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div class="mobile-nav" id="mobile-nav">
+    <div class="shell shell--wide">
+      <nav aria-label="Navigation mobile">
+        {
+          navItems.map((item) => (
+            <a
+              href={item.href}
+              class="mobile-nav__link"
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              <span class="mobile-nav__index num">{item.index}</span>
+              {item.label}
+              <Icon name="chevron" class="mobile-nav__chev" />
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="mobile-nav__social">
+        <nav aria-label="Liens du projet">
+          <SocialLinks />
+        </nav>
+        <div class="theme-switch" role="group" aria-label="Thème du site">
+          <button type="button" class="theme-switch__btn" data-theme-set="light" aria-pressed="true" aria-label="Thème clair" title="Thème clair">
+            <Icon name="sun" class="theme-switch__icon" />
+          </button>
+          <button type="button" class="theme-switch__btn" data-theme-set="dark" aria-pressed="false" aria-label="Thème sombre" title="Thème sombre">
+            <Icon name="moon" class="theme-switch__icon" />
+          </button>
+        </div>
+      </div>
+
+      <img class="mobile-nav__deco" src={galaxy.ui.ballGold} alt="" width="80" height="80" loading="lazy" decoding="async" />
+    </div>
+  </div>
+</header>
+
+<script>
+  const STORAGE_KEY = 'stellar-theme';
+
+  function applyTheme(theme: 'light' | 'dark') {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem(STORAGE_KEY, theme);
+    } catch {
+      /* stockage indisponible */
+    }
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-set]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.themeSet === theme));
+    });
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#050A20' : '#EEF1F8');
+  }
+
+  function initTheme() {
+    const current = document.documentElement.getAttribute('data-theme');
+    applyTheme(current === 'dark' ? 'dark' : 'light');
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-set]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyTheme(btn.dataset.themeSet === 'dark' ? 'dark' : 'light');
+      });
+    });
+  }
+
+  function initNav() {
+    const toggle = document.getElementById('nav-toggle');
+    const panel = document.getElementById('mobile-nav');
+    if (!toggle || !panel) return;
+
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+      panel.classList.toggle('is-open', open);
+    };
+
+    toggle.addEventListener('click', () => {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+    panel.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') setOpen(false);
+    });
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
+      if (event.matches) setOpen(false);
+    });
+  }
+
+  initTheme();
+  initNav();
+</script>

@@ -1,18 +1,177 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { Navbar } from '@/components/Navbar';
-import { Footer } from '@/components/Footer';
-import { MentionsLegalesClientView } from '@/components/MentionsLegalesClientView';
+import PageHead from '@/components/site/PageHead.astro';
+import SectionHead from '@/components/site/SectionHead.astro';
+import { sectionEmblems } from '@/data/galaxy';
 
-const currentPath = Astro.url.pathname;
 ---
 
-<Layout title="Mentions Légales & Confidentialité - Stellar Project">
-  <Navbar currentPath={currentPath} client:load />
-  
-  <main class="flex-1">
-    <MentionsLegalesClientView client:load />
-  </main>
+<Layout
+  title="Mentions légales & confidentialité - Stellar Project"
+  description="Droits d'auteur, propriété intellectuelle, hébergement et politique de protection des données du site Stellar Project."
+>
+  <main id="contenu" class="flex-1">
+    <PageHead
+      crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Mentions légales' }]}
+      title="Mentions légales"
+      desc="Droits d'auteur, propriété intellectuelle, hébergement et politique de protection des données."
+      emblem={sectionEmblems.legal}
+    />
 
-  <Footer />
+    <div class="portal">
+      <div class="shell shell--portal">
+        <div class="portal-block">
+          <div class="notice notice--warn">
+            <p class="kicker kicker--amber">Avertissement sur les droits d'auteur</p>
+            <p class="notice__text">
+              Les fichiers mis à disposition sur ce site sont des modifications logicielles (patchs de
+              traduction) conçus à des fins d'accessibilité linguistique pour les fans francophones.
+            </p>
+            <p class="notice__text">
+              <strong>Politique de retrait (DMCA / ayants droit) :</strong> si vous êtes un
+              représentant légal de <strong>Level-5 Inc.</strong> ou de <strong>Nintendo</strong> et
+              demandez le retrait de certains fichiers, contactez-nous immédiatement via notre serveur
+              Discord ou par email. Nous nous engageons à supprimer tout contenu sous 48 heures
+              ouvrées sur simple demande.
+            </p>
+          </div>
+        </div>
+
+        <section class="portal-block" aria-label="Propriété intellectuelle">
+          <SectionHead num="01" title="Propriété intellectuelle" />
+
+          <div class="content-prose">
+            <p>
+              <strong>Inazuma Eleven GO Galaxy</strong> et l'ensemble de ses univers, personnages,
+              musiques et visuels sont la propriété exclusive de <strong>Level-5 Inc.</strong>
+            </p>
+            <p>
+              Le collectif <strong>Stellar Project</strong> est un groupe de fans bénévoles sans
+              affiliation commerciale avec Level-5 ou Nintendo. Ce projet est à but
+              <strong>strictement non lucratif</strong> et vise à valoriser un jeu jamais localisé
+              officiellement en Europe.
+            </p>
+          </div>
+
+          <div class="notice" style="margin-top: 1.5rem;">
+            <p class="notice__text">
+              Nous encourageons activement l'ensemble des joueurs à soutenir la saga Inazuma Eleven en
+              acquérant les jeux originaux, mangas et produits dérivés officiels de Level-5.
+            </p>
+          </div>
+        </section>
+
+        <section class="portal-block" aria-label="Utilisation des fichiers">
+          <SectionHead num="02" title="Utilisation des fichiers" />
+
+          <div class="content-prose">
+            <ul>
+              <li>
+                <strong>Interdiction totale de vente :</strong> il est strictement interdit de
+                commercialiser, louer ou monétiser les patchs créés par l'équipe. L'accès à ces
+                fichiers est 100% gratuit.
+              </li>
+              <li>
+                <strong>Absence de garantie :</strong> les patchs sont fournis en l'état. L'équipe ne
+                peut être tenue responsable des mauvaises manipulations ou altérations de données sur
+                votre matériel.
+              </li>
+              <li>
+                <strong>Usage privé & légal :</strong> l'application du patch nécessite la possession
+                légale d'une copie originale du jeu japonais.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="portal-block" aria-label="Équipe et hébergement">
+          <SectionHead num="03" title="Équipe & hébergement" />
+
+          <div class="info-grid info-grid--two">
+            <div class="info-card">
+              <span class="info-card__label kicker">L'équipe</span>
+              <div class="spec-sheet spec-sheet--bare">
+                <div class="stat-line">
+                  <span>Projet</span>
+                  <b>Stellar Project</b>
+                </div>
+                <div class="stat-line">
+                  <span>Statut</span>
+                  <b>Collectif communautaire bénévole</b>
+                </div>
+                <div class="stat-line">
+                  <span>Email de contact</span>
+                  <b><a href="mailto:ieggsnbbfr@gmail.com">ieggsnbbfr@gmail.com</a></b>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <span class="info-card__label kicker">Hébergement</span>
+              <div class="spec-sheet spec-sheet--bare">
+                <div class="stat-line">
+                  <span>Hébergeur</span>
+                  <b>OVH SAS</b>
+                </div>
+                <div class="stat-line">
+                  <span>Adresse</span>
+                  <b>2 rue Kellermann — 59100 Roubaix — France</b>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="portal-block" aria-label="Confidentialité et données personnelles">
+          <SectionHead num="04" title="Confidentialité & données personnelles" />
+
+          <div class="content-prose">
+            <p>
+              Nous respectons scrupuleusement la vie privée de nos visiteurs. Voici comment sont
+              gérées vos données :
+            </p>
+
+            <h3>1. Cookies et stockage local</h3>
+            <ul>
+              <li>
+                <strong>Aucun cookie publicitaire :</strong> aucun traqueur tiers, régie de ciblage ou
+                pixel publicitaire n'est actif sur le site.
+              </li>
+              <li>
+                <strong>Thème clair ou sombre :</strong> votre choix est enregistré dans votre
+                navigateur.
+              </li>
+            </ul>
+
+            <h3>2. Mesure d'audience (analytics)</h3>
+            <p>
+              Des statistiques de navigation agrégées et anonymes sont collectées pour mesurer
+              l'intérêt des guides et des patchs :
+            </p>
+            <ul>
+              <li>Page consultée (<code>path</code>)</li>
+              <li>Type d'appareil et navigateur (<code>userAgent</code>)</li>
+              <li>Origine de la visite (<code>referrer</code>)</li>
+              <li>Comptabilisation anonyme des téléchargements</li>
+            </ul>
+            <p>
+              <em>Aucune adresse IP n'est stockée et aucune donnée nominative n'est conservée.</em>
+            </p>
+
+            <h3>3. Exercice de vos droits (RGPD)</h3>
+            <p>
+              Conformément à la réglementation européenne sur la protection des données (RGPD), vous
+              bénéficiez d'un droit d'accès et de suppression. Vous pouvez adresser vos requêtes à :
+            </p>
+            <p>
+              <a href="mailto:ieggsnbbfr@gmail.com?subject=RGPD%20-%20Demande%20de%20renseignement">
+                ieggsnbbfr@gmail.com
+              </a>
+            </p>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
 </Layout>

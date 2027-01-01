@@ -1,0 +1,28 @@
+---
+import QuickLink from './QuickLink.astro';
+
+/** Bloc « Liens rapides » repris des pages du portail. */
+interface Link {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
+interface Props {
+  title?: string;
+  num?: string;
+  links: Link[];
+}
+
+const { title = 'Liens rapides', num, links } = Astro.props;
+---
+
+<div class="portal-block">
+  <h2 class="block-label">
+    <span class="block-label__title">{title}</span>
+    {num && <span class="block-label__aside num">{num}</span>}
+  </h2>
+  <div class="quick-grid">
+    {links.map((link) => <QuickLink label={link.label} href={link.href} external={link.external} />)}
+  </div>
+</div>

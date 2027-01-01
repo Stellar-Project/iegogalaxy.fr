@@ -1,108 +1,503 @@
 ---
-import Layout from "@/layouts/Layout.astro";
-import { Navbar } from "@/components/Navbar";
-import { HeroSection } from "@/components/HeroSection";
-import { AboutSection } from "@/components/AboutSection";
-import { NewsSection } from "@/components/NewsSection";
-import { ResourcesSection } from "@/components/ResourcesSection";
-import { ScreenshotGallery } from "@/components/ScreenshotGallery";
-import { Footer } from "@/components/Footer";
+import Layout from '@/layouts/Layout.astro';
+import Icon from '@/components/site/Icon.astro';
+import Banner from '@/components/site/Banner.astro';
+import Immersive from '@/components/site/Immersive.astro';
+import NewsCarousel from '@/components/site/NewsCarousel.astro';
 
-import { getLatestPatch } from "@/data/patches";
-import { getAllHeroBackgrounds } from "@/data/hero";
-import { getPublishedScreenshots } from "@/data/screenshots";
-import { siteConfig } from "@/data/site-config";
-import { getPublishedFaq } from "@/data/faq";
-import { getCollection } from "astro:content";
+import { getLatestPatch } from '@/data/patches';
+import { art, gameLogoAlt, screenshotsArt } from '@/data/media';
+import { galaxy, galaxyRoute, sectionEmblems } from '@/data/galaxy';
+import { spiritTotal } from '@/data/spirits';
+import { getPublishedPosts, getPostThumb } from '@/data/actualites';
+import { getPublishedScreenshots } from '@/data/screenshots';
+import { siteConfig } from '@/data/site-config';
 
 const latestPatch = getLatestPatch();
-const heroBackgrounds = getAllHeroBackgrounds();
-const screenshots = getPublishedScreenshots();
-const currentPath = Astro.url.pathname;
-const faq = getPublishedFaq();
+const patchVersion = latestPatch?.version ?? '?';
+const patchDate = latestPatch?.date ?? '';
+const patchSize = latestPatch?.size ?? '';
 
-const allBlogPosts = await getCollection("actualites");
-const posts = allBlogPosts
-  .map((post) => ({
-    id: post.id,
-    slug: post.id,
-    title: post.data.title,
-    category: post.data.category,
-    createdAt: post.data.date || new Date(),
-    excerpt: post.data.excerpt || "",
-  }))
-  .sort(
-    (a, b) => new Date(b.createdAt).valueOf() - new Date(a.createdAt).valueOf(),
-  );
+/** « 28 Juin 2024 » (donnée d'origine) → « 28 juin 2024 », plus discret dans les libellés. */
+const frenchMonths = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const patchDateShort = patchDate.replace(/\b([A-Za-zÀ-ÿ]+)\b/g, (word) =>
+  frenchMonths.includes(word.toLowerCase()) ? word.toLowerCase() : word,
+);
+
+const posts = await getPublishedPosts();
+const newestPost = posts[0];
+// Pastille « NOUVEAU » : elle ne s'affiche que pour une publication de moins de 45 jours.
+const isRecent = (date: Date) => Date.now() - date.valueOf() < 45 * 24 * 60 * 60 * 1000;
+const newestIsRecent = newestPost ? isRecent(newestPost.data.date) : false;
+
+const newsItems = posts.map((post, index) => ({
+  href: `/actualites/${post.id}`,
+  title: post.data.title,
+  date: post.data.date,
+  category: post.data.category,
+  excerpt: post.data.excerpt,
+  thumb: getPostThumb(post),
+  isNew: index === 0 && newestIsRecent,
+}));
+
+// La date du patch est écrite en toutes lettres dans `patches.ts` : on la
+// ramène à un horodatage quand elle est reconnue, sinon pas de pastille.
+const dateMatch = /^(\d{1,2})\s+(\S+)\s+(\d{4})$/.exec(patchDate);
+const patchTimestamp = dateMatch
+  ? Date.UTC(Number(dateMatch[3]), frenchMonths.indexOf(dateMatch[2].toLowerCase()), Number(dateMatch[1]))
+  : Number.NaN;
+const patchIsRecent = Number.isFinite(patchTimestamp) && Date.now() - patchTimestamp < 45 * 24 * 60 * 60 * 1000;
+const newBadge = patchIsRecent ? 'Nouveau' : undefined;
+
+const versions = [
+  { name: 'Supernova', image: art.versionSupernova, cls: 'version-tile--supernova' },
+  { name: 'Big Bang', image: art.versionBigBang, cls: 'version-tile--bigbang' },
+];
+
+const screenshotCount = getPublishedScreenshots().length;
+const shots = [
+  { image: screenshotsArt.mainMenu, label: 'Écran-titre' },
+  { image: screenshotsArt.stats, label: 'Fiche de joueur' },
+  { image: screenshotsArt.pitch, label: 'Conditions de victoire' },
+  { image: screenshotsArt.goal, label: 'But !' },
+];
+
+// Visages de personnages extraits des archives du jeu : aucun nom n'est attribué.
+const castFaces = [galaxy.faces.a, galaxy.faces.b, galaxy.faces.c, galaxy.faces.d, galaxy.faces.e, galaxy.faces.f, galaxy.faces.g, galaxy.faces.h];
 ---
 
-<Layout title="Stellar Project - Inazuma Eleven GO Galaxy">
-  <Navbar currentPath={currentPath} client:load />
+<Layout>
+  <main id="contenu" class="flex-1">
+    <!-- 2. Héros pleine largeur : ciel étoilé et planète du jeu -->
+    <section class="hero" aria-label="Inazuma Eleven GO Galaxy en français">
+      <div class="hero__media hero__media--wide" aria-hidden="true">
+        <img src={galaxy.hero} alt="" fetchpriority="high" decoding="async" />
+      </div>
+      <div class="hero__media hero__media--narrow" aria-hidden="true">
+        <img src={galaxy.heroMobile} alt="" fetchpriority="high" decoding="async" />
+      </div>
+      <div class="hero__veil"></div>
 
-  <main class="flex-1">
-    <HeroSection
-      backgrounds={heroBackgrounds}
-      latestPatch={latestPatch}
-      client:load
+      <div class="shell shell--wide hero__body">
+        <h1>
+          <img class="hero__logo" src={art.logoGame} alt={gameLogoAlt} fetchpriority="high" decoding="async" />
+        </h1>
+        <p class="hero__kicker kicker">
+          <span class="bar" aria-hidden="true"></span>
+          Stellar Project
+          <span aria-hidden="true">·</span>
+          Traduction française non officielle
+        </p>
+        <p class="hero__hook">Supernova et Big Bang, <em>traduits en français.</em></p>
+        <div class="hero__actions">
+          <a class="btn btn-primary" href="/telechargement">
+            Télécharger le patch v{patchVersion}
+            <Icon name="chevron" />
+          </a>
+          <a class="btn btn-onart" href="/tutoriel">Tutoriel d'installation</a>
+        </div>
+        <p class="hero__coords" aria-hidden="true">
+          <b>Supernova</b> · <b>Big Bang</b> — aventure spatiale sur Nintendo 3DS
+        </p>
+      </div>
+
+      <!-- Bandeau d'accroche spatial, en bas du héros -->
+      <div class="hero__strap">
+        <div class="shell shell--wide hero__strap-inner">
+          <div class="hero__strap-text">
+            <p class="hero__strap-title">Patch de traduction française</p>
+            <p class="hero__strap-sub">
+              Version v{patchVersion} — {patchDate} — {patchSize}. Traduit par une équipe de passionnés.
+            </p>
+          </div>
+          <ul class="platforms" aria-label="Plateformes compatibles">
+            <li class="platforms__label">Plateformes</li>
+            <li class="platforms__item">
+              <img src={art.console3ds} alt="" width="25" height="30" decoding="async" />
+              Nintendo 3DS
+            </li>
+            <li class="platforms__item">
+              Émulateur Azahar
+              <small>PC &amp; Android</small>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Bannières empilées, puis 4. cartes d'information -->
+    <section class="portal" aria-label="Accès principaux">
+      <div class="shell shell--portal">
+        <div class="portal-block">
+          <div class="banner-stack">
+            <Banner
+              image={galaxy.epDuelShot}
+              alt="Vignette de chapitre du jeu : duel de tirs, telle qu'affichée dans le mode Histoire"
+              kicker={`Patch v${patchVersion} · ${patchSize}`}
+              title="Télécharger le patch"
+              text="Supernova et Big Bang : la traduction française, en une archive .zip."
+              href="/telechargement"
+              badge={newBadge}
+              tone="supernova"
+              emblem={galaxy.ui.logoSupernovaIngame}
+              emblemAlt="Logo Supernova tel qu’affiché par le jeu"
+            />
+            <Banner
+              image={galaxy.epStadiumShot}
+              alt="Vignette de chapitre du jeu : match vu depuis la touche, telle qu'affichée dans le mode Histoire"
+              kicker="Pas à pas"
+              title="Tutoriel d'installation"
+              text="Nintendo 3DS sous Luma3DS ou émulateur : toutes les étapes, de la préparation de la console au lancement du jeu."
+              href="/tutoriel"
+              emblem={sectionEmblems.tutorial}
+            />
+            <Banner
+              image={galaxy.crystalStage}
+              alt="Décor du jeu : autel de cristaux violets, fin de chapitre"
+              kicker="Planètes & équipes adverses"
+              title="La traversée de la galaxie"
+              text="Du Onze terrestre à Falam Medius : les chapitres du jeu, planète après planète."
+              href="#galaxie"
+              emblem={galaxy.planets.naiadi}
+              emblemAlt="Planète à anneau turquoise, vignette du mode Histoire"
+            />
+          </div>
+        </div>
+
+        <div class="portal-block">
+          <h2 class="block-label">
+            <span class="block-label__title">Informations</span>
+            <span class="block-label__aside num">Patch v{patchVersion} — {patchDateShort}</span>
+          </h2>
+
+          <div class="info-grid">
+            <a class="info-card info-card--accent" href="/telechargement">
+              {newBadge && <span class="info-card__badge badge">{newBadge}</span>}
+              <span class="info-card__label kicker">Dernière version</span>
+              <span class="info-card__title display num">Patch v{patchVersion}</span>
+              <span class="info-card__text">
+                Disponible depuis le {patchDateShort}. Retrouvez les notes de version et l'archive à télécharger.
+              </span>
+              <span class="info-card__chips">
+                <span class="chip num">Nintendo 3DS</span>
+                <span class="chip num">{patchSize}</span>
+              </span>
+            </a>
+
+            <a class="info-card" href="/telechargement">
+              <span class="info-card__label kicker">Deux versions</span>
+              <span class="info-card__title display">Supernova / Big Bang</span>
+              <span class="info-card__logos">
+                {
+                  versions.map((version) => (
+                    <span class:list={['version-tile', version.cls]}>
+                      <img src={version.image} alt="" width="260" height="216" loading="lazy" decoding="async" />
+                      <span>{version.name}</span>
+                    </span>
+                  ))
+                }
+              </span>
+              <span class="info-card__more">
+                Choisir sa version
+                <Icon name="chevron" />
+              </span>
+            </a>
+
+            <a class="info-card" href="/actualites">
+              {newestIsRecent && <span class="info-card__badge badge">Nouveau</span>}
+              <span class="info-card__label kicker">En développement</span>
+              <span class="info-card__title display">Version 2.0</span>
+              <span class="info-card__text">Retraduction complète du jeu en cours.</span>
+              <span class="progress-line">
+                <span class="progress-line__label">
+                  <span>Images du jeu traduites</span>
+                  <span class="num">99 %</span>
+                </span>
+                <span class="progress-line__track" role="img" aria-label="99 % des images du jeu sont traduites">
+                  <span class="progress-line__fill" style="width: 99%;"></span>
+                </span>
+              </span>
+              <span class="info-card__more">Suivre l'avancement <Icon name="chevron" /></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Actualités : titre centré, carrousel, bouton -->
+    <section class="news-section" aria-labelledby="titre-actualites">
+      <div class="shell shell--portal">
+        <div class="section-head section-head--center">
+          <h2 class="section-head__title" id="titre-actualites"><span class="section-head__title-in">Actualités</span></h2>
+          <p class="section-head__desc">
+            Suivez l'avancement des patchs, événements et sorties de la team Stellar Project.
+          </p>
+        </div>
+
+        <NewsCarousel items={newsItems} label="Dernières actualités du projet" />
+
+        <div class="news-section__action">
+          <a class="btn" href="/actualites">
+            Voir toutes les actualités
+            <Icon name="chevron" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 (bis). Les deux versions : épées de l'écran-titre du jeu -->
+    <section class="versions-band" aria-labelledby="titre-versions">
+      <img class="versions-band__bg" src={galaxy.swordsSnBb} alt="Épées de l’écran-titre des deux versions du jeu : bleu Big Bang à gauche, violet Supernova à droite" loading="lazy" decoding="async" />
+      <div class="shell shell--portal versions-band__inner">
+        <div class="versions-band__head">
+          <h2 class="versions-band__title" id="titre-versions">Deux versions, une traduction</h2>
+          <p class="versions-band__sub">
+            Le patch existe pour Supernova et pour Big Bang. Le contenu traduit est identique : choisissez votre version du jeu.
+          </p>
+        </div>
+        <div class="versions-band__pair">
+          <a class="version-card" href="/telechargement#versions">
+            <img class="version-card__logo" src={galaxy.ui.logoBigbangIngame} alt="Logo Inazuma Eleven GO Galaxy Big Bang, tel qu’affiché par le jeu" width="420" height="160" loading="lazy" decoding="async" />
+            <span class="version-card__kicker kicker">Blanc &amp; bleu éclatant</span>
+            <span class="version-card__name">Big Bang</span>
+            <span class="version-card__text">Archive .zip du patch français pour la version Big Bang.</span>
+          </a>
+          <a class="version-card version-card--supernova" href="/telechargement#versions">
+            <img class="version-card__logo" src={galaxy.ui.logoSupernovaIngame} alt="Logo Inazuma Eleven GO Galaxy Supernova, tel qu’affiché par le jeu" width="420" height="160" loading="lazy" decoding="async" />
+            <span class="version-card__kicker kicker">Magenta lumineux</span>
+            <span class="version-card__name">Supernova</span>
+            <span class="version-card__text">Archive .zip du patch français pour la version Supernova.</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Grille de bannières sur 2 colonnes -->
+    <section class="portal portal--tight" aria-label="Explorer le site">
+      <div class="shell shell--portal">
+        <div class="portal-block">
+          <h2 class="block-label">
+            <span class="block-label__title">Explorer</span>
+          </h2>
+          <div class="banner-grid banner-grid--halves">
+            <a class="tile tile--shot tile--bigbang" href="#en-jeu">
+              <span class="tile__media" aria-hidden="true">
+                <img src={art.menu} alt="" loading="lazy" decoding="async" />
+              </span>
+              <span class="tile__body">
+                <span>
+                  <span class="tile__kicker kicker num">{screenshotCount} captures d'écran du jeu</span>
+                  <span class="tile__title display">En jeu</span>
+                  <span class="tile__text">La traduction française en images : menus, matchs, techniques spéciales.</span>
+                </span>
+                <span class="tile__go" aria-hidden="true"><Icon name="chevron" /></span>
+              </span>
+            </a>
+
+            <a class="tile tile--art" href="/apropos">
+              <span class="tile__media" aria-hidden="true">
+                <img src={galaxy.spaceCity} alt="" loading="lazy" decoding="async" />
+              </span>
+              <span class="tile__body">
+                <span>
+                  <span class="tile__kicker kicker">Bénévole &amp; fan-made</span>
+                  <span class="tile__title display">Stellar Project</span>
+                  <span class="tile__text">L'histoire du projet, l'équipe et les crédits.</span>
+                </span>
+                <span class="tile__go" aria-hidden="true"><Icon name="chevron" /></span>
+              </span>
+            </a>
+          </div>
+
+          <div class="banner-grid" style="margin-top: 0.7rem;">
+            <Banner
+              size="full"
+              image={galaxy.lunarStage}
+              alt="Décor du jeu : stade souterrain obscur"
+              kicker="Centre d'aide"
+              title="Foire aux questions"
+              text="Installation, compatibilité, sauvegardes."
+              href="/faq"
+              tone="supernova"
+              emblem={sectionEmblems.faq}
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Sections immersives -->
+    <Immersive
+      title="Le projet"
+      image={galaxy.earthSpace}
+      alt="Planète bleue vue de l'espace, décor des fiches de chapitre du jeu"
+      heading="Un jeu jamais sorti en Europe"
+      paragraphs={[
+        "Level-5 a officiellement sorti Inazuma Eleven GO Galaxy (Supernova & Big Bang) sur Nintendo 3DS au Japon le 5 décembre 2013.",
+        "Alors que la localisation européenne était très attendue par les fans, la sortie a été bloquée suite à un conflit juridique lié à la marque déposée « Galaxy » avec l'entreprise MSC Technologies, aboutissant à l'abandon officiel en 2018.",
+      ]}
+      href="/apropos"
+      cta="L'histoire du projet"
+      side="left"
+      deco={sectionEmblems.about}
     />
 
-    <div class="relative z-10 flex items-center justify-center py-6">
-      <span class="h-px w-24 bg-accent/40"></span>
-    </div>
+    <!-- La traversée de la galaxie : planètes et emblèmes du jeu -->
+    <section class="galaxy" id="galaxie" aria-labelledby="titre-galaxie">
+      <div class="shell shell--portal">
+        <div class="section-head section-head--center">
+          <h2 class="section-head__title" id="titre-galaxie"><span class="section-head__title-in">La traversée de la galaxie</span></h2>
+          <p class="section-head__desc">
+            Dans le mode Histoire, le Onze terrestre quitte la Terre et affronte une équipe par planète.
+            
+          </p>
+        </div>
 
-    <AboutSection client:visible />
-
-    {
-      siteConfig.showBlog !== false && (
-        <>
-          <div class="relative z-10 flex items-center justify-center py-6">
-            <span class="h-px w-24 bg-accent/40" />
-          </div>
-          <NewsSection posts={posts} client:visible />
-        </>
-      )
-    }
-
-    <div class="relative z-10 flex items-center justify-center py-6">
-      <span class="h-px w-24 bg-accent/40"></span>
-    </div>
-
-    <ResourcesSection faqData={faq || []} client:visible />
-
-    {
-      siteConfig.showScreenshots !== false && (
-        <>
-          <div class="relative z-10 flex items-center justify-center py-6">
-            <span class="h-px w-24 bg-accent/40" />
-          </div>
-          
-          {/* Section Aperçu In-Game parfaitement alignée et centrée */}
-          <section class="relative z-10 py-10 px-4 sm:px-6">
-            <div class="max-w-5xl mx-auto space-y-8">
-              <div class="border-l-4 border-supernova pl-4 space-y-2">
-                <div class="flex items-center gap-3 flex-wrap">
-                  <h2 class="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
-                    Aperçu In-Game
-                  </h2>
-                  <span class="bg-orange-500/10 text-orange-500 border border-orange-500/20 text-xs font-black uppercase tracking-wider px-2.5 py-1 rounded-md">
-                    Work in progress - V2.0
+        <ol class="galaxy__route">
+          {
+            galaxyRoute.map((stop) => (
+              <li class="galaxy__stop">
+                <img
+                  class="galaxy__planet"
+                  src={stop.planet}
+                  alt={stop.planetAlt}
+                  width="208"
+                  height="272"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="galaxy__body">
+                  <span class="galaxy__chapter">{stop.chapter}</span>
+                  <span class="galaxy__title">{stop.title}</span>
+                  <span class="galaxy__vs">
+                    <img class="galaxy__emblem" src={stop.emblem} alt={stop.emblemAlt} width="28" height="28" loading="lazy" decoding="async" />
+                    <span>VS {stop.opponent}</span>
                   </span>
-                </div>
+                </span>
+              </li>
+            ))
+          }
+        </ol>
 
-                <p class="text-sm text-muted-foreground max-w-xl leading-relaxed">
-                  Découvrez la traduction française en action. Les images présentées
-                  ci-dessous proviennent de la future mise à jour 2.0 (en cours de
-                  développement) et ne représentent pas le rendu final.
-                </p>
-              </div>
+        <div class="galaxy__foot">
+          <p class="galaxy__note">
+            Noms de chapitres, d’équipes et de planètes : tels qu’affichés par la traduction du jeu.
+            Vignettes de planètes et emblèmes extraits des archives du jeu, propriété de Level-5 Inc.
+          </p>
+        </div>
+      </div>
+    </section>
 
-              <ScreenshotGallery screenshots={screenshots} client:visible />
+    <!-- Seconde section immersive -->
+    <div id="en-jeu">
+      <Immersive
+        title="En jeu"
+        image={galaxy.epGalaxyShot}
+        alt="Vignette de chapitre du jeu : un tir de Galaxie dans un stade"
+        heading="La traduction en action"
+        side="right"
+      >
+        <p>
+          Découvrez la traduction française en action. Les images présentées ci-dessous proviennent de la
+          future mise à jour 2.0 (en cours de développement) et ne représentent pas le rendu final.
+        </p>
+        <div class="shot-strip shot-strip--compact">
+          {
+            shots.map((shot) => (
+              <a class="shot-strip__item" href="/actualites/actualites-2">
+                <img src={shot.image} alt={`Capture d'écran du jeu en français : ${shot.label}`} loading="lazy" decoding="async" />
+                <span class="shot-strip__tag">{shot.label}</span>
+              </a>
+            ))
+          }
+        </div>
+        <div class="cast">
+          <span class="cast__label">Les personnages du jeu</span>
+          {
+            castFaces.map((face) => (
+              <img class="cast__face" src={face} alt="" width="40" height="40" loading="lazy" decoding="async" />
+            ))
+          }
+        </div>
+      </Immersive>
+    </div>
+
+    <!-- 8. Fiche d'informations -->
+    <section class="portal" aria-label="Informations sur le projet">
+      <div class="shell shell--portal">
+        <div class="portal-block">
+          <h2 class="block-label">
+            <span class="block-label__title">Informations sur le projet</span>
+            <span class="block-label__aside num">Fiche du patch</span>
+          </h2>
+
+          <dl class="spec-sheet">
+            <div class="spec-sheet__row">
+              <dt class="spec-sheet__label">Jeu</dt>
+              <dd class="spec-sheet__value">
+                Inazuma Eleven GO Galaxy
+                <small>Supernova &amp; Big Bang</small>
+              </dd>
             </div>
-          </section>
-        </>
-      )
-    }
-  </main>
+            <div class="spec-sheet__row">
+              <dt class="spec-sheet__label">Projet</dt>
+              <dd class="spec-sheet__value">
+                Stellar Project
+                <small>Traduction française non officielle, bénévole et à but non lucratif</small>
+              </dd>
+            </div>
+            <div class="spec-sheet__row">
+              <dt class="spec-sheet__label">Plateformes</dt>
+              <dd class="spec-sheet__value">
+                <span class="spec-sheet__logos">
+                  <img src={art.console3ds} alt="" width="131" height="160" loading="lazy" decoding="async" />
+                  <span>Nintendo 3DS — Émulateur Azahar (PC &amp; Android)</span>
+                </span>
+              </dd>
+            </div>
+            <div class="spec-sheet__row">
+              <dt class="spec-sheet__label">Langue</dt>
+              <dd class="spec-sheet__value">Français</dd>
+            </div>
+            <div class="spec-sheet__row">
+              <dt class="spec-sheet__label">Version du patch</dt>
+              <dd class="spec-sheet__value is-accent num">
+                v{patchVersion}
+                <small>Publié le {patchDateShort} — taille {patchSize}</small>
+              </dd>
+            </div>
+            <div class="spec-sheet__row">
+              <dt class="spec-sheet__label">Version 2.0</dt>
+              <dd class="spec-sheet__value is-accent">
+                En développement
+                <small>Retraduction complète du jeu en cours</small>
+              </dd>
+            </div>
+          </dl>
 
-  <Footer />
+          <!-- Un seul Esprit sur tout le site, ici, à sa place : ce que le jeu appelle
+               Totem / Esprit guerrier, et que le wiki documentera. -->
+          <aside class="totem-card" style="margin-top: clamp(1.1rem, 2.2vw, 1.5rem);" aria-label="Les Esprits du jeu">
+            <img
+              class="totem-card__art"
+              src={galaxy.spiritTotem}
+              alt="Illustration d’un esprit guerrier d’Inazuma Eleven GO Galaxy"
+              width="420"
+              height="420"
+              loading="lazy"
+              decoding="async"
+            />
+            <div>
+              <span class="totem-card__label kicker">Dans le jeu · {spiritTotal} illustrations d’origine</span>
+              <h3 class="totem-card__title">Les Esprits guerriers</h3>
+              <p class="totem-card__text">
+                Les Esprits guerriers d’Inazuma Eleven GO Galaxy : {spiritTotal} visuels
+                extraits des archives du jeu, propriété de Level-5 Inc.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
 </Layout>

@@ -1,0 +1,39 @@
+---
+import { galaxy } from '@/data/galaxy';
+
+/**
+ * État vide : « signal perdu ». Ciel étoilé et planète morcelée de la Galaxie
+ * perdue (décors du jeu), encadré sombre, texte clair, actions. Plus
+ * d'illustration d'Esprit ici : l'espace du jeu porte la scène.
+ */
+interface Props {
+  label: string;
+  title: string;
+  text: string;
+  /** Variante « erreur » : le titre porte un grand code. */
+  code?: string;
+}
+
+const { label, title, text, code } = Astro.props;
+---
+
+<div class="empty-state">
+  <div class="empty-state__body">
+    {code && <p class="empty-state__code num" aria-hidden="true">{code}</p>}
+    <span class="empty-state__label kicker">{label}</span>
+    <h2 class="empty-state__title">{title}</h2>
+    <p class="empty-state__text">{text}</p>
+    <div class="empty-state__actions">
+      <slot />
+    </div>
+  </div>
+  <img
+    class="empty-state__art"
+    src={galaxy.lostPlanet}
+    alt="Planète morcelée de la Galaxie perdue, décor du jeu"
+    width="640"
+    height="640"
+    loading="lazy"
+    decoding="async"
+  />
+</div>

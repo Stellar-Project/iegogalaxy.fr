@@ -1,20 +1,77 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { Navbar } from '@/components/Navbar';
-import { Footer } from '@/components/Footer';
-import { getPublishedFaq } from '@/data/faq';
-import { FaqClientView } from '@/components/FaqClientView';
+import PageHead from '@/components/site/PageHead.astro';
+import Icon from '@/components/site/Icon.astro';
+import EmptyState from '@/components/site/EmptyState.astro';
+import { getFaqByCategory, getPublishedFaq } from '@/data/faq';
+import { sectionEmblems } from '@/data/galaxy';
 
+const grouped = getFaqByCategory();
+const categories = Object.keys(grouped);
 const items = getPublishedFaq();
-const currentPath = Astro.url.pathname;
+
 ---
 
-<Layout title="Foire Aux Questions (FAQ) - Stellar Project">
-  <Navbar currentPath={currentPath} client:load />
-  
-  <main class="flex-1">
-    <FaqClientView items={items} client:load />
-  </main>
+<Layout
+  title="Foire aux questions (FAQ) - Stellar Project"
+  description="Installation, compatibilités, sauvegardes : les réponses aux questions les plus fréquentes sur le patch français d'Inazuma Eleven GO Galaxy."
+>
+  <main id="contenu" class="flex-1">
+    <PageHead
+      crumbs={[{ label: 'Accueil', href: '/' }, { label: 'FAQ' }]}
+      title="Foire aux questions"
+      desc="Réponses aux questions fréquentes sur l'installation, la compatibilité et l'avancement du patch."
+      meta={[`${items.length} questions`]}
+      emblem={sectionEmblems.faq}
+    />
 
-  <Footer />
+    <div class="portal">
+      <div class="shell shell--portal">
+        {
+          categories.length === 0 ? (
+            <EmptyState
+              label="En préparation"
+              title="Aucune question pour le moment"
+              text="La foire aux questions est en cours de rédaction. En attendant, rejoignez le Discord du projet pour poser vos questions à l'équipe." 
+            />
+          ) : (
+            categories.map((category) => (
+              <section class="portal-block" aria-label={category}>
+                <h2 class="block-label">
+                  <span class="block-label__title">{category}</span>
+                  <span class="block-label__aside num">
+                    {grouped[category].length} question{grouped[category].length > 1 ? 's' : ''}
+                  </span>
+                </h2>
+                <div class="faq-group">
+                  {grouped[category].map((item) => (
+                    <details class="faq-item">
+                      <summary>
+                        <span>
+                          <span class="faq-item__q">{item.question}</span>
+                        </span>
+                        <span class="faq-item__sign" aria-hidden="true">
+                          <Icon name="plus" class="ico--plus" />
+                        </span>
+                      </summary>
+                      <div class="faq-item__a">{item.answer}</div>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            ))
+          )
+        }
+
+        <div class="portal-block">
+          <p class="legal-note" style="margin-top: 0; padding-top: 0; border-top: 0;">
+            Une question qui manque ? Rejoignez la communauté sur Discord — le lien figure dans le
+            pied de page.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
 </Layout>

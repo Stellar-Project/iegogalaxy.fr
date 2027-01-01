@@ -1,36 +1,63 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { Navbar } from '@/components/Navbar';
-import { Footer } from '@/components/Footer';
-import { GamesClientView } from '@/components/GamesClientView';
+import PageHead from '@/components/site/PageHead.astro';
+import SectionHead from '@/components/site/SectionHead.astro';
+import Icon from '@/components/site/Icon.astro';
+import EmptyState from '@/components/site/EmptyState.astro';
 import { getCollection } from 'astro:content';
+import { sectionEmblems } from '@/data/galaxy';
 
-const allGames = await getCollection('games', ({ data }) => data.published);
+const games = (await getCollection('games', ({ data }) => data.published)).sort(
+  (a, b) => a.data.sortOrder - b.data.sortOrder
+);
 
-const games = allGames
-  .map((game) => ({
-    id: game.id,
-    slug: game.id,
-    name: game.data.name,
-    description: game.data.description,
-    imageUrl: game.data.imageUrl,
-    status: game.data.status,
-    releaseDate: game.data.releaseDate,
-    downloadUrl: game.data.downloadUrl,
-    fileSize: game.data.fileSize,
-    sortOrder: game.data.sortOrder,
-  }))
-  .sort((a, b) => a.sortOrder - b.sortOrder);
-
-const currentPath = Astro.url.pathname;
 ---
 
-<Layout title="Jeux & Mods - Stellar Project">
-  <Navbar currentPath={currentPath} client:load />
-  
-  <main class="flex-1">
-    <GamesClientView games={games} client:load />
-  </main>
+<Layout
+  title="Jeux & mods - Stellar Project"
+  description="Les autres projets et modifications disponibles autour d'Inazuma Eleven GO Galaxy."
+>
+  <main id="contenu" class="flex-1">
+    <PageHead
+      crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Jeux & mods' }]}
+      title="Jeux & mods"
+      desc="Découvrir les autres projets et modifications disponibles."
+      emblem={sectionEmblems.games}
+    />
 
-  <Footer />
+    <div class="portal">
+      <div class="shell shell--portal">
+        {
+          games.length === 0 ? (
+            <div class="portal-block">
+              <EmptyState
+                label="Section en préparation"
+                title="Aucun projet publié pour le moment"
+                text="Cette section présentera les autres projets et modifications disponibles. Le contenu arrive prochainement — merci de votre patience." 
+              >
+                <a class="btn btn-primary btn-small" href="/telechargement">Télécharger le patch</a>
+                <a class="btn btn-outline btn-small" href="/actualites">Voir les actualités</a>
+              </EmptyState>
+            </div>
+          ) : (
+            <section class="portal-block" aria-label="Projets">
+              <SectionHead num="01" title="Projets" desc="Les projets et modifications disponibles." />
+              <div class="info-grid">
+                {games.map((game) => (
+                  <a class="info-card" href={`/jeux/${game.id}`}>
+                    <span class="info-card__label kicker num">{game.data.status}</span>
+                    <span class="info-card__title display">{game.data.name}</span>
+                    <span class="info-card__text">{game.data.description}</span>
+                    <span class="info-card__more">Ouvrir <Icon name="chevron" /></span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )
+        }
+
+      </div>
+    </div>
+
+  </main>
 </Layout>
