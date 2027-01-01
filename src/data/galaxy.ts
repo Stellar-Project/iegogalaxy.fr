@@ -78,6 +78,14 @@ export const galaxy = {
   emblems: {
     /** Les Loups d'Ouzbékistan — planche story_05_d.xa. */
     ouzbekistan: `${GALAXY}/emblems/loups-ouzbekistan.webp`,
+    /** Les dragons de feu de Corée — planche story_01_d.xa. */
+    dragonsCoree: `${GALAXY}/emblems/dragons-coree.webp`,
+    /** Les big waves d'Australie — planche story_02_d.xa. */
+    bigWavesAustralie: `${GALAXY}/emblems/big-waves-australie.webp`,
+    /** Les Sabres du Désert d'Arabie Saoudite — planche story_03_d.xa. */
+    sabresArabie: `${GALAXY}/emblems/sabres-arabie.webp`,
+    /** Les tigres de Thaïlande — planche story_04_d.xa. */
+    tigresThailande: `${GALAXY}/emblems/tigres-thailande.webp`,
     /** Le Onze de Silicia — planche story_06_d.xa (écu jaune et or). */
     silicia: `${GALAXY}/emblems/naiadi.webp`,
     /** Le Onze de Naiadi — planche story_07_d.xa (fleur turquoise). */
@@ -141,6 +149,42 @@ export const galaxy = {
  * titres de chapitres viennent de ces mêmes fiches. Rien n'est inventé.
  */
 export const galaxyRoute = [
+  {
+    chapter: 'Chapitre 1',
+    title: 'La pire équipe Inazuma !',
+    opponent: 'Les dragons de feu de Corée',
+    planet: galaxy.planets.earth,
+    planetAlt: 'Planète bleue vue de l’espace, telle qu’affichée par le jeu',
+    emblem: galaxy.emblems.dragonsCoree,
+    emblemAlt: 'Emblème des dragons de feu de Corée',
+  },
+  {
+    chapter: 'Chapitre 2',
+    title: 'La vérité cachée sur l’équipe !',
+    opponent: 'Les big waves d’Australie',
+    planet: galaxy.planets.earth,
+    planetAlt: 'Planète bleue vue de l’espace, telle qu’affichée par le jeu',
+    emblem: galaxy.emblems.bigWavesAustralie,
+    emblemAlt: 'Emblème des big waves d’Australie',
+  },
+  {
+    chapter: 'Chapitre 3',
+    title: 'Les larmes de l’Empereur',
+    opponent: 'Les Sabres du Désert d’Arabie Saoudite',
+    planet: galaxy.planets.earth,
+    planetAlt: 'Planète bleue vue de l’espace, telle qu’affichée par le jeu',
+    emblem: galaxy.emblems.sabresArabie,
+    emblemAlt: 'Emblème des Sabres du Désert d’Arabie Saoudite',
+  },
+  {
+    chapter: 'Chapitre 4',
+    title: 'Le secret de la victoire',
+    opponent: 'Les tigres de Thaïlande',
+    planet: galaxy.planets.earth,
+    planetAlt: 'Planète bleue vue de l’espace, telle qu’affichée par le jeu',
+    emblem: galaxy.emblems.tigresThailande,
+    emblemAlt: 'Emblème des tigres de Thaïlande',
+  },
   {
     chapter: 'Chapitre 5',
     title: 'Les Visiteurs',
