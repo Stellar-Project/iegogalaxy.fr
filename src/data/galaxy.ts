@@ -52,7 +52,8 @@ export const galaxy = {
   epStadiumShot: `${GALAXY}/ep-stadium-shot.webp`,
   epCutinShot: `${GALAXY}/ep-cutin-shot.webp`,
 
-  /* Les cinq planètes adverses, telles qu'affichées dans le mode Histoire */
+  /* Les cinq planètes adverses, telles qu'affichées dans le mode Histoire,
+     plus la planète morcelée de la galaxie perdue (map/space_menu/space_07_lost.xc). */
   planets: {
     earth: `${GALAXY}/planet-earth.webp`,
     silicia: `${GALAXY}/planet-silicia.webp`,
@@ -60,16 +61,33 @@ export const galaxy = {
     magmavia: `${GALAXY}/planet-magmavia.webp`,
     fertilia: `${GALAXY}/planet-fertilia.webp`,
     falam: `${GALAXY}/planet-falam.webp`,
+    lost: `${GALAXY}/lost-planet.webp`,
   },
 
-  /* Emblèmes d'équipes */
+  /* Emblèmes d'équipes.
+
+     Chaque clé nomme l'équipe que l'emblème représente, d'après les planches
+     du mode Histoire du jeu (data/menu/story_05_d.xa à story_10_d.xa) : sur
+     chacune, l'emblème de l'équipe adverse figure sous le nom de la planète,
+     à côté de ses personnages.
+
+     Les noms de fichiers, eux, datent de la première extraction et ne
+     correspondent pas tous à l'équipe qu'ils montrent — ils sont conservés
+     tels quels pour ne rien casser ailleurs sur le site. C'est la clé qui fait
+     foi, et elle est vérifiée contre le jeu. */
   emblems: {
+    /** Les Loups d'Ouzbékistan — planche story_05_d.xa. */
     ouzbekistan: `${GALAXY}/emblems/loups-ouzbekistan.webp`,
-    silicia: `${GALAXY}/emblems/silicia.webp`,
-    naiadi: `${GALAXY}/emblems/naiadi.webp`,
-    magmavia: `${GALAXY}/emblems/magmavia.webp`,
-    fertilia: `${GALAXY}/emblems/fertilia.webp`,
-    falam: `${GALAXY}/emblems/falam-medius.webp`,
+    /** Le Onze de Silicia — planche story_06_d.xa (écu jaune et or). */
+    silicia: `${GALAXY}/emblems/naiadi.webp`,
+    /** Le Onze de Naiadi — planche story_07_d.xa (fleur turquoise). */
+    naiadi: `${GALAXY}/emblems/magmavia.webp`,
+    /** Le Onze de Magmavia — planche story_08_d.xa (écu rouge et noir). */
+    magmavia: `${GALAXY}/emblems/fertilia.webp`,
+    /** Le Onze de Fertilia — planche story_09_d.xa (flamme verte et orange). */
+    fertilia: `${GALAXY}/emblems/falam-medius.webp`,
+    /** Falam Medius — planche story_10_d.xa (crête violette). */
+    falam: `${GALAXY}/emblems/white-lion.webp`,
     tealStar: `${GALAXY}/emblems/teal-star.webp`,
     goldPhoenix: `${GALAXY}/emblems/gold-phoenix.webp`,
     whiteLion: `${GALAXY}/emblems/white-lion.webp`,
@@ -186,6 +204,7 @@ export const namedPlanets = [
   { name: 'Magmavia', image: galaxy.planets.magmavia },
   { name: 'Fertilia', image: galaxy.planets.fertilia },
   { name: 'Falàm', image: galaxy.planets.falam },
+  { name: 'Galaxie perdue', image: galaxy.planets.lost },
 ] as const;
 
 /**
